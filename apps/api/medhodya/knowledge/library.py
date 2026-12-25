@@ -116,6 +116,31 @@ def _nearness(parts: list[Part], wanted: int) -> float:
     return best
 
 
+def ids(ideas: Sequence[Idea], shelf: Shelf, most: int) -> list[int]:
+    """The passages with any of the ideas, the best first."""
+    match = _match([idea for idea in ideas if idea.spellings], " OR ")
+    if not match:
+        return []
+    rows = _db(shelf).execute(
+        "select rowid from words where words match ? order by bm25(words), rowid limit ?", (match, most)
+    )
+    return [row[0] for row in rows]
+
+
+def passage(number: int, shelf: Shelf) -> tuple[str, int | None, int, str]:
+    """Its book, printed page, scan and text."""
+    row: tuple[str, int | None, int, str] = (
+        _db(shelf)
+        .execute(
+            """select source.slug, passage.page, passage.scan, passage.text
+               from passage join source on source.id = passage.source_id where passage.id = ?""",
+            (number,),
+        )
+        .fetchone()
+    )
+    return row
+
+
 def search(query: str, shelf: Shelf, page: int = 1, size: int = PAGE) -> Found:
     wanted = [idea for idea in read(query) if idea.key != "=name"]  # "names of the signs": look for the signs
     ideas = [idea for idea in wanted if idea.spellings]
