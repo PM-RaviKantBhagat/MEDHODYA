@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale } from "next-intl";
 import { api, type Birth, type Chart, type Place } from "@/lib/api";
+import { ResultExplainer } from "@/components/explanation/result-explainer";
 
 type Report = {
   report_version: string;
@@ -191,6 +192,7 @@ export function CareerAnalysis() {
             <strong className="capitalize">{period.lord}</strong> · {new Date(period.start).toLocaleDateString(hi ? "hi-IN" : "en-IN")} – {new Date(period.end).toLocaleDateString(hi ? "hi-IN" : "en-IN")}<p className="mt-1 text-sm text-muted-foreground">{hi ? "इस ग्रह की दशा-अवधि। इसका करियर पर क्या अर्थ निकलेगा, यह सत्यापित नियमों और पूरी कुंडली पर निर्भर करेगा।" : "A period associated with this planet in the Dasha system. Any career interpretation depends on verified rules and the full chart."}</p>
           </li>)}</ul> : <p className="text-sm text-muted-foreground">{hi ? "जन्म समय उपलब्ध न होने के कारण सटीक दशा नहीं दिखाई जा सकती।" : "Exact Dasha is unavailable because a birth time was not provided."}</p>}
         </div>
+        <ResultExplainer topic="career" />
         <div>
           <h2 className="mb-3 text-xl font-semibold">{hi ? "सीमाएँ और सावधानियाँ" : "Limitations and cautions"}</h2>
           <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">{report.limitations.map(item => <li key={item}>{item}</li>)}</ul>
