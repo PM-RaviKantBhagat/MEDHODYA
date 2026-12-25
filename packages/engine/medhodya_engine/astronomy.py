@@ -128,7 +128,7 @@ class Sky:
     ayanamsa: Array
 
 
-def _longitudes(t: Any, conventions: Conventions, planets: Iterable[str] = PLANETS) -> dict[str, Array]:
+def longitudes(t: Any, conventions: Conventions, planets: Iterable[str] = PLANETS) -> dict[str, Array]:
     correction = _nutation_and_obliquity(t)[0] + ayanamsa(t.tt, conventions)
     observer = _ephemeris()["earth"].at(t)
     found = {
@@ -157,11 +157,11 @@ def _ascendant(t: Any, latitude: float, longitude: float, conventions: Conventio
 def observe(moments: list[datetime], latitude: float, longitude: float, conventions: Conventions) -> Sky:
     t = times(moments)
     ts = _timescale()
-    before = _longitudes(ts.tt_jd(t.tt - _SPEED_STEP), conventions)
-    after = _longitudes(ts.tt_jd(t.tt + _SPEED_STEP), conventions)
+    before = longitudes(ts.tt_jd(t.tt - _SPEED_STEP), conventions)
+    after = longitudes(ts.tt_jd(t.tt + _SPEED_STEP), conventions)
     speeds = {p: ((after[p] - before[p] + 180) % 360 - 180) / (2 * _SPEED_STEP) for p in PLANETS}
     return Sky(
-        longitudes=_longitudes(t, conventions),
+        longitudes=longitudes(t, conventions),
         speeds=speeds,
         ascendant=_ascendant(t, latitude, longitude, conventions),
         ayanamsa=ayanamsa(t.tt, conventions),
@@ -170,8 +170,15 @@ def observe(moments: list[datetime], latitude: float, longitude: float, conventi
 
 def sun_and_moon(tt: Array, conventions: Conventions) -> tuple[Array, Array]:
     """Sidereal longitudes in degrees at the given days of Terrestrial Time."""
-    found = _longitudes(at_tt(tt), conventions, ("sun", "moon"))
+    found = longitudes(at_tt(tt), conventions, ("sun", "moon"))
     return found["sun"], found["moon"]
+
+
+def equatorial(planet: str, tt: Array) -> tuple[Array, Array, Array]:
+    """Right ascension and declination of date in degrees, and distance in astronomical units."""
+    place = _ephemeris()["earth"].at(at_tt(tt)).observe(_ephemeris()[_TARGETS[planet]]).apparent()
+    ra, dec, distance = place.radec("date")
+    return np.asarray(ra.hours * 15), np.asarray(dec.degrees), np.asarray(distance.au)
 
 
 _RADIUS_KM = {"sun": 695700.0, "moon": 1737.4}

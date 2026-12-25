@@ -31,6 +31,7 @@ PUBLIC = {
     ("post", "/api/v1/charts/calculate"),
     ("post", "/api/v1/panchang"),
     ("post", "/api/v1/matching"),
+    ("post", "/api/v1/muhurat"),
 }
 
 

@@ -10,12 +10,12 @@ import { api, type Panchang, type Place, type Span, type Window } from "@/lib/ap
 import { AppError } from "@/lib/errors";
 import { useAction } from "@/lib/use-action";
 
-const NEW_DELHI: Place = {
+export const NEW_DELHI: Place = {
   id: 1261481, name: "New Delhi", name_hi: "नई दिल्ली", region: "Delhi", region_hi: "दिल्ली", country: "IN",
   latitude: 28.6214, longitude: 77.2148, timezone: "Asia/Kolkata",
 };
 /** The date on the clock there, as 2026-12-25. */
-const dateIn = (timezone: string, moment = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(moment);
+export const dateIn = (timezone: string, moment = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(moment);
 
 type Shown = { date: string; place: Place; day: Panchang };
 
