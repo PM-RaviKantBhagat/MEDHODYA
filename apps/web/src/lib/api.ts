@@ -65,6 +65,27 @@ export type Chart = {
   warnings: string[];
 };
 
+export type Koota = {
+  name: "varna" | "vashya" | "tara" | "yoni" | "graha_maitri" | "gana" | "bhakoot" | "nadi";
+  points: number;
+  most: number;
+  bride: string | number;
+  groom: string | number;
+  printed_elsewhere: number | null;
+};
+type MatchedMoon = { sign: number; nakshatra: number; pada: number };
+/** `kootas` is empty when a birth time leaves the points open. */
+export type Match = {
+  rules_version: string;
+  convention_version: string;
+  lowest: number;
+  highest: number;
+  bride: MatchedMoon | null;
+  groom: MatchedMoon | null;
+  kootas: Koota[];
+  exceptions: ("nadi_close" | "gana_close" | "gana_friends" | "bhakoot_same_lord" | "bhakoot_friends")[];
+};
+
 export type Span = { number: number; start: string; end: string };
 export type Window = { start: string; end: string };
 export type Panchang = {
@@ -114,6 +135,7 @@ export const api = {
   panchang: async (date: string, { latitude, longitude, timezone }: Place): Promise<Panchang> =>
     (await send("POST", "/panchang", { date, latitude, longitude, timezone })).json(),
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
+  match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>
     (await call("PATCH", "/me", changes)).json(),

@@ -1,6 +1,6 @@
 # Jyotish calculation conventions, version 2026.3 (proposed)
 
-The first five rows, Nakshatra, D9, D10, birth time, Vimshottari Dasha and the Panchang rows are built, in `packages/engine`. The values live in [`2026.3.toml`](../packages/engine/medhodya_engine/conventions/2026.3.toml) (2026.2 is the same without sunrise, 2026.1 also without the Dasha), the sources in [RULE_SOURCES.md](RULE_SOURCES.md), and each chart records the version used. Everything else on this page is still a plan. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
+The first five rows, Nakshatra, D9, D10, birth time, Vimshottari Dasha and the Panchang rows are built, in `packages/engine`. The values live in [`2026.3.toml`](../packages/engine/medhodya_engine/conventions/2026.3.toml) (2026.2 is the same without sunrise, 2026.1 also without the Dasha), the sources in [RULE_SOURCES.md](RULE_SOURCES.md), and each chart records the version used. Everything else on this page is still a plan, except Ashtakoota. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
 
 | Topic | Proposed default | Alternatives kept open | Reviewer |
 |---|---|---|---|
@@ -29,7 +29,7 @@ The first five rows, Nakshatra, D9, D10, birth time, Vimshottari Dasha and the P
 Vimshottari order and years: Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17.
 
 ## Not fixed here on purpose
-Ashtakoota tables (Vashya, Yoni, Graha Maitri, Gana), exceptions to Nadi and Bhakoot, Manglik houses and cancellations, Yoga definitions and all career rules differ between traditions. Each gets its own versioned table with a cited source in Phases 4 to 7. None will be filled in from memory.
+Ashtakoota is built as rule set `ashtakoota-2026.1`; its tables and exceptions are in [RULE_SOURCES.md](RULE_SOURCES.md). Manglik houses and cancellations, Yoga definitions and all career rules differ between traditions. Each gets its own versioned table with a cited source in Phases 4 to 7. None will be filled in from memory.
 
 ## Why the node choice matters
 Mean and true Rahu differed by up to 1.8°. In 300 random dates the sign differed in 5.3% and the Nakshatra in 9%. Users comparing us with another app will notice, so the screen states which one is used.

@@ -20,7 +20,7 @@ Free Vedic Jyotish platform, Hindi and English. Read `docs/SYSTEM_ARCHITECTURE.m
 - Report failing tests plainly.
 
 ## Status
-Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, Nakshatra, Pada, D1, D9, D10 and Vimshottari Dasha; the Kundli page shows them for birth details that are used once and not saved. The Panchang page shows one day at one place. On 25 December 2026 the founder approved building the remaining features, one pull request each. Public launch and any paid service still need the founder.
+Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, Nakshatra, Pada, D1, D9, D10 and Vimshottari Dasha; the Kundli page shows them for birth details that are used once and not saved. The Panchang page shows one day at one place. The marriage page gives Ashtakoota points for two births, not reviewed yet. On 25 December 2026 the founder approved building the remaining features, one pull request each. Public launch and any paid service still need the founder.
 
 ## Commands
 | Command | Does |
