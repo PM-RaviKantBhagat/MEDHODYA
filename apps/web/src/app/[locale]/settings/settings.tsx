@@ -40,7 +40,7 @@ export function Settings() {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 border-t-2 border-ink pt-5">
+    <section className="flex flex-col gap-4 border-t border-line pt-5">
       <h2>{title}</h2>
       {children}
     </section>
@@ -114,7 +114,7 @@ function ConsentRecord({ consents }: { consents: Consents }) {
           </Link>
         </p>
       )}
-      <p className="text-ink-soft">{t("settings.consentsNote")}</p>
+      <p className="text-soft">{t("settings.consentsNote")}</p>
     </>
   );
 }

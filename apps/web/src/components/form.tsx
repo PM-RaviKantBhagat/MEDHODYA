@@ -15,7 +15,7 @@ export function Field({ label, hint, ...input }: { label: string; hint?: string 
       </label>
       <input id={id} className="field" aria-describedby={hint ? `${id}-hint` : undefined} {...input} />
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-ink-soft">
+        <p id={`${id}-hint`} className="mt-1 text-sm text-soft">
           {hint}
         </p>
       )}
@@ -61,7 +61,7 @@ export function Problem({ action }: { action: Action }) {
   const t = useTranslations("errors");
   return (
     <div role="alert">
-      {action.error && <p className="border-l-4 border-rani bg-haldi-pale px-4 py-2">{t(action.error)}</p>}
+      {action.error && <p className="note">{t(action.error)}</p>}
     </div>
   );
 }
@@ -69,7 +69,7 @@ export function Problem({ action }: { action: Action }) {
 export function Done({ children }: { children: ReactNode }) {
   return (
     <div role="status">
-      {children && <p className="border-l-4 border-leaf px-4 py-2 font-semibold text-leaf">{children}</p>}
+      {children && <p className="note note-good font-semibold">{children}</p>}
     </div>
   );
 }

@@ -61,7 +61,7 @@ function arrange(names: string[], rows: Row[]) {
     .map(({ y, fits }) => ({ y, text: names.slice(next, (next += fits)).join(" ") }));
 }
 
-export function Drawing({ chart, division, style }: { chart: Chart; division: Division; style: Style }) {
+export function Drawing({ chart, division, style, picked }: { chart: Chart; division: Division; style: Style; picked?: number | null }) {
   const t = useTranslations("kundli");
   const signs = t.raw("signs") as string[];
   const lagna = chart.ascendant?.[division] ?? null;
@@ -82,10 +82,10 @@ export function Drawing({ chart, division, style }: { chart: Chart; division: Di
   return (
     <svg className={`kundli kundli-${style}`} viewBox="-2 -2 404 404" role="img" aria-label={t("drawing", { chart: title, style: t(style) })}>
       {cells.map(({ shape, sign, isLagna }) => (
-        <path key={sign} d={shape} className={isLagna ? "kundli-lagna" : undefined} />
+        <path key={sign} d={shape} className={[isLagna && "kundli-lagna", sign + 1 === picked && "kundli-picked"].filter(Boolean).join(" ") || undefined} />
       ))}
-      {cells.map(({ sign, x, label, names }) => (
-        <g key={sign} data-sign={sign + 1}>
+      {cells.map(({ sign, isLagna, x, label, names }) => (
+        <g key={sign} data-sign={sign + 1} className={isLagna ? "kundli-on-lagna" : undefined}>
           <text x={label[0]} y={label[1]} className="kundli-sign">
             {style === "north" ? sign + 1 : signs[sign]}
           </text>

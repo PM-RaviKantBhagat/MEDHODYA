@@ -24,7 +24,7 @@ export default async function FeaturePage({ params }: Props) {
   const t = await getTranslations();
   return (
     <NarrowPage title={t(`features.${feature}.name`)}>
-      <p className="w-fit bg-haldi px-3 py-1 font-semibold">{t("unavailable.status")}</p>
+      <p className="pill w-fit rounded-full bg-raised px-4 pb-1 [--pad:0.25rem] font-semibold">{t("unavailable.status")}</p>
       <p className="text-lg">{t(`features.${feature}.about`)}</p>
       <p>{t("unavailable.body")}</p>
       <p>

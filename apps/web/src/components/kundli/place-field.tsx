@@ -70,7 +70,7 @@ export function PlaceField({ chosen, onChoose }: { chosen: Place | null; onChoos
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-lg font-semibold">
+      <label htmlFor={id} className="mb-2 block text-xl font-bold">
         {t("kundli.place")}
       </label>
       <input
@@ -95,7 +95,7 @@ export function PlaceField({ chosen, onChoose }: { chosen: Place | null; onChoos
         role="listbox"
         aria-label={t("kundli.place")}
         hidden={!open}
-        className="border-2 border-t-0 border-ink-soft"
+        className="mt-1 overflow-hidden rounded-xl bg-raised"
       >
         {found?.map((place, i) => (
           <li
@@ -103,7 +103,7 @@ export function PlaceField({ chosen, onChoose }: { chosen: Place | null; onChoos
             id={`${id}-${i}`}
             role="option"
             aria-selected={i === active}
-            className="flex min-h-11 cursor-pointer items-center px-3 py-1 hover:bg-haldi-pale aria-selected:bg-haldi"
+            className="flex min-h-11 cursor-pointer items-center px-4 py-1.5 hover:bg-line aria-selected:bg-haldi aria-selected:font-semibold aria-selected:text-ink"
             onPointerDown={(e) => e.preventDefault()} // keeps the focus, and so the list, in place
             onClick={() => choose(place)}
           >
@@ -115,12 +115,12 @@ export function PlaceField({ chosen, onChoose }: { chosen: Place | null; onChoos
         {found && t("kundli.placesFound", { count: found.length })}
       </p>
       {problem && (
-        <p role="alert" className="mt-1 border-l-4 border-rani bg-haldi-pale px-4 py-2">
+        <p role="alert" className="note mt-2">
           {t(`errors.${problem}`)}
         </p>
       )}
       {!chosen && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-ink-soft">
+        <p id={`${id}-hint`} className="mt-1 text-sm text-soft">
           {t("kundli.placeHint")}
         </p>
       )}

@@ -12,6 +12,8 @@ Checked 25 December 2026. Prices are list prices in US dollars before tax. Pages
 | API hosting | Google Cloud Run, Mumbai | [Tier 1 pricing, monthly free allowance](https://cloud.google.com/run/pricing)†; runs a normal container, so it can move |
 | Astronomy | Skyfield 1.55 with JPL DE440 | See below |
 | Birthplaces | GeoNames, a file inside the API, made by `scripts/build_places.py` | [Attribution licence, commercial use allowed](http://www.geonames.org/export/); no birthplace leaves our servers. Every town in India above 1,000 people and elsewhere above 15,000 |
+| Typeface | Anek Devanagari, one variable font for Hindi and English, served from our own site | [SIL Open Font License](https://github.com/EkType/Anek) |
+| Pictures of planets, sky and instruments | Drawn in code in `apps/web/src/components/sky/` | Our own. The sky's colour uses a rough Sun height; every position shown comes from the engine |
 | Timezones | IANA database, pinned version | Handles India's wartime clock changes |
 
 ## Ephemeris licensing
