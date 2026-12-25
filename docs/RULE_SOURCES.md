@@ -113,6 +113,27 @@ Built in [`yogas.py`](../packages/engine/medhodya_engine/yogas.py) as `yogas-202
 
 Kaal Sarp Dosha and Sade Sati: no passage was found in the texts we hold, so neither is shown.
 
+## Career
+
+Built in [`career.py`](../packages/engine/medhodya_engine/career.py) as `career-2026.1`, from Brihat Jataka chapter 10: Iyer pp. 110 to 112, compared with the Sanskrit in GRETIL (BJ 10.1 to 10.4). Iyer was read from computer text of two scans, not from the page images.
+
+| Rule used | Passage |
+|---|---|
+| A planet in the 10th sign from the Lagna or the Moon gives wealth through the father (Sun), mother (Moon), an enemy (Mars), a friend (Mercury), a brother (Jupiter), the wife or women (Venus), a servant (Saturn) | 10.1 |
+| Only if there is none: the lords of the 10th from the Lagna, the Moon and the Sun, then the lords of the Navamsas they stand in | 10.1, with Iyer's note c |
+| The work each of those Navamsa lords stands for | 10.2 and 10.3 |
+| The planet in a friend's, an enemy's or its own sign; the Sun exalted | 10.4 |
+| Mercury, Jupiter and Venus in 11, 1 or 2 | 10.4 |
+
+**For the reviewer to settle**
+
+1. **Strength.** Verse 4 asks for strong planets. Strength is not weighed yet, and the page says so.
+2. **Friends and enemies** are the natural ones used in marriage matching. Friendship by place in the chart is not added.
+3. **All three benefics** are asked for in 11, 1 or 2. The verse only says "benefics". The Moon is not counted.
+4. **Whole signs.** The 10th is the 10th sign, as everywhere in the app.
+5. **When.** Iyer adds that the wealth comes in that planet's Dasha. The verse does not say it, so the page does not either.
+6. **The 10th house and D10.** Other books read work from the lord of the 10th and from D10. No passage for those has been checked, so the page gives no reading of them.
+
 ## Marriage matching (Ashtakoota)
 
 Built in [`matching.py`](../packages/engine/medhodya_engine/matching.py) as `ashtakoota-2026.1`. All tables were read from the page images, not from the computer's text.
