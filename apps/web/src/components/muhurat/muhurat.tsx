@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Form, Select, text } from "@/components/form";
+import { ResultExplainer } from "@/components/explanation/result-explainer";
 import { PlaceField, usePlaceName } from "@/components/kundli/place-field";
 import { dateIn, NEW_DELHI } from "@/components/panchang/panchang";
 import { Scene } from "@/components/sky/scene";
@@ -156,6 +157,7 @@ function Found({ first, place, found }: Shown) {
         <p className="mt-2">{t("ask")}</p>
       </section>
 
+      <ResultExplainer topic="muhurat" />
       <section className="max-w-[44rem]">
         <h3 className="text-2xl font-bold">{t("method")}</h3>
         <p className="mt-2">{t("source", { rules: found.rules_version, version: found.convention_version })}</p>
