@@ -1,6 +1,6 @@
-# Jyotish calculation conventions, version 2026.1 (proposed)
+# Jyotish calculation conventions, version 2026.2 (proposed)
 
-The first five rows, Nakshatra, D9, D10 and birth time are built, in `packages/engine`. The values live in [`2026.1.toml`](../packages/engine/medhodya_engine/conventions/2026.1.toml), and each chart records the version used. Everything else on this page is still a plan. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
+The first five rows, Nakshatra, D9, D10, birth time and Vimshottari Dasha are built, in `packages/engine`. The values live in [`2026.2.toml`](../packages/engine/medhodya_engine/conventions/2026.2.toml) (2026.1 is the same without the Dasha), the sources in [RULE_SOURCES.md](RULE_SOURCES.md), and each chart records the version used. Everything else on this page is still a plan. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
 
 | Topic | Proposed default | Alternatives kept open | Reviewer |
 |---|---|---|---|
@@ -14,7 +14,7 @@ The first five rows, Nakshatra, D9, D10 and birth time are built, in `packages/e
 | Nakshatra | 27 equal parts of 13°20', Pada 3°20'. A boundary belongs to the next part | | |
 | D9 | Nine parts of 3°20', counted continuously from Aries | | |
 | D10 | Ten parts of 3°. Odd signs count from the sign itself, even signs from the ninth | Other published variants | Yes |
-| Dasha | Vimshottari, 120 years, from the Moon's position in its Nakshatra | | |
+| Dasha | Vimshottari, 120 years, from the Moon's arc in its Nakshatra | By the time spent in the Nakshatra | **Yes** |
 | Dasha year | 365.25 days | 360 days, sidereal year | **Yes, moves dates** |
 | Dignity | Exaltation, debilitation, own sign, Moolatrikona, friendships from a cited table | | Yes |
 | Combustion | Off until a cited table is approved | | Yes |

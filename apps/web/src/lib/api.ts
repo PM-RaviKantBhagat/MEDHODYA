@@ -48,6 +48,8 @@ export type Position = Record<Settled, number | null> & {
 };
 export const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"] as const;
 export type Planet = (typeof PLANETS)[number];
+export type Period = { lord: Planet; start: string; end: string; periods: Period[] };
+export type Dasha = { year_days: number; shift_days: number; periods: Period[] };
 export type Chart = {
   engine_version: string;
   ephemeris_version: string;
@@ -59,6 +61,7 @@ export type Chart = {
   has_birth_time: boolean;
   ascendant: Position | null;
   planets: Record<Planet, Position>;
+  dasha: Dasha | null;
   warnings: string[];
 };
 
