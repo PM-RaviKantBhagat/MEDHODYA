@@ -421,9 +421,9 @@ id = "manglik"
 ask_hi = "मांगलिक दोष क्या है?"
 ask_en = "What is Manglik Dosha?"
 asks = ["manglik", "mangal dosh", "मंगल दोष", "manglik hona kya hai", "am i manglik", "kya main manglik hoon", "kuja dosha", "manglik marriage", "manglik ki shaadi", "mangal dosh nivaran", "मांगलिक की शादी"]
-hi = "हमारे ग्रंथालय की पुस्तकों में मांगलिक नाम का कोई अंश नहीं मिला, इसलिए स्रोत के बिना हम इसका नियम नहीं बता सकते। लोग आमतौर पर इसे कुछ भावों में मंगल के होने से जोड़ते हैं, पर कौन-से भाव और कौन-से अपवाद, इस पर ज्योतिषियों में मतभेद है। केवल इस एक बात पर किसी रिश्ते का निर्णय न लें।"
-en = "We found no passage in our Library that names Manglik Dosha, so we cannot state a rule for it without a source. People usually tie it to Mars being in certain houses, but astrologers differ on which houses and which exceptions. Do not decide a match on this one point."
-page = "marriage"
+hi = "हमारे ग्रंथालय की पुस्तकों में मांगलिक नाम का कोई अंश नहीं मिला। हमारा कुंडली पृष्ठ एक दूसरी पुस्तक, मुहूर्त प्रकाश (1900), का नियम दिखाता है: लग्न से 1, 4, 7, 8 या 12वें भाव में मंगल, और इनमें से किसी में शनि हो तो दोष नहीं। दूसरी परंपराएँ और नियम गिनती हैं। केवल इस एक बात पर किसी रिश्ते का निर्णय न लें।"
+en = "We found no passage in our Library that names Manglik Dosha. Our Kundli page shows the rule of another book, Muhurta Prakash (1900): Mars in house 1, 4, 7, 8 or 12 from the Lagna, and no Dosha if Saturn is in one of those houses. Other traditions count differently. Do not decide a match on this one point."
+page = "kundli"
 
 [[answer]]
 id = "kaal-sarp"
