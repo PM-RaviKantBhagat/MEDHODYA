@@ -40,6 +40,7 @@ export function CareerAnalysis() {
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [expandedPlanet, setExpandedPlanet] = useState<string | null>(null);
 
   async function searchPlaces(value: string) {
     setPlaceQuery(value);
@@ -145,14 +146,39 @@ export function CareerAnalysis() {
               <thead className="bg-raised"><tr>
                 {[hi ? "ग्रह" : "Planet", "D1", hi ? "भाव" : "House", "D9", "D10", hi ? "वक्री" : "Retrograde"].map(x => <th key={x} className="p-3 text-left font-semibold">{x}</th>)}
               </tr></thead>
-              <tbody>{report.chart_observations.filter(x => x.key !== "ascendant").map(row => <tr key={row.key} className="border-t border-line">
-                <td className="p-3">{row.label}</td>
-                <td className="p-3">{row.d1_sign == null ? "—" : (hi ? signsHi : signsEn)[row.d1_sign]}</td>
-                <td className="p-3">{row.d1_house ?? "—"}</td>
-                <td className="p-3">{row.d9_sign == null ? "—" : (hi ? signsHi : signsEn)[row.d9_sign]}</td>
-                <td className="p-3">{row.d10_sign == null ? "—" : (hi ? signsHi : signsEn)[row.d10_sign]}</td>
-                <td className="p-3">{row.retrograde == null ? "—" : row.retrograde ? (hi ? "हाँ" : "Yes") : (hi ? "नहीं" : "No")}</td>
-              </tr>)}</tbody>
+              <tbody>{report.chart_observations.filter(x => x.key !== "ascendant").map(row => {
+                const planetNotes: Record<string, [string, string]> = {
+                  sun: ["Identity, confidence and authority are traditional symbolic themes associated with the Sun.", "सूर्य को परंपरागत रूप से आत्मविश्वास, पहचान और अधिकार जैसे विषयों का प्रतीक माना जाता है।"],
+                  moon: ["The Moon is traditionally associated with emotions, habits and the mind.", "चंद्रमा को परंपरागत रूप से मन, भावनाओं और आदतों से जोड़ा जाता है।"],
+                  mars: ["Mars is traditionally associated with energy, initiative and action.", "मंगल को परंपरागत रूप से ऊर्जा, पहल और कार्य करने की क्षमता से जोड़ा जाता है।"],
+                  mercury: ["Mercury is traditionally associated with learning, communication and analysis.", "बुध को परंपरागत रूप से सीखने, संवाद और विश्लेषण से जोड़ा जाता है।"],
+                  jupiter: ["Jupiter is traditionally associated with knowledge, teaching and guidance.", "गुरु को परंपरागत रूप से ज्ञान, शिक्षा और मार्गदर्शन से जोड़ा जाता है।"],
+                  venus: ["Venus is traditionally associated with relationships, creativity and comforts.", "शुक्र को परंपरागत रूप से संबंधों, रचनात्मकता और सुख-सुविधाओं से जोड़ा जाता है।"],
+                  saturn: ["Saturn is traditionally associated with discipline, responsibility and sustained effort.", "शनि को परंपरागत रूप से अनुशासन, जिम्मेदारी और निरंतर प्रयास से जोड़ा जाता है।"],
+                  rahu: ["Rahu is a lunar node, not a physical planet. Traditional texts give it separate symbolic meanings.", "राहु चंद्रमा का एक गणितीय नोड है, भौतिक ग्रह नहीं। पारंपरिक ग्रंथ इसे अलग प्रतीकात्मक अर्थ देते हैं।"],
+                  ketu: ["Ketu is the opposite lunar node, not a physical planet. Its interpretation depends on the full chart and tradition.", "केतु राहु के विपरीत स्थित चंद्र नोड है, भौतिक ग्रह नहीं। इसकी व्याख्या पूरी कुंडली और परंपरा पर निर्भर करती है।"]
+                };
+                const note = planetNotes[row.key] ?? [ "This is the calculated placement for this chart.", "यह इस कुंडली के लिए गणना की गई स्थिति है।" ];
+                const signD1 = row.d1_sign == null ? null : (hi ? signsHi : signsEn)[row.d1_sign];
+                const signD9 = row.d9_sign == null ? null : (hi ? signsHi : signsEn)[row.d9_sign];
+                const signD10 = row.d10_sign == null ? null : (hi ? signsHi : signsEn)[row.d10_sign];
+                const open = expandedPlanet === row.key;
+                return <><tr key={row.key} className="border-t border-line">
+                  <td className="p-3"><button type="button" aria-expanded={open} onClick={() => setExpandedPlanet(open ? null : row.key)} className="font-semibold underline-offset-4 hover:underline">{row.label} <span aria-hidden="true">{open ? "−" : "+"}</span><span className="sr-only">{hi ? "विवरण खोलें" : "Show explanation"}</span></button></td>
+                  <td className="p-3">{signD1 ?? "—"}</td>
+                  <td className="p-3">{row.d1_house ?? "—"}</td>
+                  <td className="p-3">{signD9 ?? "—"}</td>
+                  <td className="p-3">{signD10 ?? "—"}</td>
+                  <td className="p-3">{row.retrograde == null ? "—" : row.retrograde ? (hi ? "हाँ" : "Yes") : (hi ? "नहीं" : "No")}</td>
+                </tr>{open && <tr key={row.key + "-explain"} className="border-t border-line bg-raised"><td colSpan={6} className="p-4">
+                  <p className="font-semibold">{hi ? "इस ग्रह का आसान अर्थ" : "In simple terms"}</p>
+                  <p className="mt-1 text-sm">{hi ? note[1] : note[0]}</p>
+                  <p className="mt-3 text-sm">{hi ? "आपकी गणना:" : "Your calculated placements:"} {hi ? "D1" : "D1"}: {signD1 ?? "—"} · {hi ? "भाव" : "House"}: {row.d1_house ?? "—"} · D9: {signD9 ?? "—"} · D10: {signD10 ?? "—"}.</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{hi
+                    ? "यह ग्रह का पारंपरिक सामान्य प्रतीकात्मक अर्थ है, आपकी नौकरी या भविष्य का निष्कर्ष नहीं। इस स्थिति का करियर से संबंध तभी बताया जाएगा जब संबंधित नियमों की शास्त्रीय स्रोतों से पुष्टि और विशेषज्ञ समीक्षा हो।"
+                    : "This is a general traditional symbolism, not a conclusion about your job or future. A career-specific reading will be shown only after the relevant rule is supported by classical sources and reviewed by an expert."}</p>
+                </td></tr>}</>;
+              })}</tbody>
             </table>
           </div>
         </div>
