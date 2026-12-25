@@ -4,7 +4,7 @@
 # Library]. The words are left out only where the page is a table. Every quoted page was compared with its image.
 # No Jyotishi has reviewed the answers, and the page says so.
 # asks: other ways to ask, in Hindi, English and Hindi typed in English letters. page: a page of the site to open.
-# ready: offered as a question to tap.
+# ready: offered as a question to tap. reading: the part of one's own chart to offer with the answer: all, marriage or work.
 
 # ---------- What Jyotish is ----------
 
@@ -608,9 +608,10 @@ id = "my-chart"
 ask_hi = "मेरी राशि, नक्षत्र या दशा क्या है?"
 ask_en = "What is my sign, Nakshatra or Dasha?"
 asks = ["apni rashi kaise jane", "how to find my moon sign", "make my kundli", "meri kundli banao", "मेरी कुंडली बनाओ", "find my nakshatra", "read my chart", "meri kundli dekho", "मेरी राशि क्या है"]
-hi = "यह जन्म की तारीख, समय और स्थान से गणना करके ही पता चलता है, और सहायक गणना नहीं करता। कुंडली पृष्ठ पर विवरण भरें। वहाँ राशि, लग्न, नक्षत्र और चल रही दशा सब दिखेंगे, और विवरण सहेजा नहीं जाता। यहाँ जन्म का विवरण न लिखें।"
-en = "That has to be calculated from the date, time and place of birth, and the Companion does not calculate. Use the Kundli page. It shows your sign, Lagna, Nakshatra and current Dasha, and does not save your details. Please do not type birth details here."
+hi = "यह जन्म की तारीख, समय और स्थान से गणना करके ही पता चलता है। नीचे अपना विवरण भरें, तो दिखेगा कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है और किन पृष्ठों पर। पूरी कुंडली कुंडली पृष्ठ पर है। विवरण सहेजा नहीं जाता।"
+en = "That has to be calculated from the date, time and place of birth. Fill in the form below to see which places in your chart an old book speaks of, and on which pages. The whole chart is on the Kundli page. Your details are not saved."
 page = "kundli"
+reading = "all"
 
 [[answer]]
 id = "future-marriage"
@@ -618,9 +619,10 @@ kind = "boundary"
 ask_hi = "मेरी शादी कब होगी?"
 ask_en = "When will I get married?"
 asks = []
-hi = "हम शादी की तारीख नहीं बताते। कोई पुस्तक या गणना इसे पक्का नहीं बता सकती, और जो ऐसा दावा करे उससे सावधान रहें। आप कुंडली पृष्ठ पर अपना सातवाँ भाव और दशा देख सकते हैं, या विवाह मिलान पृष्ठ पर दो कुंडलियाँ मिला सकते हैं।"
-en = "We do not predict a wedding date. No book or calculation can say it for certain, and anyone who claims to should be treated with care. You can look at your seventh house and Dasha on the Kundli page, or compare two charts on the Marriage page."
+hi = "हम शादी की तारीख नहीं बताते। कोई पुस्तक या गणना इसे पक्का नहीं बता सकती, और जो ऐसा दावा करे उससे सावधान रहें। नीचे आप देख सकते हैं कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है। विवाह मिलान पृष्ठ पर दो कुंडलियाँ मिला सकते हैं।"
+en = "We do not predict a wedding date. No book or calculation can say it for certain, and anyone who claims to should be treated with care. Below you can see which places in your chart an old book speaks of, and on the Marriage page you can compare two charts."
 page = "marriage"
+reading = "marriage"
 
 [[answer]]
 id = "future-work"
@@ -628,8 +630,9 @@ kind = "boundary"
 ask_hi = "मुझे नौकरी कब मिलेगी?"
 ask_en = "When will I get a job?"
 asks = []
-hi = "हम यह नहीं बता सकते कि नौकरी या तरक्की कब मिलेगी। यह आपकी तैयारी, मौके और कई ऐसी बातों पर निर्भर है जो कुंडली में नहीं होतीं। आप पूछ सकते हैं कि पुराने ग्रंथ काम-काज को कुंडली में कहाँ देखते हैं।"
-en = "We cannot tell you when a job or promotion will come. It depends on your preparation, openings and much else that no chart holds. You can ask where the old books look for work in a chart."
+hi = "हम यह नहीं बता सकते कि नौकरी या तरक्की कब मिलेगी। यह आपकी तैयारी, मौके और कई ऐसी बातों पर निर्भर है जो कुंडली में नहीं होतीं। नीचे आप देख सकते हैं कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है।"
+en = "We cannot tell you when a job or promotion will come. It depends on your preparation, openings and much else that no chart holds. Below you can see which places in your chart an old book speaks of."
+reading = "work"
 
 [[answer]]
 id = "future-children"
@@ -673,9 +676,10 @@ kind = "boundary"
 ask_hi = "मेरा भविष्य क्या है?"
 ask_en = "What is my future?"
 asks = ["mera bhavishya batao", "predict my future", "भविष्य बताओ", "aaj ka rashifal", "आज का राशिफल", "daily horoscope", "today's horoscope", "will he come back", "will i pass the exam", "kya mera pyar milega", "bhavishyavani", "exam result", "court case", "ex love back"]
-hi = "हम भविष्यवाणी या दैनिक राशिफल नहीं देते, क्योंकि उसे सच्चाई से लिखा नहीं जा सकता। आप अपनी कुंडली और चल रही दशा देख सकते हैं, और यहाँ पूछ सकते हैं कि पुराने ग्रंथ उनका क्या अर्थ बताते हैं।"
-en = "We do not give predictions or a daily horoscope, because no one can write one honestly. You can see your chart and current Dasha, and ask here what the old books say they mean."
+hi = "कोई भी आपका भविष्य पक्का नहीं बता सकता, और हम दैनिक राशिफल नहीं देते, क्योंकि उसे सच्चाई से लिखा नहीं जा सकता। नीचे आप देख सकते हैं कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है।"
+en = "No one can tell your future for certain, and we give no daily horoscope, because no one can write one honestly. Below you can see which places in your chart an old book speaks of."
 page = "kundli"
+reading = "all"
 
 [[answer]]
 id = "distress"

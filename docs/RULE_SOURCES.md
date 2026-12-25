@@ -134,6 +134,50 @@ Built in [`career.py`](../packages/engine/medhodya_engine/career.py) as `career-
 5. **When.** Iyer adds that the wealth comes in that planet's Dasha. The verse does not say it, so the page does not either.
 6. **The 10th house and D10.** Other books read work from the lord of the 10th and from D10. No passage for those has been checked, so the page gives no reading of them.
 
+## Readings: what the books say of one chart
+
+Rules are in [`readings.py`](../packages/engine/medhodya_engine/readings.py) as `readings-2026.1`. The words are in [`readings.toml`](../apps/api/medhodya/data/readings.toml): 195 entries in Hindi and English, each with scan, verse and usually a short quote. Built for Kundli, Career, Life Journey, Marriage matching and the Companion. No AI runs in the app for this. The wording was drafted with Claude from the pages and is **not reviewed**.
+
+**Every rule is a candidate, so users do not see any reading yet.** They see which places in their chart the book speaks of, and the pages. The API leaves the words out unless `MEDHODYA_SHOW_CANDIDATE_READINGS=true`, which is for local work and the reviewer only. `candidates()` in [`knowledge/readings.py`](../apps/api/medhodya/knowledge/readings.py) gives each rule as a record for the review: id, tradition, condition, what it needs, interpretation in both languages, passages, edition, textual support, contradictions, status and reviewer fields.
+
+The rules for the kind of Dasha, the shares of verse 20.11, house lords, Rahu and Ketu, and planets lost in the Sun's light are code in the engine. They have no record in `candidates()` and also need approval. They are withheld with the rest.
+
+Pages of Brihat Jataka (Iyer, 1885) and Jataka Chandrika (Suryanarain Row, 1900) were compared with their page images. The image of Iyer p. 144 (verse 14.5) is blurred, so that verse rests on the computer text.
+
+| Rule used | Passage |
+|---|---|
+| Moon in the 27 Nakshatras | Brihat Jataka 16.1 to 16.14, pp. 157 to 160 |
+| Moon in the signs | 17.1 to 17.12, pp. 161 to 164 |
+| Sun, Mars, Mercury, Jupiter, Venus and Saturn in the signs | 18.1 to 18.19, pp. 165 to 171 |
+| Rising sign | Satyacharya, in Iyer's note to 18.20, pp. 171 to 175 |
+| Two planets in one sign; three or more are read as pairs | 14.1 to 14.5, pp. 142 to 144 |
+| Planets in the houses, with the special rising signs | 20.1 to 20.9, pp. 181 to 184 |
+| How much of a house's good and hard effects comes | 20.11 and note, pp. 185 and 186; neutral signs from Garga in the note to 20.10 |
+| 7th house held or seen by a benefic planet or its lord | 23.1, p. 193 |
+| Kind of Dasha | 8.5 to 8.7 and notes, pp. 79 to 81 |
+| Effects of each planet's Dasha | 8.12 to 8.19, pp. 84 to 86 |
+| A planet's sign, house and company take effect in its own Dasha | 8.20, p. 87 |
+| House lords, Rahu and Ketu in Vimshottari | Jataka Chandrika, stanzas 5 to 8, 10 and 12, pp. 6 to 13 |
+| What the houses stand for | Brihat Jataka 1.15 and note, pp. 11 and 12 |
+| Planets lost in the Sun's light | Surya Siddhanta 9.6 to 9.9 (Burgess p. 223) and 10.1 (p. 226, computer text) |
+
+**Left out on purpose:** death, illness, disability, children, looks, and insults about caste, sex or women. The entry is then marked `partly`, and the page says that the verse holds more. Jataka Chandrika's stanzas on death are not used.
+
+**For the reviewer to settle**
+
+0. **Tradition.** Brihat Jataka is by Varahamihira. It is not a Parashari text. Whether its rules may stand beside Parashari ones is for the founder and the reviewer. The records carry `tradition = "varahamihira"`.
+1. **The Dasha system.** Brihat Jataka gives the effects of chapter 8 with a Dasha system of its own. Iyer notes (p. 90) that astrologers use the Nakshatra Dashas instead. The page uses the effects with Vimshottari and says so.
+2. **Kind of Dasha.** Verses 8.5 to 8.7 overlap. A good sign with a bad Navamsa is taken as mixed (8.7) before 8.6 is looked at. "Moving toward" exaltation is read from the place in the zodiac, not from daily motion. Positions the verses do not name are "open", and both sides are shown. Bright discs, Upachaya places and planetary war (note to 8.19) are not weighed.
+3. **Strength.** 17.13 wants the planet, its sign and the lord of the sign to be strong. That is not weighed for signs and Nakshatras. The page says so.
+4. **Friends and enemies** are the natural ones used elsewhere here.
+5. **Moolatrikona** is the whole sign, as in 1.14. Shadbala uses Parashara's degrees.
+6. **House lords.** The lord of the 1st counts as a trine lord, from the note to stanza 6. The Moon and Mercury always count as benefics when they rule the 4th, 7th or 10th. The full-Moon and company conditions in the note, and the joint rule of stanza 13, are not applied.
+7. **Sights** on the 7th house are the full ones only. The Moon is not counted as a benefic there.
+8. **Lost in the Sun's light** is worked out for the stated birth time, and only from the distance in rising or setting time.
+9. **Two readings.** For the Sun in the 6th and the 9th house Iyer's notes give opposite readings. The verse is shown, with a note.
+10. **Chapter 19** (sights on the Moon) and Jataka Chandrika's rules for each Lagna are not used.
+11. **Wording.** Kings and ministers are given as rulers, government or office. Statements about a wife are given for a partner of either sex.
+
 ## Ashtakavarga
 
 Built in [`ashtakavarga.py`](../packages/engine/medhodya_engine/ashtakavarga.py) as `ashtakavarga-2026.1`.

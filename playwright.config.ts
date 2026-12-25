@@ -16,6 +16,9 @@ export default defineConfig({
     command: "npm start -- --production",
     // A new start is ready when both the web app and the API answer. Playwright's own check covers one address.
     ...(process.env.CI ? { wait: { stdout: /4\/4 Ready/ } } : { url: "http://127.0.0.1:8000/api/v1/health" }),
+    // The tests also cover readings that wait for a Jyotishi. Users do not get them. A site you started
+    // yourself needs the same variable.
+    env: { MEDHODYA_SHOW_CANDIDATE_READINGS: "true" },
     timeout: 600_000,
     reuseExistingServer: !process.env.CI,
     gracefulShutdown: { signal: "SIGTERM", timeout: 5_000 },

@@ -34,6 +34,7 @@ class Reply(BaseModel):
     text: str | None
     sources: list[Source]
     open_page: str | None
+    reading: companion.Reading | None
     passages: list[Passage]
     all_words: bool
     related: list[str]
@@ -55,6 +56,7 @@ def ask(asked: Question) -> Reply:
         text=answer.text[language] if answer else None,
         sources=[Source.model_validate(quote) for quote in answer.quotes] if answer else [],
         open_page=answer.page if answer else None,
+        reading=answer.reading if answer else None,
         passages=[Passage.model_validate(passage) for passage in reply.passages],
         all_words=reply.all_words,
         related=[other.ask[language] for other in reply.related],

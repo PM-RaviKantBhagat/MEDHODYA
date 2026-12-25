@@ -2,7 +2,7 @@
 
 A free Vedic Jyotish platform for India, in Hindi and English: reproducible chart calculations, traditional interpretations with sources, and an AI companion that explains but never calculates.
 
-**Status: in development, not launched.** Accounts, Kundli, Panchang, marriage matching, Muhurat, the Library and a Companion without AI work in Hindi and English. No Jyotishi has reviewed the interpretations, and the site says so. Career is not built.
+**Status: in development, not launched.** Accounts, Kundli, Panchang, marriage matching, Muhurat, the Library and a Companion without AI work in Hindi and English. No Jyotishi has reviewed the interpretations, and the site says so. Readings from old books are built but hidden until a Jyotishi approves them.
 
 Astrology is a traditional interpretive system. Its predictions are not scientifically established.
 

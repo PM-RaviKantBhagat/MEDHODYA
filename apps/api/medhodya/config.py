@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     token_issuer: str | None = None
     # Comma-separated web origins allowed to call the API.
     web_origins: str = ""
+    # Shows readings that no Jyotishi has approved. For local work and the reviewer only, never for users.
+    show_candidate_readings: bool = False
 
     @property
     def issuer(self) -> str:

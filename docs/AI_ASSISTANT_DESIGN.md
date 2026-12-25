@@ -6,9 +6,9 @@ The founder asked for no running cost, so the Companion at `/features/companion`
 1. The question is read with the Library's glossary, in Hindi, English or Hindi typed in English letters.
 2. If it fits one of the answers in [`answers.toml`](../apps/api/medhodya/data/answers.toml), that answer is shown. The answers were written ahead of time in both languages, each from quoted pages that were compared with the page image.
 3. Otherwise the closest passages of the Library are shown as printed, with a note that there is no ready answer.
-4. Questions about the asker's own chart lead to the Kundli page, questions about the future are declined, and signs of distress bring the Tele-MANAS helpline, 14416.
+4. Questions about the asker's own chart, future, marriage or work are answered with what cannot be known, and a birth form is offered below. It shows which places in that chart Brihat Jataka speaks of, matched by the engine (`POST /readings`). What the book says stays hidden until a Jyotishi approves the rules. Questions about health, death, children and money get no such form, and signs of distress bring the Tele-MANAS helpline, 14416.
 
-It never states a planetary position, Dasha, score or time. Questions are not stored or logged. The answers are marked as not reviewed until a Jyotishi approves them. [`companion_questions.py`](../tests/api/companion_questions.py) holds about 250 test questions with the answer each must get. They were used to tune the matching, so real questions will be missed more often than these.
+The Companion itself never states a planetary position, Dasha, score or time. They come from the engine. Questions are not stored or logged. The answers are marked as not reviewed until a Jyotishi approves them. [`companion_questions.py`](../tests/api/companion_questions.py) holds about 250 test questions with the answer each must get. They were used to tune the matching, so real questions will be missed more often than these.
 
 To add an answer: add it to `answers.toml` with its quotes and to the test questions. The tests check that each quote stands on the page named.
 

@@ -29,7 +29,7 @@
     "panchang": { "name": "Panchang", "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date." },
     "muhurat": { "name": "Muhurat", "about": "Traditional timings for an occasion, with the rules used to find them." },
     "library": { "name": "Library", "about": "Search old books on Jyotish and the Vedas. Every passage comes with its book, page and a link to the scan." },
-    "companion": { "name": "Companion", "about": "Ask about Jyotish in Hindi or English. Answers come from old books, with the page. It never calculates and never predicts." },
+    "companion": { "name": "Companion", "about": "Ask about Jyotish in Hindi or English. Answers come from old books, with the page. For your own chart it can show which places a book speaks of." },
     "life-journey": {
       "name": "Life Journey",
       "about": "The planetary periods of your past 15 years and of the next one, five and ten years."
@@ -1021,8 +1021,8 @@
     "nothing": "I have no answer for this, and found nothing in our books. Try asking in other words, or ask about planets, signs, houses, Dasha or the Panchang.",
     "open": {"kundli": "Open Kundli", "marriage": "Open Marriage matching", "panchang": "Open Panchang", "muhurat": "Open Muhurat", "library": "Open the Library"},
     "noticeTitle": "What it does and does not do",
-    "notice": "The Companion is not an AI chat and not a person. It finds answers written ahead of time and passages from our Library. It does not calculate, does not predict, and can misread a question. For health, law or money, ask someone qualified.",
-    "private": "Do not type names or birth details. Your questions are not saved, and disappear when you leave this page."
+    "notice": "The Companion is not an AI chat and not a person. It finds answers written ahead of time and passages from our Library. For your own chart it can show which places an old book speaks of, matched by calculation. It gives no dates for events and can misread a question. For health, law or money, ask someone qualified.",
+    "private": "Do not type names or birth details in the question. Your questions are not saved, and disappear when you leave this page."
   },
   "errors": {
     "city_required": "Pick the city from the list.",
@@ -1151,5 +1151,160 @@
     "source": "Brihat Parashara Hora Shastra, later part, chapter 2, verses 3 to 43. Ayana is counted with motion there, so the columns are seven. Editions differ on some steps, so other programs can show other totals.",
     "review": "A Jyotish reviewer has not confirmed this yet. It is a measure from a book, not a prediction.",
     "unsettled": "Shadbala needs a birth time, and a place where the Sun rises and sets that day, so nothing is shown."
+  },
+  "readings": {
+    "care": "These are old, traditional statements that fit your chart by calculation. They are not proven facts about you, and no Jyotishi has reviewed them. Do not base a decision about health, money, work or marriage on them.",
+    "loading": "Looking up your chart in the books…",
+    "again": "Try again",
+    "noTime": "Without a birth time the houses, the Lagna and the Dasha are not known, so only passages about planets in signs are used.",
+    "byArea": "By part of life",
+    "areas": {
+      "nature": "Nature",
+      "work": "Work",
+      "money": "Money",
+      "learning": "Learning",
+      "name": "Name and respect",
+      "family": "Family",
+      "marriage": "Marriage",
+      "friends": "People around you",
+      "comfort": "Comfort and peace",
+      "travel": "Travel"
+    },
+    "lean": {
+      "good": "The passages lean in favour.",
+      "hard": "The passages lean against.",
+      "mixed": "The passages are divided.",
+      "none": "The passages take no side."
+    },
+    "tally": "{good} for, {hard} against",
+    "marks": {
+      "good": "In favour",
+      "hard": "Against",
+      "plain": "Also said"
+    },
+    "none": "the book says this does not come here",
+    "maybe": "Only for part of the time range you gave",
+    "where": {
+      "rising": "Lagna in {sign}",
+      "star": "Moon in {star}",
+      "sign": "{planet} in {sign}",
+      "house": "{planet} in house {house}",
+      "with": "{one} with {other}",
+      "seventh": "The 7th house"
+    },
+    "passages": "See the {count, plural, one {# passage} other {# passages}} behind this, with pages",
+    "passagesNote": "Quotes are from the English translation of 1885, as a computer read them. Where there is no quote, the scan was hard to read, and the link opens the page.",
+    "partly": "This verse also speaks of things we do not repeat, such as illness, death, children, looks, or insults to a group of people.",
+    "verse": "Verse {verse}",
+    "hidden": "It is lost in the Sun's light, which the book counts like debilitation.",
+    "standing": {
+      "exalted": "It is in its exaltation sign.",
+      "moolatrikona": "It is in its Moolatrikona sign.",
+      "own": "It is in its own sign.",
+      "friend": "It is in a friend's sign.",
+      "neutral": "It is in a neutral sign.",
+      "enemy": "It is in an enemy's sign.",
+      "fallen": "It is in its debilitation sign."
+    },
+    "shares": "By verse 20.11, good effects come {good} and hard ones {hard}.",
+    "asGiven": "The effects come as written, neither more nor less.",
+    "share": {
+      "full": "in full",
+      "three_quarters": "three quarters",
+      "half": "half",
+      "quarter": "one quarter",
+      "under_quarter": "less than a quarter",
+      "none": "not at all"
+    },
+    "review": "Sources: Brihat Jataka of Varahamihira, translated by N. Chidambaram Iyer (1885), chapters 8, 14, 16, 17, 18, 20 and 23. The book says effects come fully only when the planet, its sign and the lord of that sign are strong. That is not weighed here, except for houses. No Jyotishi has confirmed our choice of verses, or the wording.",
+    "periodNow": "The period running now",
+    "periods": "Your periods, one by one",
+    "periodsIntro": "Dates come from our own Vimshottari calculation. What each period is said to bring comes from the books.",
+    "periodsSource": "Kind and effects of a Dasha: Brihat Jataka 8.5 to 8.7 and 8.12 to 8.20, pp. 79 to 87. That book gives them with a Dasha system of its own, and we use them with Vimshottari. House lords, Rahu and Ketu: Jataka Chandrika, stanzas 5 to 12, translated by B. Suryanarain Row (1900), pp. 6 to 13. Houses: Brihat Jataka 1.15, pp. 11 and 12.",
+    "noHouses": "Rahu and Ketu act through houses, and the birth time does not settle those.",
+    "kind": {
+      "good": {
+        "name": "A favourable period.",
+        "why": "{planet} is in its exaltation sign."
+      },
+      "hard": {
+        "name": "A demanding period.",
+        "why": "By sign and Navamsa, {planet} is weakly placed."
+      },
+      "mixed": {
+        "name": "A mixed period.",
+        "why": "The sign of {planet}, its Navamsa and its distance from exaltation do not all point the same way."
+      },
+      "open": {
+        "name": "The book leaves the kind open.",
+        "why": "Its verses name no kind for {planet} as it stands here, so both sides are shown."
+      }
+    },
+    "brings": "What the book gives for this period",
+    "trade": "Work the book links with {planet}: {work}",
+    "tone": {
+      "good": "As a house lord: favourable.",
+      "hard": "As a house lord: demanding.",
+      "mixed": "As a house lord: mixed.",
+      "open": "As a house lord: undecided."
+    },
+    "owns": "Houses ruled by {planet}: {houses}.",
+    "reasons": {
+      "trine": "Lords of the 1st, 5th and 9th do good.",
+      "three_six_eleven": "Lords of the 3rd, 6th and 11th bring difficulty.",
+      "angle_malefic": "A malefic planet that rules the 4th, 7th or 10th does good.",
+      "angle_benefic": "A benefic planet that rules the 4th, 7th or 10th brings difficulty.",
+      "eighth": "The lord of the 8th brings difficulty.",
+      "eighth_harmless": "The Sun and the Moon do no harm as lord of the 8th.",
+      "two_twelve": "Lords of the 2nd and 12th follow the planets they are with and the house they stand in."
+    },
+    "houses": [
+      "the body and fame",
+      "family, wealth and speech",
+      "brothers, sisters and courage",
+      "relatives, education, mother, home and comfort",
+      "intelligence and past karma",
+      "rivals and relatives",
+      "the partner, generosity and respect",
+      "the span of life, on which we give no reading",
+      "virtue, the father and medicine",
+      "work and knowledge",
+      "gain and earning",
+      "loss and travel"
+    ],
+    "node": "{planet} stands in house {house}, which the books link with {about}. It gives the results of that house, and with more force.",
+    "nodeWith": "It also gives the results of the planets with it: {planets}.",
+    "nodeAlone": "No other planet is with it.",
+    "own": "What the book says of {planet} in your chart, and places in this period",
+    "kundli": {
+      "title": "What the books say about you",
+      "intro": "We matched your chart with passages of an old Jyotish book. Each statement names the place in your chart it comes from."
+    },
+    "life": {
+      "title": "What the books say of each period",
+      "intro": "Open a period to read what the old books give for its planet, and for that planet's place in your chart."
+    },
+    "career": {
+      "title": "Work, money and name in your chart",
+      "intro": "What the books say on work, money, name and learning, and which of it belongs to each coming period."
+    },
+    "marriage": {
+      "bride": "The bride in the books",
+      "groom": "The groom in the books",
+      "intro": "What the books say of this person's nature and married life, from the Lagna, the Moon, Venus and the 7th house. It does not change the points above."
+    },
+    "companion": {
+      "open": "Look up my own chart in the books",
+      "private": "Your birth details are used once for the calculation. They are not saved, and go when you leave this page.",
+      "submit": "Look up my chart",
+      "title": "The books on your chart",
+      "intro": "Matched from your birth details by calculation, without AI.",
+      "change": "Use other birth details"
+    },
+    "withheld": {
+      "title": "What the books say, waiting for review",
+      "why": "Old books speak of these places in your chart. We do not show what they say yet, because no Jyotishi has approved our reading of them. You can open the pages yourself.",
+      "places": "See the {count, plural, one {# place} other {# places}} in your chart, with pages"
+    }
   }
 }
