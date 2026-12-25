@@ -24,3 +24,10 @@ def test_openapi_file_is_current():
 
     saved = json.loads((ROOT / "docs/openapi.json").read_text("utf-8"))
     assert saved == create_app().openapi(), "run: npm run openapi"
+
+
+def test_notice_version_matches_the_pages_people_read():
+    from medhodya.services.account import NOTICE_VERSION
+
+    page = (ROOT / "apps/web/src/components/legal-page.tsx").read_text("utf-8")
+    assert f'"{NOTICE_VERSION}"' in page

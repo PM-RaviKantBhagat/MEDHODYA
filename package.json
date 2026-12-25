@@ -2,14 +2,26 @@
   "name": "medhodya",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "workspaces": ["apps/web"],
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/web"
+  ],
   "scripts": {
     "start": "node scripts/start.mjs",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "db:stop": "supabase stop",
-    "openapi": "uv run python scripts/export_openapi.py"
+    "openapi": "uv run python scripts/export_openapi.py",
+    "check:web": "node scripts/check-messages.mjs && npm run lint -w apps/web && npm run typecheck -w apps/web",
+    "check:python": "uv run ruff check . && uv run ruff format --check . --exclude docs && uv run mypy && uv run lint-imports",
+    "test:api": "uv run pytest",
+    "test:e2e": "playwright test"
   },
-  "devDependencies": { "supabase": "^3.8.0" }
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "supabase": "^3.8.0"
+  }
 }
