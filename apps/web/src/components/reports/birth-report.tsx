@@ -17,7 +17,7 @@ export function BirthReport<Report>({ title, intro, submit, load, children }: {
   intro: string;
   submit: string;
   load: (birth: Entered["birth"]) => Promise<Report>;
-  children: (report: Report, timezone: string) => ReactNode;
+  children: (report: Report, birth: Entered["birth"]) => ReactNode;
 }) {
   const t = useTranslations("reports");
   const locale = useLocale();
@@ -65,7 +65,7 @@ export function BirthReport<Report>({ title, intro, submit, load, children }: {
             <button type="button" className="link w-fit" onClick={() => setShown(null)}>
               {t("change")}
             </button>
-            {children(shown.report, shown.birth.timezone)}
+            {children(shown.report, shown.birth)}
           </div>
         </>
       )}

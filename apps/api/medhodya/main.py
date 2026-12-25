@@ -19,6 +19,7 @@ from medhodya.routes import (
     muhurat,
     panchang,
     places,
+    readings,
 )
 from medhodya.version import VERSION
 
@@ -51,6 +52,7 @@ def create_app() -> FastAPI:
         charts.router,
         career.router,
         life_journey.router,
+        readings.router,
         panchang.router,
         matching.router,
         muhurat.router,

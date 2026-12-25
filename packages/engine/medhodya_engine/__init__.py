@@ -1,7 +1,8 @@
 """Deterministic Jyotish calculations: the same input and versions always give the same result.
 
 This package may not import API, database, network or AI code. CI enforces it (see pyproject.toml).
-It calculates positions and Dasha dates. It holds no interpretation, Yoga, Dosha or prediction.
+It calculates positions and Dasha dates, and names the rules of old books that a chart meets. It holds no
+interpretation or prediction: the words belong to the API.
 """
 
 from medhodya_engine.birth import BirthInput, InvalidBirth

@@ -4,10 +4,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Field, Problem } from "@/components/form";
 import { Citation, Passage } from "@/components/library/passage";
+import { BirthForm } from "@/components/kundli/birth-form";
+import { Readings } from "@/components/readings/readings";
 import { Scene } from "@/components/sky/scene";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { api, type Reply } from "@/lib/api";
+import { api, type Area, type Birth, type Reply } from "@/lib/api";
 import { useAction } from "@/lib/use-action";
 
 type Turn = { question: string; reply: Reply };
@@ -100,7 +102,7 @@ function Questions({ questions, busy, ask }: { questions: string[]; busy: boolea
 function Answer({ question, reply, last, busy, ask }: Turn & { last: boolean; busy: boolean; ask: (question: string) => void }) {
   const t = useTranslations("companion");
   const heading = useRef<HTMLHeadingElement>(null);
-  const { kind, title, text, sources, open_page, passages, all_words, related } = reply;
+  const { kind, title, text, sources, open_page, reading, passages, all_words, related } = reply;
   const written = kind === "passages" ? t("passages") : kind === "nothing" ? t("nothing") : text;
 
   useEffect(() => heading.current?.focus(), []);
@@ -115,6 +117,7 @@ function Answer({ question, reply, last, busy, ask }: Turn & { last: boolean; bu
         {title ?? t("reply")}
       </h2>
       <p className={`mt-3 text-lg whitespace-pre-line ${kind === "help" ? "note" : ""}`}>{written}</p>
+      {reading && <OwnChart about={reading} />}
       {open_page && (
         <Link href={`/features/${open_page}`} className="button button-quiet mt-5">
           {t(`open.${open_page}`)}
@@ -153,5 +156,34 @@ function Answer({ question, reply, last, busy, ask }: Turn & { last: boolean; bu
         </section>
       )}
     </article>
+  );
+}
+
+const ABOUT: Record<NonNullable<Reply["reading"]>, { areas?: Area[]; trades?: boolean }> = {
+  all: {},
+  marriage: { areas: ["marriage", "family"] },
+  work: { areas: ["work", "money", "name", "learning"], trades: true },
+};
+
+/** The books on one's own chart. The birth details stay in this answer and go with it. */
+function OwnChart({ about }: { about: NonNullable<Reply["reading"]> }) {
+  const t = useTranslations("readings");
+  const action = useAction();
+  const [birth, setBirth] = useState<Birth | null>(null);
+  if (birth)
+    return (
+      <div className="mt-7 flex flex-col gap-5">
+        <Readings birth={birth} title={t("companion.title")} intro={t("companion.intro")} level={3} {...ABOUT[about]} />
+        <button type="button" className="link w-fit" onClick={() => setBirth(null)}>
+          {t("companion.change")}
+        </button>
+      </div>
+    );
+  return (
+    <details className="notice mt-6">
+      <summary className="font-bold text-haldi">{t("companion.open")}</summary>
+      <p className="mt-3 mb-5">{t("companion.private")}</p>
+      <BirthForm action={action} onSubmit={async (entered) => setBirth(entered.birth)} onPhase={() => {}} submitLabel={t("companion.submit")} />
+    </details>
   );
 }

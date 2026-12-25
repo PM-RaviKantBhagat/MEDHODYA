@@ -16,6 +16,7 @@ import { Drawing, type Style } from "./drawing";
 import type { Entered } from "./kundli";
 import { usePlaceName } from "./place-field";
 import { ShadbalaTable } from "./shadbala";
+import { Readings } from "@/components/readings/readings";
 import { YogaList } from "./yogas";
 
 const DIVISIONS = ["sign", "d9", "d10"] as const;
@@ -63,6 +64,7 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
 }) {
   const t = useTranslations("kundli");
   const tSky = useTranslations("sky");
+  const tReadings = useTranslations("readings");
   const locale = useLocale();
   const placeName = usePlaceName()(place);
   const [division, setDivision] = useState<Division>("sign");
@@ -263,6 +265,8 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
             </table>
           </div>
         </section>
+
+        <Readings birth={birth} title={tReadings("kundli.title")} intro={tReadings("kundli.intro")} />
 
         <DashaPeriods chart={chart} timezone={birth.timezone} />
 

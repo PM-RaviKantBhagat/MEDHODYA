@@ -150,9 +150,58 @@ export type Reply = {
   text: string | null;
   sources: { book: Book; page: number | null; page_url: string; text: string | null }[];
   open_page: "kundli" | "marriage" | "panchang" | "muhurat" | "library" | null;
+  /** The part of one's own chart that can be shown with the answer. */
+  reading: "all" | "marriage" | "work" | null;
   passages: Passage[];
   all_words: boolean;
   related: string[];
+};
+
+/** The parts of life a passage can speak of, in the order they are shown. */
+export const AREAS = ["nature", "work", "money", "learning", "name", "family", "marriage", "friends", "comfort", "travel"] as const;
+export type Area = (typeof AREAS)[number];
+export type ReadingPoint = { area: Area; mark: "good" | "hard" | "plain"; text: string; comes: boolean };
+type Shares = keyof Messages["readings"]["share"];
+export type ReadingPassage = {
+  kind: "star" | "sign" | "rising" | "with" | "house" | "seventh" | "dasha";
+  planets: Planet[];
+  number: number | null;
+  standing: keyof Messages["readings"]["standing"] | null;
+  /** How much of the good and hard effects comes. Only houses have them. */
+  good: Shares | "as_given" | null;
+  hard: Shares | "as_given" | null;
+  certain: boolean;
+  points: ReadingPoint[];
+  partly: boolean;
+  note: string | null;
+  quote: string | null;
+  cited: { verse: string; page: number | null; page_url: string }[];
+};
+type Outlook = "good" | "hard" | "mixed" | "open";
+export type ReadingPeriod = { lord: Planet; start: string; end: string; running: boolean; periods: ReadingPeriod[] };
+export type ReadingReport = {
+  rules_version: string;
+  has_birth_time: boolean;
+  /** No Jyotishi has approved the rules, so only places in the chart and pages are given. */
+  withheld: boolean;
+  book: Book;
+  hidden: Planet[];
+  passages: ReadingPassage[];
+  rulers: Partial<
+    Record<
+      Planet,
+      {
+        kind: Outlook | null;
+        kind_certain: boolean;
+        dasha: ReadingPassage | null;
+        houses: number[];
+        reasons: (keyof Messages["readings"]["reasons"])[];
+        tone: Outlook | null;
+        companions: Planet[];
+      }
+    >
+  >;
+  periods: ReadingPeriod[];
 };
 
 async function call(method: string, path: string, body?: unknown): Promise<Response> {
@@ -209,6 +258,8 @@ export const api = {
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
   career: async (birth: Birth): Promise<Career> => (await send("POST", "/career-analysis", birth)).json(),
   lifeJourney: async (birth: Birth): Promise<LifeJourney> => (await send("POST", "/life-journey", birth)).json(),
+  readings: async (birth: Birth, language: Locale): Promise<ReadingReport> =>
+    (await send("POST", "/readings", { birth, language })).json(),
   match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
   books: async (): Promise<Book[]> => (await send("GET", "/library/books")).json(),
   search: async (query: string, shelf: Shelf, page: number): Promise<Found> =>

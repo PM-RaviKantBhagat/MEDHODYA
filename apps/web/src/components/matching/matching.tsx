@@ -5,8 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { BirthForm } from "@/components/kundli/birth-form";
 import { ResultExplainer } from "@/components/explanation/result-explainer";
 import type { Entered } from "@/components/kundli/kundli";
+import { Readings } from "@/components/readings/readings";
 import { Scene } from "@/components/sky/scene";
-import { api, type Koota, type Match, type Planet } from "@/lib/api";
+import { api, type Birth, type Koota, type Match, type Planet } from "@/lib/api";
 import type { Phase } from "@/lib/sky";
 import { useAction } from "@/lib/use-action";
 
@@ -19,19 +20,19 @@ export function Matching() {
   const action = useAction();
   const [bride, setBride] = useState<Entered | null>(null);
   const [step, setStep] = useState<Person>("bride");
-  const [match, setMatch] = useState<Match | null>(null);
+  const [result, setResult] = useState<{ match: Match; births: Record<Person, Birth> } | null>(null);
   const [phase, setPhase] = useState<Record<Person, Phase | null>>({ bride: null, groom: null });
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
   // The next step replaces this one, so a screen reader is taken to its heading.
   useEffect(() => {
-    if (moved.current && !match) heading.current?.focus();
-  }, [step, match]);
+    if (moved.current && !result) heading.current?.focus();
+  }, [step, result]);
 
   function show(person: Person) {
     moved.current = true;
-    setMatch(null);
+    setResult(null);
     setStep(person);
   }
 
@@ -41,13 +42,14 @@ export function Matching() {
       return show("groom");
     }
     if (!bride) return;
-    setMatch(await api.match(bride.birth, entered.birth));
+    const births = { bride: bride.birth, groom: entered.birth };
+    setResult({ match: await api.match(births.bride, births.groom), births });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   return (
     <>
-      <div hidden={match !== null}>
+      <div hidden={result !== null}>
         <Scene phase={phase[step]} instrument>
           <div className="page scene-title">
             <h1>{t("features.marriage.name")}</h1>
@@ -81,14 +83,15 @@ export function Matching() {
           </div>
         </div>
       </div>
-      {match && <Points match={match} onChange={show} />}
+      {result && <Points {...result} onChange={show} />}
     </>
   );
 }
 
-function Points({ match, onChange }: { match: Match; onChange: (person: Person) => void }) {
+function Points({ match, births, onChange }: { match: Match; births: Record<Person, Birth>; onChange: (person: Person) => void }) {
   const t = useTranslations("matching");
   const names = useTranslations("kundli");
+  const tReadings = useTranslations("readings");
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   const signs = names.raw("signs") as string[];
@@ -173,6 +176,18 @@ function Points({ match, onChange }: { match: Match; onChange: (person: Person) 
             <p className="mt-2">{t("exceptionsNote")}</p>
           </section>
         )}
+
+        {(["bride", "groom"] as const).map((person) => (
+          <Readings
+            key={person}
+            birth={births[person]}
+            title={tReadings(`marriage.${person}`)}
+            intro={tReadings("marriage.intro")}
+            areas={["marriage", "nature", "family", "friends", "comfort"]}
+            planets={["moon", "venus"]}
+            periods="none"
+          />
+        ))}
 
         <ResultExplainer topic="marriage" />
 

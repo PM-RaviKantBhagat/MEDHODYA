@@ -38,7 +38,7 @@ The Library and the Companion do not use the database, the worker or an AI provi
 ```
 apps/web/            Next.js app; messages/hi.json, messages/en.json
 apps/api/medhodya/   routes/ services/ knowledge/ assistant/ db/
-packages/engine/     birth, astronomy, zodiac, chart, dasha, panchang, matching, muhurat, yogas, career, ashtakavarga, shadbala, vargas, transits; conventions/ holds versioned settings. Later: rules
+packages/engine/     birth, astronomy, zodiac, chart, dasha, panchang, matching, muhurat, yogas, career, ashtakavarga, shadbala, readings, vargas, transits; conventions/ holds versioned settings. Later: rules
 data/rules/          exported approved rule sets, for review in Git
 supabase/migrations/ numbered SQL
 tests/               golden/ engine/ api/ security/ assistant/ e2e/

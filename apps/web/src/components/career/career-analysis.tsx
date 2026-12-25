@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { ResultExplainer } from "@/components/explanation/result-explainer";
+import { Readings } from "@/components/readings/readings";
 import { BirthReport, PeriodList } from "@/components/reports/birth-report";
 import { api, PLANETS } from "@/lib/api";
 import { Work } from "./work";
@@ -17,9 +18,17 @@ export function CareerAnalysis() {
       submit={t("reports.career.submit")}
       load={api.career}
     >
-      {({ chart, work, forecasts }, timezone) => (
+      {({ chart, work, forecasts }, birth) => (
         <>
           <Work work={work} />
+          <Readings
+            birth={birth}
+            title={t("readings.career.title")}
+            intro={t("readings.career.intro")}
+            areas={["work", "money", "name", "learning"]}
+            periods="all"
+            trades
+          />
           <section>
             <h2>{t("reports.career.positions")}</h2>
             <p className="mt-2 max-w-[70ch]">{t("reports.career.note")}</p>
@@ -52,7 +61,7 @@ export function CareerAnalysis() {
           {forecasts.map(({ years, periods }) => (
             <section key={years}>
               <h2>{t("reports.career.periods", { years })}</h2>
-              <PeriodList periods={periods} timezone={timezone} />
+              <PeriodList periods={periods} timezone={birth.timezone} />
             </section>
           ))}
           <ResultExplainer topic="career" />

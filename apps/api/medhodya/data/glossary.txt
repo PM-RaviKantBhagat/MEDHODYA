@@ -185,7 +185,7 @@ marriage, married, marry, wedding, vivaha, vivah, shaadi, shadi, byah, विव
 matching, guna milan, gun milan, kundli milan, koota, kutas, ashtakoota, मिलान, गुण मिलान, कुंडली मिलान, अष्टकूट
 wife, patni, stri, पत्नी, स्त्री
 husband, pati, पति
-children, child, sons, son, daughter, baby, santan, santaan, bachcha, संतान, बच्चा, पुत्र
+children, pregnant, pregnancy, child, sons, son, daughter, baby, santan, santaan, bachcha, संतान, बच्चा, पुत्र
 father, pita, पिता
 mother, mata, maa, माता, माँ
 brother, brothers, bhai, भाई
@@ -195,7 +195,7 @@ career, avocation, profession, professions, naukri, job, jobs, occupation, vyavs
 business, trade, vyapar, व्यापार, कारोबार
 wealth, dhan, money, dhana, paisa, rich, धन, पैसा, संपत्ति, दौलत
 education, vidya, learning, shiksha, padhai, विद्या, शिक्षा, पढ़ाई
-health, disease, diseases, swasthya, rog, bimari, स्वास्थ्य, रोग, बीमारी, सेहत
+health, healthy, disease, diseases, illness, illnesses, sick, sickness, surgery, hospital, swasthya, rog, bimari, स्वास्थ्य, रोग, बीमारी, सेहत
 death, die, mrityu, maut, मृत्यु, मौत
 long life, longevity, live, ayu, ayurdaya, आयु, उम्र
 travel, yatra, journey, यात्रा, सफर

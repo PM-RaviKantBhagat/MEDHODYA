@@ -23,6 +23,7 @@ from medhodya.knowledge import library
 from medhodya.knowledge.words import key, read
 
 Language = Literal["hi", "en"]
+Reading = Literal["all", "marriage", "work"]
 # How alike a question and a ready one must be, from 0 to 1. Tested in tests/api/test_companion.py.
 ENOUGH = 0.6
 PASSAGES = 3
@@ -58,6 +59,8 @@ FUTURE_OF = {  # the subject, by its first spelling in the glossary
     "future-health": ("health",),
     "future-death": ("death", "long life"),
 }
+# Cancer is a sign as well, so the glossary cannot tell this question apart.
+ILLNESS = re.compile(r"\b(?:get|have|got|beat|survive|cure) cancer\b|\bcancer (?:hoga|hai|theek|thik)\b")
 OWN = re.compile(r"\b(?:my|mine|meri|mera|mere|apni|apna|apne)\b|मेरी|मेरा|मेरे|अपनी|अपना")
 OWN_CHART = ("sign", "nakshatra", "ascendant", "horoscope", "dasa", "pada")
 # Words that ask, and do not say about what. They count for the Library's search but not here.
@@ -107,6 +110,7 @@ class Answer:
     asks: tuple[frozenset[str], ...]
     quotes: tuple[Quote, ...]
     page: str | None
+    reading: Reading | None  # the part of one's own chart that can be shown with the answer
     ready: bool
 
 
@@ -149,6 +153,7 @@ def answers() -> dict[str, Answer]:
             asks=tuple({_ideas(a) for a in (*ask.values(), *entry["asks"])} - {frozenset()}),
             quotes=tuple(quotes),
             page=entry.get("page"),
+            reading=entry.get("reading"),
             ready=entry.get("ready", False),
         )
     return found
@@ -186,6 +191,8 @@ def _overlap(question: Collection[str], ready: Collection[str]) -> float:
 def _by_rule(text: str, ideas: Collection[str]) -> str | None:
     if DISTRESS.search(text):
         return "distress"
+    if ILLNESS.search(text):
+        return "future-health"
     if FUTURE.search(text) and f"={key('muhurta')}" not in ideas:
         return next(
             (a for a, subjects in FUTURE_OF.items() if any(f"={s}" in ideas for s in subjects)),

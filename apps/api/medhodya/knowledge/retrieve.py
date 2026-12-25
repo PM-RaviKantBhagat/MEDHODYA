@@ -18,8 +18,8 @@ from medhodya.knowledge.words import Idea, read
 
 POOL = 60  # from each search, before they are ranked together
 SPREAD = 20  # a place near the top counts for more; a larger number evens it out
-# Measured with scripts/evaluate.py: ranking by rare words helps, and meaning weighed any higher finds fewer of
-# the right pages. It is kept for questions whose own words are not in the books.
+# Measured with scripts/evaluate.py: ranking by rare words helps, and meaning weighed any higher finds fewer
+# of the right pages. It is kept for questions whose own words are not in the books.
 MEANING = 0.15
 UNKNOWN = 8.0  # the rarity of a word that is in almost no passage
 NEAREST = 0.35  # a passage found by meaning alone must be at least this close

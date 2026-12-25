@@ -387,6 +387,47 @@
         }
       }
     },
+    "/api/v1/readings": {
+      "post": {
+        "tags": [
+          "readings"
+        ],
+        "summary": "Give Readings",
+        "operationId": "give_readings_api_v1_readings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Asked"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/panchang": {
       "post": {
         "tags": [
@@ -707,6 +748,29 @@
         ],
         "title": "Ashtakavarga",
         "description": "points: 0 to 8 for each planet in each sign from Mesha. totals: the seven planets added."
+      },
+      "Asked": {
+        "properties": {
+          "birth": {
+            "$ref": "#/components/schemas/Birth"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "hi",
+              "en"
+            ],
+            "title": "Language"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "birth",
+          "language"
+        ],
+        "title": "Asked",
+        "description": "Used for one calculation. It is not stored or logged."
       },
       "Birth": {
         "properties": {
@@ -1059,6 +1123,36 @@
         ],
         "title": "Chart"
       },
+      "Cited": {
+        "properties": {
+          "verse": {
+            "type": "string",
+            "title": "Verse"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "page_url": {
+            "type": "string",
+            "title": "Page Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verse",
+          "page",
+          "page_url"
+        ],
+        "title": "Cited"
+      },
       "Closed": {
         "properties": {
           "reason": {
@@ -1368,7 +1462,7 @@
         "properties": {
           "passages": {
             "items": {
-              "$ref": "#/components/schemas/Passage"
+              "$ref": "#/components/schemas/medhodya__routes__library__Passage"
             },
             "type": "array",
             "title": "Passages"
@@ -2076,44 +2170,6 @@
         ],
         "title": "Part"
       },
-      "Passage": {
-        "properties": {
-          "book": {
-            "$ref": "#/components/schemas/Book"
-          },
-          "page": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Page"
-          },
-          "page_url": {
-            "type": "string",
-            "title": "Page Url"
-          },
-          "parts": {
-            "items": {
-              "$ref": "#/components/schemas/Part"
-            },
-            "type": "array",
-            "title": "Parts"
-          }
-        },
-        "type": "object",
-        "required": [
-          "book",
-          "page",
-          "page_url",
-          "parts"
-        ],
-        "title": "Passage",
-        "description": "Read from an old print by a computer. No Jyotishi has reviewed it."
-      },
       "Place": {
         "properties": {
           "id": {
@@ -2203,6 +2259,51 @@
           "query"
         ],
         "title": "PlaceQuery"
+      },
+      "Point": {
+        "properties": {
+          "area": {
+            "type": "string",
+            "enum": [
+              "nature",
+              "work",
+              "money",
+              "learning",
+              "name",
+              "family",
+              "marriage",
+              "friends",
+              "comfort",
+              "travel"
+            ],
+            "title": "Area"
+          },
+          "mark": {
+            "type": "string",
+            "enum": [
+              "good",
+              "hard",
+              "plain"
+            ],
+            "title": "Mark"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "comes": {
+            "type": "boolean",
+            "title": "Comes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area",
+          "mark",
+          "text",
+          "comes"
+        ],
+        "title": "Point"
       },
       "Position": {
         "properties": {
@@ -2415,9 +2516,25 @@
             ],
             "title": "Open Page"
           },
+          "reading": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "marriage",
+                  "work"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reading"
+          },
           "passages": {
             "items": {
-              "$ref": "#/components/schemas/Passage"
+              "$ref": "#/components/schemas/medhodya__routes__library__Passage"
             },
             "type": "array",
             "title": "Passages"
@@ -2441,12 +2558,157 @@
           "text",
           "sources",
           "open_page",
+          "reading",
           "passages",
           "all_words",
           "related"
         ],
         "title": "Reply",
         "description": "`text` was written ahead of time. `passages` and `nothing` have none, and nothing is made up."
+      },
+      "Report": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "has_birth_time": {
+            "type": "boolean",
+            "title": "Has Birth Time"
+          },
+          "withheld": {
+            "type": "boolean",
+            "title": "Withheld"
+          },
+          "book": {
+            "$ref": "#/components/schemas/Book"
+          },
+          "hidden": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hidden"
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__readings__Passage"
+            },
+            "type": "array",
+            "title": "Passages"
+          },
+          "rulers": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Ruler"
+            },
+            "type": "object",
+            "title": "Rulers"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__readings__Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "has_birth_time",
+          "withheld",
+          "book",
+          "hidden",
+          "passages",
+          "rulers",
+          "periods"
+        ],
+        "title": "Report"
+      },
+      "Ruler": {
+        "properties": {
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "good",
+                  "hard",
+                  "mixed",
+                  "open"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "kind_certain": {
+            "type": "boolean",
+            "title": "Kind Certain"
+          },
+          "dasha": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/medhodya__routes__readings__Passage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "houses": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Houses"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "tone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "good",
+                  "hard",
+                  "mixed",
+                  "open"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tone"
+          },
+          "companions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Companions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "kind_certain",
+          "dasha",
+          "houses",
+          "reasons",
+          "tone",
+          "companions"
+        ],
+        "title": "Ruler",
+        "description": "How a planet acts in its own period. Rahu and Ketu have a house and companions only."
       },
       "Shadbala": {
         "properties": {
@@ -2856,6 +3118,44 @@
         ],
         "title": "Period"
       },
+      "medhodya__routes__library__Passage": {
+        "properties": {
+          "book": {
+            "$ref": "#/components/schemas/Book"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "page_url": {
+            "type": "string",
+            "title": "Page Url"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "type": "array",
+            "title": "Parts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book",
+          "page",
+          "page_url",
+          "parts"
+        ],
+        "title": "Passage",
+        "description": "Read from an old print by a computer. No Jyotishi has reviewed it."
+      },
       "medhodya__routes__library__Search": {
         "properties": {
           "query": {
@@ -2974,6 +3274,173 @@
           "timezone"
         ],
         "title": "Search"
+      },
+      "medhodya__routes__readings__Passage": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "star",
+              "sign",
+              "rising",
+              "with",
+              "house",
+              "seventh",
+              "dasha"
+            ],
+            "title": "Kind"
+          },
+          "planets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Planets"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "standing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Standing"
+          },
+          "good": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Good"
+          },
+          "hard": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hard"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "partly": {
+            "type": "boolean",
+            "title": "Partly"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "cited": {
+            "items": {
+              "$ref": "#/components/schemas/Cited"
+            },
+            "type": "array",
+            "title": "Cited"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "planets",
+          "number",
+          "standing",
+          "good",
+          "hard",
+          "certain",
+          "points",
+          "partly",
+          "note",
+          "quote",
+          "cited"
+        ],
+        "title": "Passage",
+        "description": "good and hard: how much of each the book says will come. certain: see Yoga."
+      },
+      "medhodya__routes__readings__Period": {
+        "properties": {
+          "lord": {
+            "type": "string",
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "running": {
+            "type": "boolean",
+            "title": "Running"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__readings__Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lord",
+          "start",
+          "end",
+          "running",
+          "periods"
+        ],
+        "title": "Period"
       }
     },
     "securitySchemes": {
