@@ -1,6 +1,9 @@
 {
   "brand": "MEDHODYA",
-  "meta": { "title": "MEDHODYA: Vedic Jyotish in Hindi and English", "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features." },
+  "meta": {
+    "title": "MEDHODYA: Vedic Jyotish in Hindi and English",
+    "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features."
+  },
   "testSite": "Private test version. Accounts are switched off. Birth details are processed on servers run by Vercel, our hosting company, and are not saved.",
   "nav": {
     "skip": "Skip to content",
@@ -16,15 +19,43 @@
     "terms": "Terms of use",
     "legal": "Legal information"
   },
-  "languages": { "hi": "हिन्दी", "en": "English" },
+  "languages": {
+    "hi": "हिन्दी",
+    "en": "English"
+  },
   "features": {
-    "kundli": { "name": "Kundli", "about": "A birth chart calculated from date, time and place, with the method and settings shown beside the result." },
-    "marriage": { "name": "Marriage matching", "about": "Ashtakoota matching of two charts, showing how each of the 36 points was reached." },
-    "career": { "name": "Career", "about": "What traditional texts associate with your chart on work, each point with its source." },
-    "panchang": { "name": "Panchang", "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date." },
-    "muhurat": { "name": "Muhurat", "about": "Traditional timings for an occasion, with the rules used to find them." },
-    "library": { "name": "Library", "about": "Passages from texts we have the right to use, checked by a reviewer before they appear." },
-    "companion": { "name": "Companion", "about": "Ask questions about Jyotish or your own chart. It explains results and cites sources. It never calculates." }
+    "kundli": {
+      "name": "Kundli",
+      "about": "A birth chart calculated from date, time and place, with the method and settings shown beside the result."
+    },
+    "marriage": {
+      "name": "Marriage matching",
+      "about": "Ashtakoota matching of two charts, showing how each of the 36 points was reached."
+    },
+    "career": {
+      "name": "Career",
+      "about": "What traditional texts associate with your chart on work, each point with its source."
+    },
+    "panchang": {
+      "name": "Panchang",
+      "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date."
+    },
+    "muhurat": {
+      "name": "Muhurat",
+      "about": "Traditional timings for an occasion, with the rules used to find them."
+    },
+    "library": {
+      "name": "Library",
+      "about": "Passages from texts we have the right to use, checked by a reviewer before they appear."
+    },
+    "companion": {
+      "name": "Companion",
+      "about": "Ask questions about Jyotish or your own chart. It explains results and cites sources. It never calculates."
+    },
+    "lifeJourney": {
+      "name": "Life Journey",
+      "about": "A retrospective 15-year timeline and one-, five- and ten-year Jyotish outlook, with calculation provenance and expert-review gates."
+    }
   },
   "unavailable": {
     "status": "Not available yet",
@@ -111,7 +142,11 @@
     "maybe": "or {others}, within the time given",
     "nearBoundary": "very near a boundary",
     "chartKind": "Chart",
-    "divisions": { "sign": "Birth chart (D1)", "d9": "Navamsa (D9)", "d10": "Dashamsha (D10)" },
+    "divisions": {
+      "sign": "Birth chart (D1)",
+      "d9": "Navamsa (D9)",
+      "d10": "Dashamsha (D10)"
+    },
     "style": "Drawing style",
     "north": "North Indian",
     "south": "South Indian",
@@ -161,14 +196,80 @@
       "now": "Running now",
       "dates": "{start} to {end}",
       "atBirth": "Birth to {end}",
-      "levels": ["Mahadasha", "Antardasha", "Pratyantardasha"],
+      "levels": [
+        "Mahadasha",
+        "Antardasha",
+        "Pratyantardasha"
+      ],
       "review": "The order and years are from Brihat Parashara Hora Shastra and Laghu Parashari. A year is taken as 365.25 days, so another program may show dates some days or months apart. A Jyotish reviewer has not confirmed this yet."
     },
     "credit": "Towns: GeoNames, CC BY 4.0",
-    "planets": { "sun": "Sun", "moon": "Moon", "mars": "Mars", "mercury": "Mercury", "jupiter": "Jupiter", "venus": "Venus", "saturn": "Saturn", "rahu": "Rahu", "ketu": "Ketu" },
-    "short": { "lagna": "La", "sun": "Su", "moon": "Mo", "mars": "Ma", "mercury": "Me", "jupiter": "Ju", "venus": "Ve", "saturn": "Sa", "rahu": "Ra", "ketu": "Ke" },
-    "signs": ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
-    "nakshatras": ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"]
+    "planets": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "mars": "Mars",
+      "mercury": "Mercury",
+      "jupiter": "Jupiter",
+      "venus": "Venus",
+      "saturn": "Saturn",
+      "rahu": "Rahu",
+      "ketu": "Ketu"
+    },
+    "short": {
+      "lagna": "La",
+      "sun": "Su",
+      "moon": "Mo",
+      "mars": "Ma",
+      "mercury": "Me",
+      "jupiter": "Ju",
+      "venus": "Ve",
+      "saturn": "Sa",
+      "rahu": "Ra",
+      "ketu": "Ke"
+    },
+    "signs": [
+      "Aries",
+      "Taurus",
+      "Gemini",
+      "Cancer",
+      "Leo",
+      "Virgo",
+      "Libra",
+      "Scorpio",
+      "Sagittarius",
+      "Capricorn",
+      "Aquarius",
+      "Pisces"
+    ],
+    "nakshatras": [
+      "Ashwini",
+      "Bharani",
+      "Krittika",
+      "Rohini",
+      "Mrigashira",
+      "Ardra",
+      "Punarvasu",
+      "Pushya",
+      "Ashlesha",
+      "Magha",
+      "Purva Phalguni",
+      "Uttara Phalguni",
+      "Hasta",
+      "Chitra",
+      "Swati",
+      "Vishakha",
+      "Anuradha",
+      "Jyeshtha",
+      "Mula",
+      "Purva Ashadha",
+      "Uttara Ashadha",
+      "Shravana",
+      "Dhanishta",
+      "Shatabhisha",
+      "Purva Bhadrapada",
+      "Uttara Bhadrapada",
+      "Revati"
+    ]
   },
   "form": {
     "email": "Email",
@@ -256,25 +357,63 @@
     "ai_processing": "Processing by an AI service",
     "saved_preferences": "Remembering preferences"
   },
-  "deleted": { "title": "Your account is deleted", "body": "Your account and its data have been removed.", "home": "Go to the home page" },
-  "notFound": { "title": "Page not found", "body": "There is no page at this address.", "home": "Go to the home page" },
+  "deleted": {
+    "title": "Your account is deleted",
+    "body": "Your account and its data have been removed.",
+    "home": "Go to the home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address.",
+    "home": "Go to the home page"
+  },
   "legal": {
     "draft": "Draft, version {version}. A lawyer has not reviewed this text yet. It will be reviewed before public launch.",
     "privacyTitle": "Privacy notice",
     "termsTitle": "Terms of use",
     "privacy": {
-      "hold": { "title": "What we hold", "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. While you are signed in, we also hold the network address and browser type of that sign-in. Birth details entered on the Kundli page are used once to calculate the chart, then dropped. We do not save them, link them to your account or send them to another company. We will ask for your agreement before we store any." },
-      "use": { "title": "How we use it", "body": "To sign you in, send account emails and show the site in your language. We do not sell your data, show ads or track you across other sites." },
-      "logs": { "title": "Technical records", "body": "Our server records which page of the service was called, when, and whether it worked. These records do not contain your name, email, password or birth details. To limit misuse of the Kundli page, the server also counts requests from each network address in its memory. It does not write those counts down. Supabase, which runs our sign-in service, keeps its own technical records, and those can include your email and network address. When you download your data or delete your account we keep a coded note that it happened, for up to 12 months. It does not contain your name or email." },
-      "rights": { "title": "Your choices", "body": "In Settings you can correct your details, download your data and delete your account." },
-      "contact": { "title": "Contact", "body": "MEDHODYA is not open to the public yet. A contact address will be added here before launch." }
+      "hold": {
+        "title": "What we hold",
+        "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. While you are signed in, we also hold the network address and browser type of that sign-in. Birth details entered on the Kundli page are used once to calculate the chart, then dropped. We do not save them, link them to your account or send them to another company. We will ask for your agreement before we store any."
+      },
+      "use": {
+        "title": "How we use it",
+        "body": "To sign you in, send account emails and show the site in your language. We do not sell your data, show ads or track you across other sites."
+      },
+      "logs": {
+        "title": "Technical records",
+        "body": "Our server records which page of the service was called, when, and whether it worked. These records do not contain your name, email, password or birth details. To limit misuse of the Kundli page, the server also counts requests from each network address in its memory. It does not write those counts down. Supabase, which runs our sign-in service, keeps its own technical records, and those can include your email and network address. When you download your data or delete your account we keep a coded note that it happened, for up to 12 months. It does not contain your name or email."
+      },
+      "rights": {
+        "title": "Your choices",
+        "body": "In Settings you can correct your details, download your data and delete your account."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "MEDHODYA is not open to the public yet. A contact address will be added here before launch."
+      }
     },
     "terms": {
-      "what": { "title": "What this service is", "body": "MEDHODYA is a free service about Vedic Jyotish. It is under construction, and parts marked “Not available yet” do not work." },
-      "belief": { "title": "No guarantee", "body": "Jyotish is a traditional belief system. Nothing here is scientific, medical, legal or financial advice, and no prediction is guaranteed." },
-      "adults": { "title": "Who can use an account", "body": "You must be 18 or over to hold an account." },
-      "conduct": { "title": "Fair use", "body": "Do not try to read other people's data, disrupt the service or use someone else's account." },
-      "end": { "title": "Leaving", "body": "You can delete your account at any time in Settings." }
+      "what": {
+        "title": "What this service is",
+        "body": "MEDHODYA is a free service about Vedic Jyotish. It is under construction, and parts marked “Not available yet” do not work."
+      },
+      "belief": {
+        "title": "No guarantee",
+        "body": "Jyotish is a traditional belief system. Nothing here is scientific, medical, legal or financial advice, and no prediction is guaranteed."
+      },
+      "adults": {
+        "title": "Who can use an account",
+        "body": "You must be 18 or over to hold an account."
+      },
+      "conduct": {
+        "title": "Fair use",
+        "body": "Do not try to read other people's data, disrupt the service or use someone else's account."
+      },
+      "end": {
+        "title": "Leaving",
+        "body": "You can delete your account at any time in Settings."
+      }
     }
   },
   "panchang": {
@@ -283,7 +422,15 @@
     "submit": "Show the Panchang",
     "intro": "The day runs from sunrise to the next sunrise at the place you choose. Nothing you enter is saved.",
     "title": "{date}, {place}",
-    "weekdays": ["Sunday (Ravivar)", "Monday (Somvar)", "Tuesday (Mangalvar)", "Wednesday (Budhvar)", "Thursday (Guruvar)", "Friday (Shukravar)", "Saturday (Shanivar)"],
+    "weekdays": [
+      "Sunday (Ravivar)",
+      "Monday (Somvar)",
+      "Tuesday (Mangalvar)",
+      "Wednesday (Budhvar)",
+      "Thursday (Guruvar)",
+      "Friday (Shukravar)",
+      "Saturday (Shanivar)"
+    ],
     "limbs": "The five limbs",
     "weekday": "Vara",
     "tithi": "Tithi",
@@ -318,10 +465,80 @@
     "method": "How this was calculated",
     "methodBody": "Lahiri ayanamsa. Sunrise is when the Sun's upper edge appears on a sea-level horizon; hills and weather can shift it. Times are clock times at the place chosen. Settings {version}.",
     "review": "Definitions follow Sewell and Dikshit, The Indian Calendar (1896). Rahu Kaal hours follow C. Venkata Rao (1899). A Jyotish reviewer has not confirmed this yet. Festivals and fasts are not shown, because their rules differ by region.",
-    "tithis": ["Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima", "Amavasya"],
-    "yogas": ["Vishkambha", "Priti", "Ayushman", "Saubhagya", "Shobhana", "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda", "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra", "Siddhi", "Vyatipata", "Variyan", "Parigha", "Shiva", "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma", "Indra", "Vaidhriti"],
-    "karanas": ["Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti (Bhadra)", "Shakuni", "Chatushpada", "Naga", "Kimstughna"],
-    "months": ["Chaitra", "Vaishakha", "Jyeshtha", "Ashadha", "Shravana", "Bhadrapada", "Ashwin", "Kartika", "Margashirsha", "Pausha", "Magha", "Phalguna"]
+    "tithis": [
+      "Pratipada",
+      "Dwitiya",
+      "Tritiya",
+      "Chaturthi",
+      "Panchami",
+      "Shashthi",
+      "Saptami",
+      "Ashtami",
+      "Navami",
+      "Dashami",
+      "Ekadashi",
+      "Dwadashi",
+      "Trayodashi",
+      "Chaturdashi",
+      "Purnima",
+      "Amavasya"
+    ],
+    "yogas": [
+      "Vishkambha",
+      "Priti",
+      "Ayushman",
+      "Saubhagya",
+      "Shobhana",
+      "Atiganda",
+      "Sukarma",
+      "Dhriti",
+      "Shula",
+      "Ganda",
+      "Vriddhi",
+      "Dhruva",
+      "Vyaghata",
+      "Harshana",
+      "Vajra",
+      "Siddhi",
+      "Vyatipata",
+      "Variyan",
+      "Parigha",
+      "Shiva",
+      "Siddha",
+      "Sadhya",
+      "Shubha",
+      "Shukla",
+      "Brahma",
+      "Indra",
+      "Vaidhriti"
+    ],
+    "karanas": [
+      "Bava",
+      "Balava",
+      "Kaulava",
+      "Taitila",
+      "Gara",
+      "Vanija",
+      "Vishti (Bhadra)",
+      "Shakuni",
+      "Chatushpada",
+      "Naga",
+      "Kimstughna"
+    ],
+    "months": [
+      "Chaitra",
+      "Vaishakha",
+      "Jyeshtha",
+      "Ashadha",
+      "Shravana",
+      "Bhadrapada",
+      "Ashwin",
+      "Kartika",
+      "Margashirsha",
+      "Pausha",
+      "Magha",
+      "Phalguna"
+    ]
   },
   "matching": {
     "intro": "Ashtakoota compares the Moon of the bride and the groom in eight ways, for 36 points in all. No account is needed, and the details are not saved.",
@@ -343,7 +560,16 @@
     "of": "{points} of {most}",
     "elsewhere": "The book prints {points} in another place. We use the lower number.",
     "place": "Number {count}",
-    "names": { "varna": "Varna", "vashya": "Vashya", "tara": "Tara", "yoni": "Yoni", "graha_maitri": "Graha Maitri", "gana": "Gana", "bhakoot": "Bhakoot", "nadi": "Nadi" },
+    "names": {
+      "varna": "Varna",
+      "vashya": "Vashya",
+      "tara": "Tara",
+      "yoni": "Yoni",
+      "graha_maitri": "Graha Maitri",
+      "gana": "Gana",
+      "bhakoot": "Bhakoot",
+      "nadi": "Nadi"
+    },
     "about": {
       "varna": "The old class given to each Moon sign. It says nothing about anyone's family or caste.",
       "vashya": "The kind of creature each Moon sign stands for.",
@@ -354,7 +580,37 @@
       "bhakoot": "Each Moon sign counted from the other. Pairs 2 and 12, 5 and 9, and 6 and 8 give no points.",
       "nadi": "One of three groups of Nakshatras. The same group gives no points."
     },
-    "values": { "brahmin": "Brahmin", "kshatriya": "Kshatriya", "vaishya": "Vaishya", "shudra": "Shudra", "quadruped": "Four-footed", "human": "Human", "water": "Water creature", "wild": "Forest creature", "insect": "Insect", "horse": "Horse", "elephant": "Elephant", "ram": "Ram", "serpent": "Serpent", "dog": "Dog", "cat": "Cat", "rat": "Rat", "cow": "Cow", "buffalo": "Buffalo", "tiger": "Tiger", "deer": "Deer", "monkey": "Monkey", "mongoose": "Mongoose", "lion": "Lion", "deva": "Deva", "manushya": "Manushya", "rakshasa": "Rakshasa", "adya": "Adya", "madhya": "Madhya", "antya": "Antya" },
+    "values": {
+      "brahmin": "Brahmin",
+      "kshatriya": "Kshatriya",
+      "vaishya": "Vaishya",
+      "shudra": "Shudra",
+      "quadruped": "Four-footed",
+      "human": "Human",
+      "water": "Water creature",
+      "wild": "Forest creature",
+      "insect": "Insect",
+      "horse": "Horse",
+      "elephant": "Elephant",
+      "ram": "Ram",
+      "serpent": "Serpent",
+      "dog": "Dog",
+      "cat": "Cat",
+      "rat": "Rat",
+      "cow": "Cow",
+      "buffalo": "Buffalo",
+      "tiger": "Tiger",
+      "deer": "Deer",
+      "monkey": "Monkey",
+      "mongoose": "Mongoose",
+      "lion": "Lion",
+      "deva": "Deva",
+      "manushya": "Manushya",
+      "rakshasa": "Rakshasa",
+      "adya": "Adya",
+      "madhya": "Madhya",
+      "antya": "Antya"
+    },
     "exceptionsTitle": "Exceptions the book allows",
     "exceptionsNote": "These do not change the points above.",
     "exceptions": {
