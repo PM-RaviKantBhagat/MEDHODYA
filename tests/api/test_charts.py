@@ -101,6 +101,16 @@ def test_dasha_periods(client):
     assert unknown["dasha"] is None
 
 
+def test_yogas(client):
+    yogas = client.post(CHART, json=BIRTH).json()["yogas"]
+    assert yogas["rules_version"] == "yogas-2026.1" and yogas["found"]
+    assert all(
+        y["certain"] and set(y) == {"name", "planets", "exceptions", "certain"} for y in yogas["found"]
+    )
+    unknown = client.post(CHART, json={**BIRTH, "local_time": None, "accuracy": "unknown"}).json()
+    assert unknown["yogas"] is None
+
+
 def test_unknown_time_gives_no_lagna_or_houses(client):
     chart = client.post(CHART, json={**BIRTH, "local_time": None, "accuracy": "unknown"}).json()
     assert chart["ascendant"] is None and chart["warnings"] == ["birth_time_unknown"]
