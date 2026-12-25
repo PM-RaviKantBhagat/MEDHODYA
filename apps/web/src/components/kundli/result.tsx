@@ -3,7 +3,11 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Problem } from "@/components/form";
+import { degrees, Reading } from "@/components/sky/reading";
+import { Scene } from "@/components/sky/scene";
+import { Wheel, type Picked } from "@/components/sky/wheel";
 import { PLANETS, type Chart, type Division, type Position } from "@/lib/api";
+import { phaseAt } from "@/lib/sky";
 import type { useAction } from "@/lib/use-action";
 import { Drawing, type Style } from "./drawing";
 import type { Entered } from "./kundli";
@@ -14,10 +18,6 @@ const STYLES = ["north", "south"] as const;
 const WARNINGS = ["birth_time_unknown", "birth_time_approximate", "historical_offset_check", "time_happened_twice"] as const;
 
 const two = (n: number) => String(n).padStart(2, "0");
-function degrees(value: number): string {
-  const minutes = Math.floor(value * 60);
-  return `${Math.floor(minutes / 60)}°${two(minutes % 60)}′`;
-}
 function clock(seconds: number): string {
   const all = Math.abs(seconds);
   const parts = [Math.floor(all / 3600), Math.floor(all / 60) % 60, ...(all % 60 ? [all % 60] : [])];
@@ -32,14 +32,13 @@ function Choice<T extends string>({ legend, options, value, onChange }: {
 }) {
   return (
     <fieldset>
-      <legend className="font-semibold">{legend}</legend>
-      <div className="flex flex-wrap gap-x-5">
+      <legend className="mb-1.5 text-soft">{legend}</legend>
+      <div className="choice">
         {options.map((option) => (
-          <label key={option.value} className="flex min-h-11 items-center gap-2">
+          <label key={option.value}>
             <input
               type="radio"
               name={legend}
-              className="check mt-0"
               checked={option.value === value}
               onChange={() => onChange(option.value)}
             />
@@ -58,12 +57,14 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
   onSecondTime: () => void;
 }) {
   const t = useTranslations("kundli");
+  const tSky = useTranslations("sky");
   const locale = useLocale();
   const placeName = usePlaceName()(place);
   const [division, setDivision] = useState<Division>("sign");
   const [chosenStyle, setStyle] = useState<Style>("north");
+  const [picked, setPicked] = useState<Picked>("sun");
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
 
   const signs = t.raw("signs") as string[];
   const nakshatras = t.raw("nakshatras") as string[];
@@ -87,7 +88,7 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
     return (
       <>
         {name(settled)}{" "}
-        <span className="block text-sm text-rani-deep">{t("maybe", { others: either.format(others.map(name)) })}</span>
+        <span className="block text-sm text-rose">{t("maybe", { others: either.format(others.map(name)) })}</span>
       </>
     );
   }
@@ -133,117 +134,145 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
     ...PLANETS.map((p) => ({ key: p, name: t(`planets.${p}`), position: chart.planets[p] })),
   ];
 
+  // With no birth time the hour is not known, so the sky keeps the colours of the present.
+  const phase = chart.has_birth_time ? phaseAt(new Date(chart.utc), birth) : null;
+  const pickedPosition = picked === "lagna" ? chart.ascendant : chart.planets[picked];
+
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col items-start gap-4">
-        <h1 ref={heading} tabIndex={-1} className="text-4xl outline-none">
-          {t("resultTitle")}
-        </h1>
-        <p className="text-lg">{t(born, { date: day, time: time ?? "", place: placeName })}</p>
-        <button type="button" className="button button-quiet" onClick={onChange}>
-          {t("change")}
-        </button>
-      </div>
-
-      {warnings.length > 0 && (
-        <section className="border-l-4 border-rani bg-haldi-pale px-5 py-4">
-          <h2 className="text-xl">{t("warningsTitle")}</h2>
-          {warnings.map((warning) => (
-            <p key={warning} className="mt-2">
-              {t(`warnings.${warning}`)}
-            </p>
-          ))}
-          {warnings.includes("time_happened_twice") && (
-            <button type="button" className="button button-quiet mt-3" disabled={action.busy} onClick={onSecondTime}>
-              {t("useSecond")}
-            </button>
-          )}
-          <Problem action={action} />
-        </section>
-      )}
-
-      <div className="grid gap-x-12 gap-y-8 md:grid-cols-[minmax(0,30rem)_1fr]">
-        <div className="flex flex-col gap-4">
-          <Choice
-            legend={t("chartKind")}
-            options={DIVISIONS.map((d) => ({ value: d, name: t(`divisions.${d}`) }))}
-            value={division}
-            onChange={setDivision}
-          />
-          {chart.has_birth_time && (
-            <Choice
-              legend={t("style")}
-              options={STYLES.map((s) => ({ value: s, name: t(s) }))}
-              value={style}
-              onChange={setStyle}
-            />
-          )}
-          <Drawing chart={chart} division={division} style={style} />
-          <p className="text-sm text-ink-soft">{t(note)}</p>
-        </div>
-        <dl className="flex flex-col gap-5 self-center">
-          {facts.map(([name, fact]) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd className="font-display text-2xl leading-snug [&_span]:font-body">{fact}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <section>
-        <h2 id="positions">{t("tableTitle")}</h2>
-        {/* On a phone the table scrolls inside its own box. The box can take focus, so the keyboard can scroll it. */}
-        <div className="relative mt-3 overflow-x-auto" role="region" aria-labelledby="positions" tabIndex={0}>
-          <table className="positions">
-            <thead>
-              <tr>
-                {(["planet", "sign", "degree", "house", "nakshatra", "pada"] as const).map((column) => (
-                  <th key={column} scope="col">
-                    {t(column)}
-                  </th>
+    <>
+      <div className={chart.ascendant ? "stage" : undefined}>
+        <Scene phase={phase} instrument={!chart.ascendant}>
+          <div className="page grid gap-x-10 lg:grid-cols-[1fr_auto]">
+            <div className={`flex flex-col items-start gap-5 pt-6 lg:pt-12 ${chart.ascendant ? "pb-10 lg:pb-40" : "pb-36"}`}>
+              <h1 ref={heading} tabIndex={-1} className="text-2xl outline-none">
+                {t("resultTitle")}
+              </h1>
+              <p className="max-w-[30ch] text-xl">{t(born, { date: day, time: time ?? "", place: placeName })}</p>
+              <dl className="flex flex-col gap-3">
+                {facts.map(([name, fact]) => (
+                  <div key={name}>
+                    <dt>{name}</dt>
+                    <dd className="text-3xl leading-tight font-extrabold [font-stretch:112%] sm:text-4xl [&_span]:mt-1 [&_span]:text-white">
+                      {fact}
+                    </dd>
+                  </div>
                 ))}
-                <th scope="col">{t("divisions.d9")}</th>
-                <th scope="col">{t("divisions.d10")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(({ key, name, position: p }) => (
-                <tr key={key}>
-                  <th scope="row">
-                    {name}
-                    {p.retrograde && <span className="block text-sm font-normal">{t("retrograde")}</span>}
-                  </th>
-                  <td>
-                    {value(p, "sign", sign)}
-                    {p.near_boundary && p.degree !== null && <span className="block text-sm text-rani-deep">{t("nearBoundary")}</span>}
-                  </td>
-                  <td>{p.degree === null ? t("manyPossible") : degrees(p.degree)}</td>
-                  <td>{key === "lagna" ? 1 : value(p, "house", number)}</td>
-                  <td>{value(p, "nakshatra", nakshatra)}</td>
-                  <td>{value(p, "pada", number)}</td>
-                  <td>{value(p, "d9", sign)}</td>
-                  <td>{value(p, "d10", sign)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
-        <h2>{t("settingsTitle")}</h2>
-        <p className="mt-2">{t("review")}</p>
-        <dl className="mt-4 max-w-[44rem] divide-y divide-line">
-          {settings.map(([name, setting]) => (
-            <div key={name} className="grid gap-x-6 py-2 sm:grid-cols-[14rem_1fr]">
-              <dt className="font-semibold">{name}</dt>
-              <dd>{setting}</dd>
+              </dl>
+              <button type="button" className="button button-quiet bg-ground/70" onClick={onChange}>
+                {t("change")}
+              </button>
             </div>
-          ))}
-        </dl>
-        <p className="mt-6">{t("belief")}</p>
-      </section>
-    </div>
+            {chart.ascendant && (
+              <div className="lg:self-end lg:pt-6">
+                <Wheel chart={chart} picked={picked} onPick={setPicked} label={tSky("birth")} />
+              </div>
+            )}
+          </div>
+        </Scene>
+        <section className={`page ${chart.ascendant ? "under-wheel lg:min-h-[21rem] lg:pt-10" : "pt-10"}`}>
+          <div className="flex flex-col gap-5 lg:max-w-[31rem]">
+            {chart.ascendant && <h2>{tSky("birth")}</h2>}
+            <Reading chart={chart} picked={picked} onPick={setPicked} />
+            {chart.ascendant && <p className="text-sm text-soft">{tSky("diagram")}</p>}
+          </div>
+        </section>
+      </div>
+
+      <div className="page flex flex-col gap-16 pt-14">
+        {warnings.length > 0 && (
+          <section className="note px-5 py-5">
+            <h2 className="text-xl">{t("warningsTitle")}</h2>
+            {warnings.map((warning) => (
+              <p key={warning} className="mt-2">
+                {t(`warnings.${warning}`)}
+              </p>
+            ))}
+            {warnings.includes("time_happened_twice") && (
+              <button type="button" className="button button-quiet mt-3" disabled={action.busy} onClick={onSecondTime}>
+                {t("useSecond")}
+              </button>
+            )}
+            <Problem action={action} />
+          </section>
+        )}
+
+        <section className="grid items-center gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,34rem)_1fr]">
+          <div className="kundli-paper paper max-w-[34rem] lg:row-span-2">
+            <Drawing chart={chart} division={division} style={style} picked={pickedPosition?.[division]} />
+          </div>
+          <div className="flex flex-col gap-5 max-lg:order-first lg:self-end">
+            <Choice
+              legend={t("chartKind")}
+              options={DIVISIONS.map((d) => ({ value: d, name: t(`divisions.${d}`) }))}
+              value={division}
+              onChange={setDivision}
+            />
+            {chart.has_birth_time && (
+              <Choice
+                legend={t("style")}
+                options={STYLES.map((s) => ({ value: s, name: t(s) }))}
+                value={style}
+                onChange={setStyle}
+              />
+            )}
+          </div>
+          <p className="max-w-[44ch] text-soft lg:self-start">{t(note)}</p>
+        </section>
+
+        <section>
+          <h2 id="positions">{t("tableTitle")}</h2>
+          {/* On a phone the table scrolls inside its own box. The box can take focus, so the keyboard can scroll it. */}
+          <div className="relative mt-3 overflow-x-auto" role="region" aria-labelledby="positions" tabIndex={0}>
+            <table className="positions">
+              <thead>
+                <tr>
+                  {(["planet", "sign", "degree", "house", "nakshatra", "pada"] as const).map((column) => (
+                    <th key={column} scope="col">
+                      {t(column)}
+                    </th>
+                  ))}
+                  <th scope="col">{t("divisions.d9")}</th>
+                  <th scope="col">{t("divisions.d10")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ key, name, position: p }) => (
+                  <tr key={key} data-on={key === picked || undefined}>
+                    <th scope="row">
+                      {name}
+                      {p.retrograde && <span className="block text-sm font-normal">{t("retrograde")}</span>}
+                    </th>
+                    <td>
+                      {value(p, "sign", sign)}
+                      {p.near_boundary && p.degree !== null && <span className="block text-sm text-rose">{t("nearBoundary")}</span>}
+                    </td>
+                    <td>{p.degree === null ? t("manyPossible") : degrees(p.degree)}</td>
+                    <td>{key === "lagna" ? 1 : value(p, "house", number)}</td>
+                    <td>{value(p, "nakshatra", nakshatra)}</td>
+                    <td>{value(p, "pada", number)}</td>
+                    <td>{value(p, "d9", sign)}</td>
+                    <td>{value(p, "d10", sign)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>{t("settingsTitle")}</h2>
+          <p className="mt-2">{t("review")}</p>
+          <dl className="mt-4 max-w-[44rem] divide-y divide-line">
+            {settings.map(([name, setting]) => (
+              <div key={name} className="grid gap-x-6 py-2 sm:grid-cols-[14rem_1fr]">
+                <dt className="font-semibold">{name}</dt>
+                <dd>{setting}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6">{t("belief")}</p>
+        </section>
+      </div>
+    </>
   );
 }

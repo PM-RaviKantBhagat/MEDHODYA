@@ -1,79 +1,196 @@
 @import "tailwindcss";
 
-/* Design tokens. Turmeric field, aubergine ink, rani pink for actions: the colours of a printed Panchang. */
+/*
+ * Sky above, ground below. The sky takes its colours from the hour; the ground is deep aubergine.
+ * Turmeric is for actions, and for the paper a Kundli is drawn on. Rani pink marks the Lagna.
+ */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
+  --color-chalk: #fdf4f8;
+  --color-soft: #d3bdd9;
+  --color-ground: #26102f;
+  --color-raised: #371a43;
+  --color-line: #5b3b69;
   --color-ink: #3a0f2c;
-  --color-ink-soft: #6b4a60;
   --color-haldi: #ffc928;
-  --color-haldi-pale: #fff3cc;
+  --color-haldi-bright: #ffdb6e;
   --color-rani: #a8124a;
-  --color-rani-deep: #7e0b36;
-  --color-leaf: #0b5c45;
-  --color-line: #d9c8d2;
-  --font-display: "Rozha One", serif;
-  --font-body: "Mukta", sans-serif;
-  --text-title: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
-  --text-heading: 1.75rem;
+  --color-rose: #ff9dbd;
+  --color-leaf: #86e3b8;
+  --font-display: "Anek Devanagari Variable", sans-serif;
+  --font-body: "Anek Devanagari Variable", sans-serif;
+  --text-title: clamp(2.5rem, 1.5rem + 4.6vw, 5rem);
+  --text-heading: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
 }
 
 @layer base {
-  html { color: var(--color-ink); background: var(--color-white); font-family: var(--font-body); font-size: 112.5%; }
-  body { min-height: 100dvh; display: flex; flex-direction: column; line-height: 1.6; }
-  h1, h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+  html { color: var(--color-chalk); background: var(--color-ground); font-family: var(--font-body); font-size: 106.25%; color-scheme: dark; }
+  body { min-height: 100dvh; display: flex; flex-direction: column; line-height: 1.55; overflow-x: clip; }
+  h1, h2 { font-stretch: 118%; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+  h1 { font-weight: 800; letter-spacing: -0.015em; }
+  :lang(hi) :is(h1, h2) { line-height: 1.25; letter-spacing: 0; font-stretch: 108%; }
   h2 { font-size: var(--text-heading); }
   p { max-width: 62ch; text-wrap: pretty; }
-  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 3px solid var(--color-haldi); outline-offset: 3px; border-radius: 6px; }
   button, summary { cursor: pointer; }
 }
 
 @layer components {
-  .page { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
-  .narrow { max-width: 34rem; }
-  .link { color: var(--color-rani); text-decoration: underline; text-underline-offset: 0.2em; }
-  .link:hover { color: var(--color-rani-deep); text-decoration-thickness: 2px; }
+  .page { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .narrow { max-width: 36rem; }
+  .link { color: var(--color-haldi); text-decoration: underline; text-decoration-color: rgb(255 201 40 / 0.5); text-underline-offset: 0.22em; }
+  .link:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   .button {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.5rem 1.4rem;
-    background: var(--color-rani); color: var(--color-white); font-weight: 600; border-radius: 4px;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.6rem 1.7rem;
+    background: var(--color-haldi); color: var(--color-ink); font-weight: 700; font-size: 1.05rem; border-radius: 999px;
+    transition: background 160ms, transform 120ms;
   }
-  .button:hover { background: var(--color-rani-deep); }
-  .button:disabled { background: var(--color-ink-soft); cursor: progress; }
-  .button-quiet { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
-  .button-quiet:hover { background: var(--color-haldi-pale); }
-  .field { width: 100%; min-height: 3rem; padding: 0.4rem 0.8rem; border: 2px solid var(--color-ink-soft); border-radius: 4px; background: var(--color-white); }
-  .check { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; flex: none; accent-color: var(--color-rani); }
+  .button:hover { background: var(--color-haldi-bright); }
+  .button:active { transform: scale(0.97); }
+  .button:disabled { background: var(--color-line); color: var(--color-chalk); cursor: progress; }
+  .button-quiet { background: transparent; color: var(--color-chalk); box-shadow: inset 0 0 0 2px var(--color-soft); min-height: 2.9rem; font-size: 1rem; }
+  .button-quiet:hover { background: var(--color-raised); }
+  .field {
+    width: 100%; min-height: 3.25rem; padding: 0.4rem 0.9rem; border: 1.5px solid #9477a2; border-radius: 12px;
+    background: #1c0a24; color: var(--color-chalk); font-size: 1.05rem; transition: border-color 160ms;
+  }
+  .field:hover { border-color: var(--color-soft); }
+  .field:focus-visible { border-color: var(--color-haldi); outline-offset: 0; border-radius: 12px; }
+  .check { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; flex: none; accent-color: var(--color-haldi); }
+  .note { border-radius: 14px; padding: 0.75rem 1.1rem; background: #571436; }
+  .note-good { background: #164536; }
+  .notice { background: var(--color-raised); border-radius: 24px; padding: 1.5rem; }
 
-  /* The home page chart: a North Indian frame whose four large houses are links. */
-  .chart { position: relative; aspect-ratio: 1; width: min(100%, 30rem); }
-  .chart-lines { position: absolute; z-index: 1; pointer-events: none; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-ink); stroke-width: 0.7; }
-  .chart-lines path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 900ms ease-out backwards; }
-  .chart-lines path:nth-child(2) { animation-delay: 350ms; }
-  .chart-lines path:nth-child(3) { animation-delay: 700ms; }
-  .chart-house {
-    position: absolute; width: 50%; height: 50%; display: grid; place-items: center; text-align: center; padding: 0 11%;
-    clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%); font-family: var(--font-display);
-    font-size: clamp(1.1rem, 5vw, 1.65rem); line-height: 1.2;
+  /* ---------- the sky ---------- */
+  .scene { position: relative; isolation: isolate; }
+  /* It reaches up behind the header, whatever height that has. */
+  .sky { position: absolute; inset: -14rem 0 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .sky-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+  .sky-layer[data-on] { opacity: 1; }
+  .sky-night { background: linear-gradient(#0a0b2c, #17185a 45%, #35277f 78%, #6a3d9a); }
+  .sky-dawn { background: linear-gradient(#1c1c62, #55307f 52%, #a83576 79%, #f2795f 93%, #ffc061); }
+  .sky-day { background: linear-gradient(#0a3a78, #0f5a9c 55%, #1b7cb0 82%, #8fd3d6); }
+  .sky-dusk { background: linear-gradient(#1a1450, #57207a 52%, #a02363 78%, #ee5a3c 93%, #ffb03a); }
+  .sky-stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; opacity: 0; transition: opacity 1.4s ease; }
+  .sky-stars[data-phase="night"] { opacity: 0.95; }
+  .sky-stars:is([data-phase="dawn"], [data-phase="dusk"]) { opacity: 0.4; }
+  .twinkle { animation: twinkle 5s ease-in-out infinite; }
+  .sky-horizon { position: absolute; bottom: -1px; left: 50%; width: 1440px; height: 120px; transform: translateX(-50%); fill: var(--color-ground); }
+  @media (min-width: 1440px) { .sky-horizon { width: 100%; height: auto; } }
+  .sky-gap { fill: rgb(255 214 150 / 0.55); }
+  .sky-instrument { position: absolute; bottom: 8px; right: max(1rem, calc(50% - 27rem)); width: clamp(8rem, 26vw, 19rem); color: var(--color-ground); fill: currentColor; }
+
+  .scene-title { padding-block: 2.5rem 7.5rem; }
+  .scene-title h1 { font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.5rem); }
+
+  .sky-window { position: relative; isolation: isolate; overflow: hidden; height: 7rem; border-radius: 16px; background: #17185a; }
+  .sky-window::after { content: ""; position: absolute; inset: auto 0 0; height: 0.8rem; background: #1c0a24; }
+  .sky-window p { position: absolute; left: 0.75rem; top: 0.6rem; padding: 0.2rem 0.8rem 0; border-radius: 99px; background: rgb(28 10 36 / 0.82); font-weight: 600; }
+  .sky-window-yantra { position: absolute; right: 8%; bottom: 0.7rem; height: 2.6rem; color: #1c0a24; fill: currentColor; }
+  .sky-sun { position: absolute; width: 2.2rem; height: 2.2rem; margin: 0 0 -1.1rem -1.1rem; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 0 8px rgb(255 214 107 / 0.3), 0 0 40px 12px rgb(255 190 80 / 0.5); transition: left 900ms cubic-bezier(0.3, 0.7, 0.2, 1), bottom 900ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+
+  /* ---------- the wheel: half in the sky, half under the ground ---------- */
+  .stage { --wheel: min(calc(100vw - 1.5rem), 25rem); }
+  @media (min-width: 64rem) { .stage { --wheel: 34rem; } }
+  .wheel { position: relative; z-index: 2; container-type: inline-size; width: var(--wheel); aspect-ratio: 1; margin: 0 auto calc(var(--wheel) / -2 + 0.9rem); flex: none; }
+  .wheel-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wheel-band { fill: none; stroke: rgb(25 9 38 / 0.72); stroke-width: 32; }
+  .wheel-turn { transform-origin: 200px 200px; animation: rise-turn 1.8s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+  .wheel-turn path { stroke: rgb(255 219 110 / 0.75); stroke-width: 1; }
+  .wheel-turn text { fill: #ffe9ad; font-size: 14px; font-weight: 600; text-anchor: middle; }
+  .wheel-horizon { stroke: var(--color-haldi); stroke-width: 1.5; }
+  .wheel-thread { stroke: rgb(255 255 255 / 0.45); stroke-width: 1; stroke-dasharray: 2 3; animation: fade 700ms 900ms backwards; }
+  .wheel-thread[data-on] { stroke: var(--color-haldi); stroke-width: 2; stroke-dasharray: none; }
+  .wheel-yantra { position: absolute; left: 30%; bottom: 50%; width: 40%; color: var(--color-ground); fill: currentColor; }
+  .wheel-graha {
+    position: absolute; z-index: 1; display: grid; justify-items: center; transform: translate(-50%, -50%); padding: 2px;
+    animation: graha-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
   }
-  .chart-house:hover { background: var(--color-white); }
+  .wheel-graha .graha { width: 10.5cqi; height: 10.5cqi; transition: transform 200ms; }
+  .wheel-graha:hover .graha, .wheel-graha[aria-pressed="true"] .graha { transform: scale(1.22); }
+  .wheel-graha span { margin-top: -0.1rem; padding: 0.13rem 0.45rem 0; border-radius: 99px; background: rgb(25 9 38 / 0.85); font-size: 0.78rem; font-weight: 600; line-height: 1.45; }
+  .wheel-graha[aria-pressed="true"] { z-index: 3; }
+  .wheel-graha[aria-pressed="true"] span, .wheel-lagna[aria-pressed="true"] { background: var(--color-haldi); color: var(--color-ink); }
+  .wheel-graha:not([data-up]) .graha { opacity: 0.72; }
+  .wheel-lagna { position: absolute; left: 5%; top: 50%; transform: translate(-50%, -50%); min-height: 1.6rem; padding: 0.15rem 0.5rem 0; border-radius: 99px; background: var(--color-rani); font-size: 0.78rem; font-weight: 700; }
+  .under-wheel { padding-top: calc(var(--wheel) / 2 + 1.25rem); }
+
+  /* ---------- what was found for one planet ---------- */
+  .reading { display: flex; flex-direction: column; gap: 1.25rem; }
+  .reading .graha, .reading-lagna { width: 4.5rem; height: 4.5rem; flex: none; }
+  .reading-lagna { border-radius: 50%; background: linear-gradient(var(--color-haldi) 50%, var(--color-rani) 50%); }
+  .reading-body { display: flex; align-items: center; gap: 1rem; animation: fade 300ms; }
+  .reading-name { color: var(--color-soft); font-size: 1.1rem; }
+  .reading-name span { margin-left: 0.6rem; padding: 0.05rem 0.6rem; border-radius: 99px; background: var(--color-rani); color: #fff; font-size: 0.85rem; }
+  .reading-sign { font-size: clamp(2rem, 1.6rem + 1.8vw, 3.1rem); font-weight: 800; font-stretch: 118%; line-height: 1.15; }
+  .reading dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 1rem; }
+  .reading dt { color: var(--color-soft); font-size: 0.95rem; }
+  .reading dd { font-size: 1.25rem; font-weight: 600; }
+  .reading-up { margin-top: 0.75rem; color: var(--color-soft); }
+  .reading-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .reading-pick button { min-height: 2.4rem; padding: 0 0.95rem; border-radius: 99px; background: var(--color-raised); transition: background 160ms; }
+  .reading-pick button:hover { background: var(--color-line); }
+  .reading-pick button[aria-pressed="true"] { background: var(--color-haldi); color: var(--color-ink); font-weight: 700; }
+
+  /* A choice between a few things. The radio button covers its whole segment. */
+  .choice { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.3rem; border-radius: 1.5rem; background: #1c0a24; }
+  .choice label { position: relative; display: flex; align-items: center; min-height: 2.5rem; padding: 0.2rem 1.05rem; border-radius: 99px; }
+  .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .choice label:hover { background: var(--color-raised); }
+  .choice label:has(:checked) { background: var(--color-haldi); color: var(--color-ink); font-weight: 700; }
+  .choice label:has(:focus-visible) { outline: 3px solid var(--color-chalk); outline-offset: 2px; }
+
+  /* The typeface sits high in its line, so text in a pill or a box is moved down to look centred. */
+  .button, .field, .reading-pick button, .choice label, .pill { padding-top: calc(var(--pad, 0rem) + 0.28em); }
+  .button { --pad: 0.6rem; }
+  .field, .choice label { --pad: 0.3rem; }
+
+  /* ---------- turmeric paper ---------- */
+  .paper { background: var(--color-haldi); color: var(--color-ink); }
+  .paper .link { color: var(--color-ink); text-decoration-color: currentColor; }
+  .paper :focus-visible { outline-color: var(--color-ink); }
+
+  /* The parts of the site, arranged as a North Indian chart. */
+  .chart { position: relative; aspect-ratio: 1; width: min(100%, 34rem); }
+  .chart-lines { position: absolute; z-index: 1; pointer-events: none; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-ink); stroke-width: 0.8; }
+  .chart-house {
+    position: absolute; width: 50%; height: 50%; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 11%;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-weight: 700; font-stretch: 105%;
+    font-size: clamp(1.05rem, 4.6vw, 1.6rem); line-height: 1.2; transition: background 180ms;
+  }
+  .chart-house small { font-size: 0.8rem; font-weight: 500; font-stretch: 100%; margin-top: 0.25rem; }
+  .chart-house:hover { background: var(--color-haldi-bright); }
+  .chart-house[data-ready] { background: var(--color-rani); color: #fff; }
+  .chart-house[data-ready]:hover { background: #8d0c3d; }
   .chart-house:focus-visible { background: var(--color-ink); color: var(--color-haldi); outline: none; }
 
   /* A calculated chart, and the table of the same positions. */
-  .kundli { width: 100%; font-family: var(--font-body); }
-  .kundli path { fill: var(--color-white); stroke: var(--color-ink); stroke-width: 2; }
-  .kundli .kundli-lagna { fill: var(--color-haldi); }
+  .kundli-paper { padding: clamp(0.6rem, 2.5vw, 1.1rem); border-radius: 10px; }
+  .kundli { display: block; width: 100%; }
+  .kundli path { fill: transparent; stroke: var(--color-ink); stroke-width: 2; transition: fill 250ms; }
+  .kundli .kundli-lagna { fill: var(--color-rani); }
+  .kundli .kundli-picked:not(.kundli-lagna) { fill: #fff1c2; }
+  .kundli .kundli-picked.kundli-lagna { fill: #7e0b36; }
   .kundli text { text-anchor: middle; fill: var(--color-ink); }
-  .kundli-planet { font-size: 20px; font-weight: 600; }
-  .kundli-south .kundli-planet { font-size: 17px; }
-  .kundli .kundli-sign { font-size: 15px; fill: var(--color-rani-deep); }
-  .kundli-title { font-family: var(--font-display); font-size: 22px; }
+  .kundli .kundli-on-lagna text { fill: #fff; }
+  .kundli-planet { font-size: 18.5px; font-weight: 700; }
+  .kundli-south .kundli-planet { font-size: 17.5px; }
+  .kundli .kundli-sign { font-size: 15px; font-weight: 500; }
+  .kundli-title { font-size: 21px; font-weight: 700; }
   .positions { width: 100%; text-align: left; border-collapse: collapse; }
-  .positions th, .positions td { padding: 0.45rem 1rem 0.45rem 0; vertical-align: top; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
-  .positions thead th { border-bottom: 2px solid var(--color-ink); }
+  .positions th, .positions td { padding: 0.65rem 1.2rem 0.65rem 0; vertical-align: top; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .positions :is(th, td):first-child { padding-left: 0.75rem; }
+  .positions thead th { color: var(--color-soft); font-weight: 500; }
+  .positions tbody tr { transition: background 200ms; }
+  .positions tbody tr[data-on] { background: var(--color-raised); }
   .positions td > span { max-width: 11rem; white-space: normal; }
 }
 
-@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes twinkle { 50% { opacity: 0.2; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise-turn { from { transform: rotate(-70deg); opacity: 0; } }
+@keyframes graha-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

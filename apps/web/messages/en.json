@@ -33,6 +33,9 @@
   },
   "home": {
     "title": "Vedic Jyotish you can check",
+    "lead": "See where every planet stood when you were born.",
+    "workingTitle": "Every answer shows its working",
+    "partsTitle": "Every part of MEDHODYA",
     "intro": "Most astrology sites give an answer. MEDHODYA is being built to show its working: where the planets were, what the old texts say, and what is only interpretation.",
     "free": "It is free. There are no ads and no paid features.",
     "start": "Make a Kundli",
@@ -49,6 +52,23 @@
     "laterTitle": "What is still to be built",
     "beliefTitle": "Belief, not proof",
     "belief": "Jyotish is a traditional system of interpretation. Its predictions are not scientifically established. Do not base a medical, legal, financial or marriage decision on a chart alone."
+  },
+  "sky": {
+    "now": "The sky over Ujjain right now",
+    "nowAt": "{time}, Indian time",
+    "pick": "Choose a planet",
+    "above": "Above the horizon",
+    "below": "Below the horizon",
+    "diagram": "The yellow line is the horizon, with east on the left. Planets above it are in the sky.",
+    "birth": "The sky at this birth",
+    "failed": "The planets could not be loaded just now.",
+    "phases": {
+      "night": "Night",
+      "dawn": "Around sunrise",
+      "day": "Daytime",
+      "dusk": "Around sunset"
+    },
+    "windowHint": "This is roughly how light it was. If it looks wrong, check AM and PM."
   },
   "kundli": {
     "intro": "Enter the birth details to see the chart. No account is needed, and the details are not saved.",
@@ -94,7 +114,7 @@
     "south": "South Indian",
     "drawing": "{chart}, {style} style. The same positions are in the table below.",
     "drawingNote": "Numbers are signs, from 1 for Aries to 12 for Pisces. Brackets mark a retrograde planet.",
-    "drawingNoteSouth": "Each square is a sign. The yellow square is the Lagna. Brackets mark a retrograde planet.",
+    "drawingNoteSouth": "Each square is a sign. The pink square is the Lagna. Brackets mark a retrograde planet.",
     "drawingNoteUnknown": "Without a birth time there is no Lagna, so houses cannot be drawn. Each square is a sign. Planets that could be in two signs that day are left out and listed in the table.",
     "tableTitle": "Positions",
     "planet": "Planet",

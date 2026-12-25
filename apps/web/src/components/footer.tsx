@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 export function Footer() {
   const t = useTranslations("nav");
   return (
-    <footer className="mt-20 border-t border-line">
+    <footer className="mt-24 border-t border-line">
       <nav aria-label={t("legal")} className="page flex flex-wrap gap-x-6 gap-y-2 py-6">
         <Link href="/privacy" className="link">
           {t("privacy")}

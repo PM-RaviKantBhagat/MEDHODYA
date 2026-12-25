@@ -32,7 +32,10 @@ for (const lang of ["hi", "en"] as const) {
   test(`${lang}: a Kundli from an exact time, drawn as calculated`, async ({ page }) => {
     await page.goto(`/${lang}/features/kundli`);
     await fillDate(page, "17", "5", "1990");
+    await fillTime(page, "12", "30", "pm");
+    await expect(page.locator(".sky-window p")).toHaveText(messages[lang].sky.phases.day); // a wrong AM or PM can be seen
     await fillTime(page, "12", "30", "am");
+    await expect(page.locator(".sky-window p")).toHaveText(messages[lang].sky.phases.night);
     await submit(page);
     await expect(result(page)).toHaveCount(0); // a place is required
     await choosePlace(page, lang === "hi" ? "पुणे" : "poona");
@@ -73,12 +76,32 @@ for (const lang of ["hi", "en"] as const) {
       await expect(row).toContainText(t.nakshatras[chart.planets[name].nakshatra - 1]);
     }
 
+    // The sky puts every planet on the right side of the horizon, and its buttons read out the engine's values.
+    const reading = page.locator(".reading");
+    const wheel = page.getByRole("group", { name: messages[lang].sky.birth });
+    for (const name of PLANETS) {
+      const p = chart.planets[name];
+      await wheel.getByRole("button", { name: t.planets[name] }).click();
+      await expect(reading.locator(".reading-sign")).toHaveText(t.signs[p.sign - 1]);
+      const ahead = (chart.ascendant.sign - p.sign) * 30 + chart.ascendant.degree - p.degree;
+      await expect(reading).toContainText(messages[lang].sky[(ahead + 360) % 360 < 180 ? "above" : "below"]);
+    }
+
     // Nothing about the birth is kept in the address or the browser, and the details can be changed.
     expect(page.url()).not.toMatch(/1990|18\.5/);
     const stored = await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie]));
     expect(stored).not.toMatch(/1990|73\.8/);
     await page.getByRole("button", { name: t.change }).click();
     await expect(page.getByLabel(t.year, { exact: true })).toHaveValue("1990");
+  });
+
+  test(`${lang}: the home page shows the sky of this moment`, async ({ page }) => {
+    const [response] = await Promise.all([page.waitForResponse(/charts\/calculate/), page.goto(`/${lang}`)]);
+    const { planets } = await response.json();
+    await expect(page.locator(".reading-sign")).toHaveText(t.signs[planets.moon.sign - 1]);
+    await page.getByRole("group", { name: messages[lang].sky.pick }).getByRole("button", { name: t.planets.saturn }).click();
+    await expect(page.locator(".reading-sign")).toHaveText(t.signs[planets.saturn.sign - 1]);
+    await accessible(page);
   });
 
   test(`${lang}: the menu marks only the parts that are not built`, async ({ page }) => {
