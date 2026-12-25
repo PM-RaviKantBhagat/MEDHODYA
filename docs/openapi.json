@@ -345,6 +345,47 @@
           }
         }
       }
+    },
+    "/api/v1/matching": {
+      "post": {
+        "tags": [
+          "matching"
+        ],
+        "summary": "Match Couple",
+        "operationId": "match_couple_api_v1_matching_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Couple"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Match"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -614,6 +655,24 @@
         ],
         "title": "Consents"
       },
+      "Couple": {
+        "properties": {
+          "bride": {
+            "$ref": "#/components/schemas/Birth"
+          },
+          "groom": {
+            "$ref": "#/components/schemas/Birth"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "bride",
+          "groom"
+        ],
+        "title": "Couple",
+        "description": "Used for one calculation. It is not stored or logged."
+      },
       "Dasha": {
         "properties": {
           "year_days": {
@@ -767,6 +826,66 @@
         ],
         "title": "Health"
       },
+      "Koota": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          },
+          "most": {
+            "type": "integer",
+            "title": "Most"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Bride"
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Groom"
+          },
+          "printed_elsewhere": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Printed Elsewhere"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "points",
+          "most",
+          "bride",
+          "groom",
+          "printed_elsewhere"
+        ],
+        "title": "Koota",
+        "description": "printed_elsewhere: the higher number, where the two halves of the book's table disagree."
+      },
       "LunarMonth": {
         "properties": {
           "amanta": {
@@ -804,6 +923,73 @@
           "vikram_year"
         ],
         "title": "LunarMonth"
+      },
+      "Match": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "convention_version": {
+            "type": "string",
+            "title": "Convention Version"
+          },
+          "lowest": {
+            "type": "number",
+            "title": "Lowest"
+          },
+          "highest": {
+            "type": "number",
+            "title": "Highest"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Moon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Moon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kootas": {
+            "items": {
+              "$ref": "#/components/schemas/Koota"
+            },
+            "type": "array",
+            "title": "Kootas"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "convention_version",
+          "lowest",
+          "highest",
+          "bride",
+          "groom",
+          "kootas",
+          "exceptions"
+        ],
+        "title": "Match",
+        "description": "kootas is empty when a birth time leaves the points open; lowest and highest then differ or meet."
       },
       "Me": {
         "properties": {
@@ -895,6 +1081,29 @@
         "additionalProperties": false,
         "type": "object",
         "title": "MeChanges"
+      },
+      "Moon": {
+        "properties": {
+          "sign": {
+            "type": "integer",
+            "title": "Sign"
+          },
+          "nakshatra": {
+            "type": "integer",
+            "title": "Nakshatra"
+          },
+          "pada": {
+            "type": "integer",
+            "title": "Pada"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sign",
+          "nakshatra",
+          "pada"
+        ],
+        "title": "Moon"
       },
       "NewConsents": {
         "properties": {

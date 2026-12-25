@@ -31,11 +31,14 @@ export function BirthForm({
   action,
   onSubmit,
   onPhase,
+  submitLabel,
 }: {
   action: ReturnType<typeof useAction>;
   onSubmit: (entered: Entered) => Promise<void>;
   /** The hour being entered, so that the page can show its sky. */
   onPhase: (phase: Phase | null) => void;
+  /** Left out for a Kundli. */
+  submitLabel?: string;
 }) {
   const t = useTranslations("kundli");
   const tSky = useTranslations("sky");
@@ -86,7 +89,7 @@ export function BirthForm({
   }
 
   return (
-    <Form action={action} submit={t("submit")} onSubmit={submit}>
+    <Form action={action} submit={submitLabel ?? t("submit")} onSubmit={submit}>
       <div className="flex flex-col gap-9" onChange={readClock}>
         <fieldset>
           <legend className="mb-2 text-xl font-bold">{t("date")}</legend>

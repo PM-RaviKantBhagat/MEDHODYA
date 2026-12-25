@@ -93,15 +93,26 @@ def _tomorrow_somewhere() -> date:
     return (datetime.now(UTC) + timedelta(hours=14)).date()
 
 
-# Open to people without an account, as approved in the blueprint. Nothing about the birth is kept.
-@router.post("/charts/calculate", dependencies=[Depends(Limit(60))])
-def calculate_chart(birth: Birth) -> Chart:
+def read(birth: Birth) -> BirthInput:
     if birth.birth_date > _tomorrow_somewhere():
         raise ApiError(422, ErrorCode.birth_in_future)
     try:
-        return Chart.model_validate(calculate(BirthInput(**birth.model_dump())))
+        return BirthInput(**birth.model_dump())
     except InvalidBirth as problem:
-        known = problem.code in ("date_out_of_range", "time_skipped", "polar_latitude")
-        code = ErrorCode(problem.code) if known else ErrorCode.birth_invalid
-        # "from None": the original message must not reach a log with details of the birth.
-        raise ApiError(422, code, {"reason": problem.code}) from None
+        raise explain(problem) from None
+
+
+def explain(problem: InvalidBirth) -> ApiError:
+    """Raise it "from None": the original message must not reach a log with details of the birth."""
+    known = problem.code in ("date_out_of_range", "time_skipped", "polar_latitude")
+    code = ErrorCode(problem.code) if known else ErrorCode.birth_invalid
+    return ApiError(422, code, {"reason": problem.code})
+
+
+# Open to people without an account, as approved in the blueprint. Nothing about the birth is kept.
+@router.post("/charts/calculate", dependencies=[Depends(Limit(60))])
+def calculate_chart(birth: Birth) -> Chart:
+    try:
+        return Chart.model_validate(calculate(read(birth)))
+    except InvalidBirth as problem:
+        raise explain(problem) from None

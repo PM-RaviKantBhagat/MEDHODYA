@@ -32,6 +32,8 @@ The 200 chart profiles use synthetic or published birth data, never real users'.
 
 - Panchang: 60 days between 1975 and 2035 in six cities against Swiss Ephemeris: sunrise and sunset within 30 seconds; moonrise, moonset and the ends of Tithi, Nakshatra, Yoga and Moon sign within a minute. The printed page for 31 August 1894 explained in Sewell gives the same names. Extra and dropped months of 2023 and 1983 come out as recorded.
 
+- Marriage matching: all 11,664 pairs of 108 Padas stay within the points of each Koota; the lords' points against Mahidhar's printed table, with its three wrong cells named; one pair worked by hand; an unknown time gives a range equal to that of all 24 hours. In the browser, both languages, every Koota against the API's answer. PyJHora 4 was run once beside it on a developer machine: Graha Maitri and Nadi agree for every pair, and the rest differ as [RULE_SOURCES.md](RULE_SOURCES.md) explains.
+
 - Engine: 200 invented births from 1801 to 2025 against Swiss Ephemeris 2.10 with its full planet files.
 
 | | Largest difference | Pass mark |
