@@ -10,13 +10,13 @@ PADA = 10 / 3  # degrees
 _NUDGE = 1e-9
 
 
-def _part(longitude: float, parts_in_circle: int) -> int:
+def part(longitude: float, parts_in_circle: int) -> int:
     """Which of n equal parts, counted from 0. Multiplying first keeps exact edges exact."""
     return floor((longitude % 360) * parts_in_circle / 360 + _NUDGE) % parts_in_circle
 
 
 def sign(longitude: float) -> int:
-    return _part(longitude, 12) + 1
+    return part(longitude, 12) + 1
 
 
 def degree_in_sign(longitude: float) -> float:
@@ -25,22 +25,22 @@ def degree_in_sign(longitude: float) -> float:
 
 def nakshatra(longitude: float) -> int:
     """1 (Ashwini) to 27 (Revati)."""
-    return _part(longitude, 27) + 1
+    return part(longitude, 27) + 1
 
 
 def pada(longitude: float) -> int:
-    return _part(longitude, 108) % 4 + 1
+    return part(longitude, 108) % 4 + 1
 
 
 def navamsa_sign(longitude: float) -> int:
     """D9: each sign in nine parts of 3 deg 20', counted without a break from Mesha."""
-    return _part(longitude, 108) % 12 + 1
+    return part(longitude, 108) % 12 + 1
 
 
 def dashamsa_sign(longitude: float) -> int:
     """D10: each sign in ten parts of 3 deg. Odd signs count from themselves, even signs from the ninth."""
-    part = _part(longitude, 120)
-    s, tenth = part // 10, part % 10
+    tenths = part(longitude, 120)
+    s, tenth = divmod(tenths, 10)
     return (s + tenth + (0 if s % 2 == 0 else 8)) % 12 + 1
 
 

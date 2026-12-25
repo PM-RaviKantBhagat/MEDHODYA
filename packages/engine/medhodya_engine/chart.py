@@ -114,7 +114,7 @@ def _position(
     )
 
 
-def _sample(stated: datetime, earliest: datetime, latest: datetime, step: timedelta) -> list[datetime]:
+def sample(stated: datetime, earliest: datetime, latest: datetime, step: timedelta) -> list[datetime]:
     """The stated moment first, then the whole span in order, both ends included."""
     if earliest == latest:
         return [stated]
@@ -134,7 +134,7 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
     known_time = birth.local_time is not None
     # With a time, the fast-moving Lagna sets the step. Without one there is no Lagna, and the Moon does.
     step = timedelta(minutes=1 if known_time else 10)
-    moments = _sample(moment.utc, moment.earliest, moment.latest, step)
+    moments = sample(moment.utc, moment.earliest, moment.latest, step)
     sky = observe(moments, birth.latitude, birth.longitude, rules)
 
     rising = [_values(float(x)) for x in sky.ascendant]

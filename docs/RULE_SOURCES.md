@@ -183,6 +183,44 @@ The commentary works through a birth on 15 February 1844. The tests repeat its e
 
 **Checked against another program.** On 25 December 2026 the parts were compared with PyJHora for 40 invented births, outside this repository. Exaltation, angles, Drekkana, odd and even, and thirds of the day are the same. Seven divisions match in 279 of 280 cases once its points are used (the other is on the edge of a Trimsamsa), and aspects in all 280 once its extra goes by degree and not by sign. Direction matches in all 280 after allowing for PyJHora not folding arcs above 180 degrees. Cheshta of the five planets is close, not equal. PyJHora counts day and night from the clock, doubles the Moon's fortnight strength, uses other year, month and hour lords, and goes back two days for the day lord of a birth before sunrise. This shows our arithmetic is sound; it does not settle the questions above.
 
+## Other divisional charts
+
+Built in [`vargas.py`](../packages/engine/medhodya_engine/vargas.py) as `vargas-2026.1`. No page shows them yet. Everything is from Brihat Parashara Hora Shastra, ed. Shridhar Jatashankar, 1899, earlier part, chapter 3, read from a computer text of the scan.
+
+| Chart | Counted from | Passage |
+|---|---|---|
+| D2 | Odd signs: Sun, then Moon. Even signs: Moon, then Sun. The table prints these as Simha and Karka | 3.55 to 3.56, pp. 22 to 23 |
+| D3 | The sign, its fifth, its ninth | 3.57 to 3.58, p. 23 |
+| D4 | The sign, its fourth, seventh and tenth | 3.59, pp. 23 to 24 |
+| D7 | Odd signs from themselves, even signs from the seventh | 3.60 to 3.61, pp. 24 to 25 |
+| D12 | The sign itself | 3.65, p. 27 |
+| D16 | Movable signs from Mesha, fixed from Simha, dual from Dhanu | 3.66, p. 28 |
+| D20 | Movable signs from Mesha, fixed from Dhanu, dual from Simha | 3.67 to 3.71, pp. 29 to 30 |
+| D24 | Odd signs from Simha, even signs from Karka | 3.72 to 3.73, pp. 30 to 31 |
+| D27 | In turn from Mesha, Karka, Tula and Makara | 3.74 to 3.76 and the table, pp. 31 to 32 |
+| D30 | Rulers only. Odd signs: Mars 5, Saturn 5, Jupiter 8, Mercury 7, Venus 5 degrees; even signs the reverse | 3.77 to 3.78, p. 32 |
+| D60 | The sign itself: double the degrees, take away twelves, add one | 3.90, p. 35 |
+
+**Left out: D40 and D45.** They are on pp. 33 to 34 of the same book, but the computer text of those pages is unreadable and the page images could not be reached.
+
+The book works one Lagna, 3 signs 8°45', through D2 to D27. The tests repeat it for the eight charts whose answer is readable, and rows of the printed tables.
+
+A chart is given only if the Lagna and every planet keep the same place over the whole span the birth could have happened in, so an unknown birth time gives none. `sensitive` marks a chart that half a minute would change; for D60 that is nearly half of all births.
+
+**For the reviewer to settle**
+
+1. **D30 has no sign here.** The verses name a ruling planet for each part. Programs that draw a D30 chart choose one of the ruler's two signs; no passage for that choice has been read.
+2. **D16.** N. Chidambaram Iyer's note (Brihat Jataka, 1885, p. 75) counts every sign from itself. We follow the verse.
+3. **D27.** The verses name the rulers of the parts as the Nakshatra deities. The signs come from the printed table.
+4. **D60 example.** The worked example on p. 35 is only partly readable and seems to round the minutes. We follow the verse.
+5. **Edges.** An exact edge belongs to the part that begins there, as everywhere in the engine. The book's D24 example gives it to the part that ends there.
+
+**Checked against another program.** On 25 December 2026, outside this repository, 4,000 random longitudes gave the same sign in PyJHora for all ten charts with signs, and the same D30 ruler.
+
+## Transits
+
+Built in [`transits.py`](../packages/engine/medhodya_engine/transits.py). Positions for a chosen moment, counted from the birth Moon's sign and the birth Lagna's sign, that sign being 1. This is counting, not a rule, and no reading is attached. A count is left out when the birth details allow more than one sign to count from.
+
 ## Marriage matching (Ashtakoota)
 
 Built in [`matching.py`](../packages/engine/medhodya_engine/matching.py) as `ashtakoota-2026.1`. All tables were read from the page images, not from the computer's text.

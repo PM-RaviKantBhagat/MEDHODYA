@@ -14,6 +14,8 @@ The first five rows, Nakshatra, D9, D10, birth time, Vimshottari Dasha and the P
 | Nakshatra | 27 equal parts of 13°20', Pada 3°20'. A boundary belongs to the next part | | |
 | D9 | Nine parts of 3°20', counted continuously from Aries | | |
 | D10 | Ten parts of 3°. Odd signs count from the sign itself, even signs from the ninth | Other published variants | Yes |
+| D2 to D60, other charts | By Brihat Parashara Hora Shastra chapter 3, listed in [RULE_SOURCES.md](RULE_SOURCES.md). D30 as rulers only. D40 and D45 not calculated | Other published variants | Yes |
+| Transits | Geocentric positions for a chosen moment, counted from the birth Moon's sign and the Lagna's sign | | |
 | Dasha | Vimshottari, 120 years, from the Moon's arc in its Nakshatra | By the time spent in the Nakshatra | **Yes** |
 | Dasha year | 365.25 days | 360 days, sidereal year | **Yes, moves dates** |
 | Dignity | Exaltation, debilitation, own sign, Moolatrikona, friendships from a cited table | | Yes |
@@ -38,8 +40,8 @@ Mean and true Rahu differed by up to 1.8°. In 300 random dates the sign differe
 | Situation | Handling |
 |---|---|
 | Exact | Calculated as entered |
-| Approximate | Recalculated for every minute of the range; each result that changes lists all its possible values |
-| Unknown | No ascendant, houses or exact Dasha. Planets are checked through the whole local day. Anything that changes is left blank with its possible values listed |
+| Approximate | Recalculated for every minute of the range; each result that changes lists all its possible values. A chart from `vargas.py` is left out if anything in it changes |
+| Unknown | No ascendant, houses, exact Dasha or divisional charts from `vargas.py`. Planets are checked through the whole local day. Anything that changes is left blank with its possible values listed |
 | Near a sign, Nakshatra or Pada boundary | Flagged when within 1 arcminute |
 | A time the clock skipped | Refused |
 | A time the clock showed twice | The first is used and flagged, unless the user says which |
