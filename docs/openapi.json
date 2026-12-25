@@ -316,7 +316,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Day"
+                "$ref": "#/components/schemas/Day-Input"
               }
             }
           },
@@ -370,6 +370,47 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Match"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/muhurat": {
+      "post": {
+        "tags": [
+          "muhurat"
+        ],
+        "summary": "Find Muhurat",
+        "operationId": "find_muhurat_api_v1_muhurat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Search"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Muhurat"
                 }
               }
             }
@@ -578,6 +619,31 @@
         ],
         "title": "Chart"
       },
+      "Closed": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "first": {
+            "type": "string",
+            "format": "date",
+            "title": "First"
+          },
+          "last": {
+            "type": "string",
+            "format": "date",
+            "title": "Last"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "first",
+          "last"
+        ],
+        "title": "Closed"
+      },
       "ConsentRecord": {
         "properties": {
           "purpose": {
@@ -700,7 +766,7 @@
         "title": "Dasha",
         "description": "Vimshottari periods to the third level. shift_days: how far dates can move with a rough birth time."
       },
-      "Day": {
+      "Day-Input": {
         "properties": {
           "date": {
             "type": "string",
@@ -732,6 +798,53 @@
           "latitude",
           "longitude",
           "timezone"
+        ],
+        "title": "Day"
+      },
+      "Day-Output": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "weekday": {
+            "type": "integer",
+            "title": "Weekday"
+          },
+          "sunrise": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sunrise"
+          },
+          "sunset": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sunset"
+          },
+          "times": {
+            "items": {
+              "$ref": "#/components/schemas/Good"
+            },
+            "type": "array",
+            "title": "Times"
+          },
+          "cautions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cautions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "weekday",
+          "sunrise",
+          "sunset",
+          "times",
+          "cautions"
         ],
         "title": "Day"
       },
@@ -780,6 +893,36 @@
           "data"
         ],
         "title": "Export"
+      },
+      "Good": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "tithi": {
+            "type": "integer",
+            "title": "Tithi"
+          },
+          "nakshatra": {
+            "type": "integer",
+            "title": "Nakshatra"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "tithi",
+          "nakshatra"
+        ],
+        "title": "Good"
       },
       "HTTPValidationError": {
         "properties": {
@@ -1103,6 +1246,46 @@
           "pada"
         ],
         "title": "Moon"
+      },
+      "Muhurat": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "convention_version": {
+            "type": "string",
+            "title": "Convention Version"
+          },
+          "occasion": {
+            "type": "string",
+            "title": "Occasion"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/Day-Output"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "closed": {
+            "items": {
+              "$ref": "#/components/schemas/Closed"
+            },
+            "type": "array",
+            "title": "Closed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "convention_version",
+          "occasion",
+          "days",
+          "closed"
+        ],
+        "title": "Muhurat",
+        "description": "Only days with a time are listed. What is and is not checked: medhodya_engine/muhurat.py."
       },
       "NewConsents": {
         "properties": {
@@ -1536,6 +1719,63 @@
         ],
         "title": "Position",
         "description": "A None in sign, nakshatra, pada, d9 or d10 means the birth time does not settle it; see varies."
+      },
+      "Search": {
+        "properties": {
+          "occasion": {
+            "type": "string",
+            "enum": [
+              "marriage",
+              "griha_pravesh",
+              "shop",
+              "naming",
+              "first_food",
+              "mundan",
+              "first_letters",
+              "studies"
+            ],
+            "title": "Occasion"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "days": {
+            "type": "integer",
+            "maximum": 92.0,
+            "minimum": 1.0,
+            "title": "Days"
+          },
+          "latitude": {
+            "type": "number",
+            "exclusiveMaximum": 90.0,
+            "exclusiveMinimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Timezone"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "occasion",
+          "date",
+          "days",
+          "latitude",
+          "longitude",
+          "timezone"
+        ],
+        "title": "Search"
       },
       "Span": {
         "properties": {

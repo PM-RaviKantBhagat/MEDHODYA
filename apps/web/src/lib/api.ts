@@ -103,6 +103,24 @@ export type Panchang = {
   yamaganda: Window;
 } & Record<"tithi" | "nakshatra" | "yoga" | "karana" | "moon_sign" | "sun_sign", Span[]>;
 
+export const OCCASIONS = ["marriage", "griha_pravesh", "shop", "naming", "first_food", "mundan", "first_letters", "studies"] as const;
+export type Occasion = (typeof OCCASIONS)[number];
+export type Muhurat = {
+  rules_version: string;
+  convention_version: string;
+  occasion: Occasion;
+  /** Only days that have a time. */
+  days: {
+    date: string;
+    weekday: number;
+    sunrise: string;
+    sunset: string;
+    times: (Window & { tithi: number; nakshatra: number })[];
+    cautions: ("jupiter_hidden" | "venus_hidden" | "jupiter_simha" | "jupiter_makara" | "jupiter_with_sun")[];
+  }[];
+  closed: { reason: "sun_sign" | "month" | "adhika" | "kshaya" | "jupiter" | "venus"; first: string; last: string }[];
+};
+
 async function call(method: string, path: string, body?: unknown): Promise<Response> {
   const { data } = await supabase.auth.getSession();
   if (!data.session) throw new AppError("not_signed_in");
@@ -134,6 +152,8 @@ export const api = {
   places: async (query: string): Promise<Place[]> => (await send("POST", "/places/search", { query })).json(),
   panchang: async (date: string, { latitude, longitude, timezone }: Place): Promise<Panchang> =>
     (await send("POST", "/panchang", { date, latitude, longitude, timezone })).json(),
+  muhurat: async (occasion: Occasion, date: string, days: number, { latitude, longitude, timezone }: Place): Promise<Muhurat> =>
+    (await send("POST", "/muhurat", { occasion, date, days, latitude, longitude, timezone })).json(),
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
   match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),

@@ -45,6 +45,7 @@
       "kundli": "Make a Kundli from birth details, without an account",
       "marriage": "Match two charts by the eight kootas, with every point explained",
       "panchang": "See the Panchang for any day and city",
+      "muhurat": "Find Muhurat times for eight occasions over the next three months",
       "account": "Create an account and confirm it by email",
       "language": "Use every page in Hindi or English",
       "export": "Download everything we hold about you",
@@ -365,6 +366,58 @@
     "method": "How the points were reached",
     "source": "The rules and tables are from Muhurta Chintamani, chapter 6, verses 21 to 36, with Mahidhar Sharma's Hindi commentary (1905), with Gana points from Muhurta Martanda and the halves of Sagittarius and Capricorn from Muhurta Prakash. A Jyotish reviewer has not confirmed them yet. Other books and programs give some points differently, mostly for Vashya, Yoni and Gana. Lahiri ayanamsa. Rules {rules}, settings {version}.",
     "care": "These books do not say how many points are enough, so we do not judge the total. Mangal Dosha is not checked here. A number cannot decide a marriage: let the two people's own wishes come first."
+  },
+  "muhurat": {
+    "intro": "Choose an occasion, a city and a starting date. You get every time in the next three months when the calendar rules of an old book of Muhurat all hold.",
+    "occasion": "Occasion",
+    "occasions": {
+      "marriage": "Marriage",
+      "griha_pravesh": "Moving into a new house",
+      "shop": "Opening a shop",
+      "naming": "Naming a baby",
+      "first_food": "First solid food (Annaprashana)",
+      "mundan": "First haircut (Mundan)",
+      "first_letters": "First letters (Aksharaarambha)",
+      "studies": "Starting studies (Vidyarambha)"
+    },
+    "from": "From",
+    "submit": "Find times",
+    "found": "{count, plural, =0 {No day fits} one {# day fits} other {# days fit}}",
+    "title": "{occasion}, {place}, {first} to {last}",
+    "range": "{start} to {end}",
+    "in": "{tithi} Tithi, {nakshatra} Nakshatra",
+    "closedTitle": "Days left out for the season",
+    "closed": {
+      "sun_sign": "{first} to {last}: the Sun is in a sign the book does not use for this.",
+      "month": "{first} to {last}: the lunar month is not used for this.",
+      "adhika": "{first} to {last}: an extra month, Adhika Maas.",
+      "kshaya": "{first} to {last}: a dropped month, Kshaya Maas.",
+      "jupiter": "{first} to {last}: Jupiter is lost in the Sun's light, or has only just left or neared it.",
+      "venus": "{first} to {last}: Venus is lost in the Sun's light, or has only just left or neared it."
+    },
+    "cautions": {
+      "jupiter_hidden": "Jupiter is set. Many families avoid this.",
+      "venus_hidden": "Venus is set. Many families avoid this.",
+      "jupiter_simha": "Jupiter is in Leo. Some regions avoid this.",
+      "jupiter_makara": "Jupiter is in Capricorn. Some regions avoid this.",
+      "jupiter_with_sun": "Jupiter and the Sun share a sign. Some books avoid this."
+    },
+    "askTitle": "Still to be checked for you",
+    "ask": "A full Muhurat also needs the rising sign at that moment and the birth stars of the people taking part. This page does not check either one. Take these days to your family's Jyotishi before you fix a date.",
+    "about": {
+      "marriage": "The finer faults of the marriage chapter, such as Latta, are not checked. Times after sunset are included.",
+      "griha_pravesh": "For a new house. Nakshatras that suit the direction of the main door are not checked.",
+      "shop": "The book also asks for the Moon and Venus rising, and never for Aquarius rising.",
+      "naming": "The book names the 11th or 12th day after birth. Choose a time near it. If that day has passed, it asks for the northward half of the year with Jupiter and Venus visible.",
+      "first_food": "The book gives the 6th, 8th, 10th or 12th month for a boy, and the 5th, 7th, 9th or 11th for a girl.",
+      "mundan": "The book gives the third year or a later odd year.",
+      "first_letters": "The book gives the fifth year of age.",
+      "studies": "The book leaves out days when study traditionally stops, Anadhyaya. They are not checked."
+    },
+    "method": "How these are found",
+    "source": "The rules are from Muhurta Chintamani, with Mahidhar Sharma's Hindi commentary of 1905 and the Piyushadhara commentary. Each time shown passes the rules for Tithi, Nakshatra, Yoga, Karana, weekday and season together. Bhadra, Vyatipata, Vaidhriti, the new moon and the book's bad parts of the day are cut out. Times under 24 minutes are left out. Rules {rules}, settings {version}.",
+    "rahu": "The book does not mention Rahu Kaal, so it is not cut out. The Panchang page shows it for any day.",
+    "review": "A Jyotish reviewer has not confirmed these rules yet. Other Panchangs may list different days."
   },
   "errors": {
     "city_required": "Pick the city from the list.",
