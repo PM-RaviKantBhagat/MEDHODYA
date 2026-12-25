@@ -2,6 +2,18 @@
 
 Principle: a book in the folder is not knowledge. A passage becomes usable only after rights, edition, text and page have been checked, and a rule only after a person approves it.
 
+## Built so far: the Library
+Twenty old printed books can be searched at `/features/library`, on two shelves that are never mixed: 14 books on Jyotish and its astronomy, and six volumes of the Vedas. [`library_books.toml`](../scripts/library_books.toml) lists each one with its author, translator, year, scan and the pages used.
+
+- **Rights:** only prints from 1860 to 1930. Each printing year and translator is recorded, but no lawyer has cleared them. GRETIL's typed Sanskrit is left out until there is written permission.
+- **Text:** `scripts/build_library.py` reads page text made afresh with Tesseract from the page images, because Archive.org's own machine text was too rough. Words that the machine misread on pages quoted by the Companion were corrected against the image and are listed as `fixes`. Other pages are not proofread, so every passage links to its scan.
+- **Search:** SQLite FTS5 files inside the API, one for each shelf. [`glossary.txt`](../apps/api/medhodya/data/glossary.txt) joins the spellings of one idea, so "शनि", "shani" and "Saturn" find the same pages. Passages in which the words stand close together come first. No embeddings, no AI, no outside service and no running cost.
+- **Review:** no Jyotishi has reviewed any passage, and the page says so. A passage is a quotation from an old book, never a rule of the engine.
+
+The review desk, rule extraction and database tables below are not built.
+
+To add a book: put it in `library_books.toml`, make one text file for each scanned page (`0001.txt` and so on), and run `python -I scripts/build_library.py FOLDER`.
+
 ## What we hold
 | Set | Contents | State |
 |---|---|---|
@@ -44,7 +56,7 @@ Approving a rule requires a reviewer, a date and at least one linked passage. Th
 ## Rights
 Four separate permissions are stored: retrieve, quote, redistribute and commercial processing. GRETIL material is tagged so it can be switched off in one step if MEDHODYA ever earns money. Excluded without written permission: sanskritdocuments.org, Vedic Heritage Portal, IGNOU course books. Uploader "public domain" labels are not evidence.
 
-## Retrieval
+## Retrieval, later
 Search by keyword and by meaning together, filtered by category and tradition, returning passages with their page references. **BGE-M3** is the first embedding model to test: it scored highest among existing multilingual models on a [Hindi retrieval benchmark](https://arxiv.org/html/2409.05401v3) (46.2 against 44.4 for mE5-Large). That benchmark does not cover Sanskrit verse, so Phase 8 decides on our own 100-question test in Hindi, English and transliterated Sanskrit. Its licence and hosting cost are also confirmed then.
 
 Sanskrit is stored in Devanagari and IAST so "Nakshatra", "नक्षत्र" and "nakṣatra" find the same passages.

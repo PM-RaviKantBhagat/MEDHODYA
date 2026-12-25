@@ -14,7 +14,7 @@ const HOUSES = [
   { feature: "marriage", place: "left-1/4 top-1/2" },
 ] as const;
 
-const NOW = ["kundli", "marriage", "panchang", "muhurat", "account", "language", "export", "delete"] as const;
+const NOW = ["kundli", "marriage", "panchang", "muhurat", "library", "companion", "account", "language", "export", "delete"] as const;
 const NEEDS_ACCOUNT: readonly string[] = ["account", "export", "delete"];
 
 export default function Home({ params }: PageProps<"/[locale]">) {

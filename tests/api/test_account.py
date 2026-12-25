@@ -34,6 +34,10 @@ PUBLIC = {
     ("post", "/api/v1/muhurat"),
     ("post", "/api/v1/career-analysis"),
     ("post", "/api/v1/life-journey"),
+    ("get", "/api/v1/library/books"),
+    ("post", "/api/v1/library/search"),
+    ("get", "/api/v1/companion/questions"),
+    ("post", "/api/v1/companion/ask"),
 }
 
 
