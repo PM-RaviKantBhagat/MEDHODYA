@@ -1,0 +1,51 @@
+[project]
+name = "medhodya-workspace"
+version = "0.0.0"
+requires-python = "==3.13.*"
+dependencies = ["medhodya", "medhodya-engine"]
+
+[dependency-groups]
+dev = ["httpx", "import-linter", "mypy", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/api", "packages/engine"]
+
+[tool.uv.sources]
+medhodya = { workspace = true }
+medhodya-engine = { workspace = true }
+
+[tool.ruff]
+line-length = 110
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "T20"]
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "E501"]
+"docs/evidence/**" = ["ALL"]
+"scripts/**" = ["T20", "S"]
+
+[tool.mypy]
+strict = true
+packages = ["medhodya", "medhodya_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["tests"]
+
+[tool.importlinter]
+root_packages = ["medhodya", "medhodya_engine"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "The engine imports no API, database, network or AI code"
+type = "forbidden"
+source_modules = ["medhodya_engine"]
+forbidden_modules = [
+  "medhodya", "fastapi", "starlette", "pydantic", "uvicorn",
+  "psycopg", "psycopg_pool", "sqlalchemy", "supabase",
+  "httpx", "requests", "urllib3", "aiohttp", "socket", "urllib", "http",
+  "anthropic", "openai", "google", "litellm", "langchain",
+]

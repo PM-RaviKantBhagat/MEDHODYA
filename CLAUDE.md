@@ -1,0 +1,40 @@
+# MEDHODYA: working rules
+
+Free Vedic Jyotish platform, Hindi and English. Read `docs/SYSTEM_ARCHITECTURE.md` first. The founder, Ravi, approves each phase and every decision on cost, licensing, privacy, security or architecture.
+
+## Never
+- Let an AI model produce or change a planetary position, Dasha, score or Muhurat time.
+- Fill a Jyotish table or rule from memory. It needs a cited passage and a human reviewer.
+- Invent a citation, page, verse, test result or deployment URL.
+- Import API, database or AI code into `packages/engine`.
+- Ship Swiss Ephemeris or any AGPL package. It is a developer-side comparison only.
+- Put birth data, message text or tokens in logs, fixtures or bug reports.
+- Edit an approved rule or a finished chart run. Create a new version.
+
+## Always
+- Change a convention only in `data/conventions/`, with a new version number.
+- Add every interface string to both `hi.json` and `en.json`.
+- Add a two-user access test with each new table or endpoint.
+- Mark unfinished features as unavailable.
+- Update the matching document in the same pull request.
+- Report failing tests plainly.
+
+## Status
+Phase 1 (foundation) is built. Phase 2 needs Phase 1 merged and accepted by the founder.
+
+## Commands
+| Command | Does |
+|---|---|
+| `npm start` | Runs everything locally. Add `-- --production` for an optimised build |
+| `npm run check:web` | Hindi and English strings, lint, types |
+| `npm run check:python` | Lint, format, types, engine import rule |
+| `npm run test:api` | Database and API tests. Needs the local stack: `npm run db:start` |
+| `npm run test:e2e` | Browser journeys with accessibility checks. Uses a running site if there is one, so restart it after changes |
+| `npm run db:reset` | Rebuilds the local database from the migrations |
+| `npm run openapi` | Rewrites `docs/openapi.json` after an API change |
+
+## Where things go
+- New table: a new file in `supabase/migrations/` (never edit a merged one), then `tests/security/test_tables.py`, `tests/seed.py` and `EXPORT_TABLES`. Tests fail until all are updated.
+- New endpoint: add it to the two-user test in `tests/api/test_account.py`.
+- New error: `ErrorCode` in the API and `errors` in both dictionaries.
+- Changed terms or privacy text: new `NOTICE_VERSION` in the API and `legal-page.tsx`. Users are then asked to agree again.

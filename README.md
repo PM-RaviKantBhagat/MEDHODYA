@@ -2,10 +2,20 @@
 
 A free Vedic Jyotish platform for India, in Hindi and English: reproducible chart calculations, traditional interpretations with sources, and an AI companion that explains but never calculates.
 
-**Status: blueprint awaiting approval. There is no application code yet.**
+**Status: Phase 1, the foundation.** Accounts work in Hindi and English. Charts, Panchang, matching and the companion are not built yet, and the site says so. Nothing is hosted.
 
 Astrology is a traditional interpretive system. Its predictions are not scientifically established.
 
+## Run it on your computer
+Install [Node.js 22 or later](https://nodejs.org), [Docker](https://docs.docker.com/get-started/get-docker/) and [uv](https://docs.astral.sh/uv/getting-started/installation/). Start Docker, then run this in the project folder:
+
+```
+npm start
+```
+
+The first run downloads several large packages and can take a while. When it prints "Ready", open http://127.0.0.1:3000. Emails from the site appear at http://127.0.0.1:54324; nothing is really sent.
+
+## Documents
 | Read | For |
 |---|---|
 | [Product requirements](docs/PRODUCT_REQUIREMENTS.md) | What we are building and for whom |

@@ -1,0 +1,176 @@
+{
+  "brand": "MEDHODYA",
+  "meta": { "title": "MEDHODYA: Vedic Jyotish in Hindi and English", "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features." },
+  "nav": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "main": "Main",
+    "account": "Account",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "settings": "Settings",
+    "language": "Language",
+    "privacy": "Privacy notice",
+    "terms": "Terms of use",
+    "legal": "Legal information"
+  },
+  "languages": { "hi": "हिन्दी", "en": "English" },
+  "features": {
+    "kundli": { "name": "Kundli", "about": "A birth chart calculated from date, time and place, with the method and settings shown beside the result." },
+    "marriage": { "name": "Marriage matching", "about": "Ashtakoota matching of two charts, showing how each of the 36 points was reached." },
+    "career": { "name": "Career", "about": "What traditional texts associate with your chart on work, each point with its source." },
+    "panchang": { "name": "Panchang", "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date." },
+    "muhurat": { "name": "Muhurat", "about": "Traditional timings for an occasion, with the rules used to find them." },
+    "library": { "name": "Library", "about": "Passages from texts we have the right to use, checked by a reviewer before they appear." },
+    "companion": { "name": "Companion", "about": "Ask questions about Jyotish or your own chart. It explains results and cites sources. It never calculates." }
+  },
+  "unavailable": {
+    "status": "Not available yet",
+    "body": "This part has not been built. Nothing here is calculated or predicted today.",
+    "back": "See what works today"
+  },
+  "home": {
+    "title": "Vedic Jyotish you can check",
+    "intro": "Most astrology sites give an answer. MEDHODYA is being built to show its working: where the planets were, what the old texts say, and what is only interpretation.",
+    "free": "It is free. There are no ads and no paid features.",
+    "chartLabel": "Planned parts of MEDHODYA, arranged as a North Indian chart",
+    "chartNote": "None of these parts is available yet. Open one to read what it will do.",
+    "nowTitle": "What works today",
+    "now": {
+      "account": "Create an account and confirm it by email",
+      "language": "Use every page in Hindi or English",
+      "export": "Download everything we hold about you",
+      "delete": "Delete your account and all of its data"
+    },
+    "laterTitle": "What is still to be built",
+    "beliefTitle": "Belief, not proof",
+    "belief": "Jyotish is a traditional system of interpretation. Its predictions are not scientifically established. Do not base a medical, legal, financial or marriage decision on a chart alone."
+  },
+  "form": {
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters",
+    "newPassword": "New password",
+    "showPassword": "Show password",
+    "working": "Please wait",
+    "loading": "Loading"
+  },
+  "signUp": {
+    "title": "Create account",
+    "adults": "Accounts are for people aged 18 or over. You will confirm this after you verify your email.",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "sentTitle": "Check your email",
+    "sentBody": "We sent a link to {email}. Open it to confirm your account. If you already have an account with this email, no new link is sent, so sign in instead.",
+    "resend": "Send the link again",
+    "resent": "Link sent again"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "forgot": "Forgot your password?",
+    "noAccount": "No account yet?"
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "body": "Enter your email and we will send a link to set a new password.",
+    "submit": "Send link",
+    "sentTitle": "Check your email",
+    "sentBody": "If there is an account for {email}, a link is on its way. It works for 1 hour."
+  },
+  "reset": {
+    "title": "Set a new password",
+    "submit": "Save new password",
+    "done": "New password saved. Other devices have been signed out.",
+    "noSession": "Open the link in your email to set a new password. If it has expired, ask for a new one.",
+    "again": "Send a new link"
+  },
+  "confirm": {
+    "emailTitle": "Confirm your email",
+    "emailBody": "One step left. Confirm that this email address is yours.",
+    "emailSubmit": "Confirm email",
+    "recoveryTitle": "Set a new password",
+    "recoveryBody": "Continue to choose a new password.",
+    "recoverySubmit": "Continue",
+    "badLink": "This link is incomplete. Open it again from the email."
+  },
+  "welcome": {
+    "title": "Before you start",
+    "body": "We need your agreement to two things. We record what you agreed to, when, and in which language.",
+    "adult": "I am 18 years old or over",
+    "terms": "I have read and accept the <terms>terms of use</terms> and the <privacy>privacy notice</privacy>",
+    "submit": "Agree and continue",
+    "decline": "If you do not agree, you can sign out or <settings>delete your account</settings>."
+  },
+  "settings": {
+    "title": "Settings",
+    "signedInAs": "Signed in as {email}",
+    "profileTitle": "Your details",
+    "displayName": "Name to show (optional)",
+    "language": "Account language",
+    "save": "Save changes",
+    "saved": "Changes saved",
+    "consentsTitle": "What you agreed to",
+    "consentsNone": "Nothing recorded yet.",
+    "consentsGive": "Read and agree",
+    "consentsNote": "To withdraw your agreement to the terms, delete your account below.",
+    "consentRow": "{purpose}, {date}",
+    "consentRowWithdrawn": "{purpose}, withdrawn {date}",
+    "exportTitle": "Your data",
+    "exportBody": "Download a file with everything this account holds.",
+    "export": "Download my data",
+    "exported": "Download started",
+    "deleteTitle": "Delete account",
+    "deleteBody": "This removes your account and all of its data straight away. It cannot be undone. Download your data first if you want a copy.",
+    "deletePassword": "Enter your password to confirm",
+    "delete": "Delete my account"
+  },
+  "purposes": {
+    "terms": "Terms of use and privacy notice",
+    "adult_declaration": "Aged 18 or over",
+    "birth_data_storage": "Storing birth details",
+    "ai_processing": "Processing by an AI service",
+    "saved_preferences": "Remembering preferences"
+  },
+  "deleted": { "title": "Your account is deleted", "body": "Your account and its data have been removed.", "home": "Go to the home page" },
+  "notFound": { "title": "Page not found", "body": "There is no page at this address.", "home": "Go to the home page" },
+  "legal": {
+    "draft": "Draft, version {version}. A lawyer has not reviewed this text yet. It will be reviewed before public launch.",
+    "privacyTitle": "Privacy notice",
+    "termsTitle": "Terms of use",
+    "privacy": {
+      "hold": { "title": "What we hold", "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. While you are signed in, we also hold the network address and browser type of that sign-in. We do not ask for birth details yet. We will ask for your agreement before we store any." },
+      "use": { "title": "How we use it", "body": "To sign you in, send account emails and show the site in your language. We do not sell your data, show ads or track you across other sites." },
+      "logs": { "title": "Technical records", "body": "Our server records which page of the service was called, when, and whether it worked. These records do not contain your name, email or password. Supabase, which runs our sign-in service, keeps its own technical records, and those can include your email and network address. When you download your data or delete your account we keep a coded note that it happened, for up to 12 months. It does not contain your name or email." },
+      "rights": { "title": "Your choices", "body": "In Settings you can correct your details, download your data and delete your account." },
+      "contact": { "title": "Contact", "body": "MEDHODYA is not open to the public yet. A contact address will be added here before launch." }
+    },
+    "terms": {
+      "what": { "title": "What this service is", "body": "MEDHODYA is a free service about Vedic Jyotish. It is under construction, and parts marked “Not available yet” do not work." },
+      "belief": { "title": "No guarantee", "body": "Jyotish is a traditional belief system. Nothing here is scientific, medical, legal or financial advice, and no prediction is guaranteed." },
+      "adults": { "title": "Who can use an account", "body": "You must be 18 or over to hold an account." },
+      "conduct": { "title": "Fair use", "body": "Do not try to read other people's data, disrupt the service or use someone else's account." },
+      "end": { "title": "Leaving", "body": "You can delete your account at any time in Settings." }
+    }
+  },
+  "errors": {
+    "not_signed_in": "Your sign-in has ended. Sign in again.",
+    "account_not_found": "This account no longer exists.",
+    "recent_sign_in_required": "Enter your password again to continue.",
+    "notice_outdated": "The terms have changed. Reload the page and read the new version.",
+    "invalid_request": "Some details are not valid. Check them and try again.",
+    "not_found": "We could not find that.",
+    "method_not_allowed": "That action is not possible here.",
+    "service_unavailable": "The service is not responding. Try again in a few minutes.",
+    "internal_error": "Something went wrong on our side. Your change was not saved. Try again.",
+    "network": "We could not reach the service. Check your connection and try again.",
+    "invalid_credentials": "The email or password is not right.",
+    "email_not_confirmed": "Confirm your email first. We can send the link again.",
+    "weak_password": "Use at least 10 characters for the password.",
+    "same_password": "The new password must differ from the old one.",
+    "email_address_invalid": "Check the email address.",
+    "link_expired": "This link has expired or was already used. Ask for a new one.",
+    "too_many_requests": "Too many tries. Wait a few minutes and try again."
+  }
+}
