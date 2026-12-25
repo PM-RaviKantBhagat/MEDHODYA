@@ -31,8 +31,8 @@ class Birth(BaseModel):
     timezone: Annotated[str, Field(max_length=64)]
 
 
-def _utc(value: datetime) -> datetime:
-    return value.replace(tzinfo=UTC)
+def utc(value: datetime) -> datetime:
+    return value.replace(microsecond=0, tzinfo=UTC)
 
 
 class Position(BaseModel):
@@ -52,6 +52,23 @@ class Position(BaseModel):
     varies: dict[str, list[int]]
 
 
+class Period(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    lord: str
+    start: Annotated[datetime, AfterValidator(utc)]
+    end: Annotated[datetime, AfterValidator(utc)]
+    periods: list["Period"]
+
+
+class Dasha(BaseModel):
+    """Vimshottari periods to the third level. shift_days: how far dates can move with a rough birth time."""
+
+    model_config = ConfigDict(from_attributes=True)
+    year_days: float
+    shift_days: float
+    periods: list[Period]
+
+
 class Chart(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     engine_version: str
@@ -62,11 +79,12 @@ class Chart(BaseModel):
     ayanamsa_degrees: float
     house_system: str
     node_type: str
-    utc: Annotated[datetime, AfterValidator(_utc)]
+    utc: Annotated[datetime, AfterValidator(utc)]
     utc_offset_seconds: int
     has_birth_time: bool
     ascendant: Position | None
     planets: dict[str, Position]
+    dasha: Dasha | None
     warnings: list[str]
 
 

@@ -20,11 +20,17 @@ export function usePlaceName() {
 }
 
 /** A search box with a list, following the ARIA combobox pattern. */
-export function PlaceField({ chosen, onChoose }: { chosen: Place | null; onChoose: (place: Place | null) => void }) {
+export function PlaceField({ chosen, onChoose, label }: {
+  chosen: Place | null;
+  onChoose: (place: Place | null) => void;
+  /** Left out for a place of birth. */
+  label?: string;
+}) {
   const t = useTranslations();
   const id = useId();
   const nameOf = usePlaceName();
-  const [typed, setTyped] = useState("");
+  const name = label ?? t("kundli.place");
+  const [typed, setTyped] = useState(chosen ? nameOf(chosen) : "");
   const [found, setFound] = useState<Place[] | null>(null);
   const [active, setActive] = useState(0);
   const [problem, setProblem] = useState<ErrorKey | null>(null);
@@ -71,7 +77,7 @@ export function PlaceField({ chosen, onChoose }: { chosen: Place | null; onChoos
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-xl font-bold">
-        {t("kundli.place")}
+        {name}
       </label>
       <input
         id={id}
@@ -93,7 +99,7 @@ export function PlaceField({ chosen, onChoose }: { chosen: Place | null; onChoos
       <ul
         id={`${id}-list`}
         role="listbox"
-        aria-label={t("kundli.place")}
+        aria-label={name}
         hidden={!open}
         className="mt-1 overflow-hidden rounded-xl bg-raised"
       >

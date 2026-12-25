@@ -304,6 +304,47 @@
           }
         }
       }
+    },
+    "/api/v1/panchang": {
+      "post": {
+        "tags": [
+          "panchang"
+        ],
+        "summary": "Calculate Panchang",
+        "operationId": "calculate_panchang_api_v1_panchang_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Day"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Panchang"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -458,6 +499,16 @@
             "type": "object",
             "title": "Planets"
           },
+          "dasha": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Dasha"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -481,6 +532,7 @@
           "has_birth_time",
           "ascendant",
           "planets",
+          "dasha",
           "warnings"
         ],
         "title": "Chart"
@@ -561,6 +613,68 @@
           "history"
         ],
         "title": "Consents"
+      },
+      "Dasha": {
+        "properties": {
+          "year_days": {
+            "type": "number",
+            "title": "Year Days"
+          },
+          "shift_days": {
+            "type": "number",
+            "title": "Shift Days"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year_days",
+          "shift_days",
+          "periods"
+        ],
+        "title": "Dasha",
+        "description": "Vimshottari periods to the third level. shift_days: how far dates can move with a rough birth time."
+      },
+      "Day": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "latitude": {
+            "type": "number",
+            "exclusiveMaximum": 90.0,
+            "exclusiveMinimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Timezone"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "date",
+          "latitude",
+          "longitude",
+          "timezone"
+        ],
+        "title": "Day"
       },
       "Export": {
         "properties": {
@@ -652,6 +766,44 @@
           "database"
         ],
         "title": "Health"
+      },
+      "LunarMonth": {
+        "properties": {
+          "amanta": {
+            "type": "integer",
+            "title": "Amanta"
+          },
+          "purnimanta": {
+            "type": "integer",
+            "title": "Purnimanta"
+          },
+          "adhika": {
+            "type": "boolean",
+            "title": "Adhika"
+          },
+          "kshaya": {
+            "type": "boolean",
+            "title": "Kshaya"
+          },
+          "shaka_year": {
+            "type": "integer",
+            "title": "Shaka Year"
+          },
+          "vikram_year": {
+            "type": "integer",
+            "title": "Vikram Year"
+          }
+        },
+        "type": "object",
+        "required": [
+          "amanta",
+          "purnimanta",
+          "adhika",
+          "kshaya",
+          "shaka_year",
+          "vikram_year"
+        ],
+        "title": "LunarMonth"
       },
       "Me": {
         "properties": {
@@ -788,6 +940,171 @@
           "notice_language"
         ],
         "title": "NewConsents"
+      },
+      "Panchang": {
+        "properties": {
+          "convention_version": {
+            "type": "string",
+            "title": "Convention Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "weekday": {
+            "type": "integer",
+            "title": "Weekday"
+          },
+          "sunrise": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sunrise"
+          },
+          "sunset": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sunset"
+          },
+          "next_sunrise": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Next Sunrise"
+          },
+          "moonrise": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moonrise"
+          },
+          "moonset": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moonset"
+          },
+          "tithi": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "title": "Tithi"
+          },
+          "nakshatra": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "title": "Nakshatra"
+          },
+          "yoga": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "title": "Yoga"
+          },
+          "karana": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "title": "Karana"
+          },
+          "moon_sign": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "title": "Moon Sign"
+          },
+          "sun_sign": {
+            "items": {
+              "$ref": "#/components/schemas/Span"
+            },
+            "type": "array",
+            "title": "Sun Sign"
+          },
+          "month": {
+            "$ref": "#/components/schemas/LunarMonth"
+          },
+          "rahu_kaal": {
+            "$ref": "#/components/schemas/Window"
+          },
+          "gulika": {
+            "$ref": "#/components/schemas/Window"
+          },
+          "yamaganda": {
+            "$ref": "#/components/schemas/Window"
+          }
+        },
+        "type": "object",
+        "required": [
+          "convention_version",
+          "ephemeris_version",
+          "weekday",
+          "sunrise",
+          "sunset",
+          "next_sunrise",
+          "moonrise",
+          "moonset",
+          "tithi",
+          "nakshatra",
+          "yoga",
+          "karana",
+          "moon_sign",
+          "sun_sign",
+          "month",
+          "rahu_kaal",
+          "gulika",
+          "yamaganda"
+        ],
+        "title": "Panchang",
+        "description": "One day, from sunrise to the next sunrise. What each number means: medhodya_engine/panchang.py."
+      },
+      "Period": {
+        "properties": {
+          "lord": {
+            "type": "string",
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lord",
+          "start",
+          "end",
+          "periods"
+        ],
+        "title": "Period"
       },
       "Place": {
         "properties": {
@@ -1012,6 +1329,31 @@
         "title": "Position",
         "description": "A None in sign, nakshatra, pada, d9 or d10 means the birth time does not settle it; see varies."
       },
+      "Span": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "number"
+        ],
+        "title": "Span"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -1051,6 +1393,26 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "Window": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Window"
       }
     },
     "securitySchemes": {

@@ -25,7 +25,12 @@ def test_health_is_public(client):
     assert r.status_code == 200 and r.json()["database"] == "reachable"
 
 
-PUBLIC = {("get", "/api/v1/health"), ("post", "/api/v1/places/search"), ("post", "/api/v1/charts/calculate")}
+PUBLIC = {
+    ("get", "/api/v1/health"),
+    ("post", "/api/v1/places/search"),
+    ("post", "/api/v1/charts/calculate"),
+    ("post", "/api/v1/panchang"),
+}
 
 
 def endpoints(client) -> list[tuple[str, str]]:

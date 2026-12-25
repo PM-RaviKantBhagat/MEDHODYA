@@ -28,6 +28,10 @@ The 200 chart profiles use synthetic or published birth data, never real users'.
 
 - Kundli page: ten of the 200 reference charts through the API; births that cannot be right; nothing about a birth in logs, error replies, the web address or browser storage; the request limit. In the browser, in both languages at 360 pixels wide, every planet in all six drawings (D1, D9, D10; North and South Indian) is compared with the calculated sign.
 
+- Vimshottari Dasha: main periods for the Moon of all 200 reference charts against a second calculation written differently, within 1 minute; no gap or overlap at any of the three levels, and 120 years in all. Both were written for this project, so a Jyotishi or another program must still confirm the dates.
+
+- Panchang: 60 days between 1975 and 2035 in six cities against Swiss Ephemeris: sunrise and sunset within 30 seconds; moonrise, moonset and the ends of Tithi, Nakshatra, Yoga and Moon sign within a minute. The printed page for 31 August 1894 explained in Sewell gives the same names. Extra and dropped months of 2023 and 1983 come out as recorded.
+
 - Engine: 200 invented births from 1801 to 2025 against Swiss Ephemeris 2.10 with its full planet files.
 
 | | Largest difference | Pass mark |

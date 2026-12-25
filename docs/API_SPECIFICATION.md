@@ -10,14 +10,14 @@ Base path `/api/v1`. JSON, UTF-8. [`openapi.json`](openapi.json) is generated fr
 | GET, POST `/me/consents` | User | 1 | Append-only. The notice version must be the current one |
 | POST `/places/search` | Public, limited | 2 | Birthplace search, 8 results. **Built.** POST, so a birthplace never sits in a web address or a host's request log |
 | POST, GET `/profiles`; GET, PATCH, DELETE `/profiles/{id}` | User | 2 | |
-| POST `/charts/calculate` | User or guest | 2 | **Built for guests:** inline birth data, nothing saved. With `birth_profile_id`: later |
+| POST `/charts/calculate` | User or guest | 2 | **Built for guests:** inline birth data, nothing saved. Includes Vimshottari Dasha to the third level. With `birth_profile_id`: later |
 | GET `/charts/{id}` | User | 3 | |
 | GET `/charts/{id}/divisional?division=9` | User | 3 | |
 | GET `/charts/{id}/dashas?level=&parent=` | User | 4 | Deeper levels on request |
 | GET `/charts/{id}/yogas`, `/charts/{id}/doshas` | User | 4 | |
 | POST `/compatibility`; GET `/compatibility/{id}` | User | 5 | |
 | POST `/career-analysis`; GET `/career-analysis/{id}` | User | 6 | |
-| GET `/panchang?date=&lat=&lon=&tz=&tradition=` | Public, limited | 7 | |
+| POST `/panchang` | Public, limited | 7 | **Built.** Date and place in, one day out. POST, so a location never sits in a web address |
 | POST `/muhurats` | Public, limited | 7 | Date range up to 90 days |
 | GET `/knowledge/search`, `/knowledge/sources/{id}`, `/knowledge/passages/{id}` | Public, limited | 8 | Cleared and approved only |
 | POST `/admin/knowledge/ingestion`; POST `/admin/rules/{id}/review` | Staff role | 8 | Audited |
