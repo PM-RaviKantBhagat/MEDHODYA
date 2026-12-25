@@ -2,6 +2,20 @@ import { AppError, type ErrorKey } from "./errors";
 import { supabase } from "./supabase";
 import type { Locale } from "@/i18n/routing";
 
+export type LifeJourney = {
+  report_version: string;
+  generated_at: string;
+  provider: string;
+  provider_engine: string | null;
+  provider_year_mode: string | null;
+  convention: Record<string, string>;
+  timelines: { years: number; direction: "past" | "future"; start: string; end: string; periods: { lord: string; start: string; end: string; level: string }[]; interpretation_status: string }[];
+  categories: { category: string; interpretation_status: string; message: string }[];
+  evidence: { type: string; source: string; reference: string; detail: string }[];
+  review_status: string;
+  limitations: string[];
+};
+
 export type Purpose = "terms" | "adult_declaration" | "birth_data_storage" | "ai_processing" | "saved_preferences";
 export type Me = {
   id: string;
@@ -156,6 +170,7 @@ export const api = {
     (await send("POST", "/muhurat", { occasion, date, days, latitude, longitude, timezone })).json(),
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
   career: async (birth: Birth): Promise<unknown> => (await send("POST", "/career-analysis", birth)).json(),
+  lifeJourney: async (birth: Birth): Promise<LifeJourney> => (await send("POST", "/life-journey", birth)).json(),
   match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>
