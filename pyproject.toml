@@ -29,6 +29,9 @@ select = ["E", "F", "I", "B", "UP", "S", "T20"]
 [tool.mypy]
 strict = true
 packages = ["medhodya", "medhodya_engine"]
+[[tool.mypy.overrides]]
+module = "skyfield.*"
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -45,7 +48,7 @@ type = "forbidden"
 source_modules = ["medhodya_engine"]
 forbidden_modules = [
   "medhodya", "fastapi", "starlette", "pydantic", "uvicorn",
-  "psycopg", "psycopg_pool", "sqlalchemy", "supabase",
+  "swisseph", "psycopg", "psycopg_pool", "sqlalchemy", "supabase",
   "httpx", "requests", "urllib3", "aiohttp", "socket", "urllib", "http",
   "anthropic", "openai", "google", "litellm", "langchain",
 ]
