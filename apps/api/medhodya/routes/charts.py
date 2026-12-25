@@ -95,6 +95,29 @@ class Ashtakavarga(BaseModel):
     certain: bool
 
 
+class Strength(BaseModel):
+    """In Virupas, 60 to a Rupa."""
+
+    model_config = ConfigDict(from_attributes=True)
+    place: float
+    direction: float
+    time: float
+    course: float
+    motion: float
+    natural: float
+    aspect: float
+    total: float
+    needed: int
+    strong: bool
+
+
+class Shadbala(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    rules_version: str
+    planets: dict[str, Strength]
+    certain: bool
+
+
 class Chart(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     engine_version: str
@@ -113,6 +136,7 @@ class Chart(BaseModel):
     dasha: Dasha | None
     yogas: Yogas | None
     ashtakavarga: Ashtakavarga | None
+    shadbala: Shadbala | None
     warnings: list[str]
 
 
