@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { accessible, messages } from "./pages";
+import { accessible, BUILT, messages } from "./pages";
 
 const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"];
 const DIVISIONS = ["sign", "d9", "d10"];
@@ -30,7 +30,7 @@ for (const lang of ["hi", "en"] as const) {
   }
 
   test(`${lang}: a Kundli from an exact time, drawn as calculated`, async ({ page }) => {
-    await page.goto(`/${lang}/features/kundli`);
+    await page.goto(`/${lang}/features/kundli`, { waitUntil: "networkidle" }); // the sky answers typing only once the page is live
     await fillDate(page, "17", "5", "1990");
     await fillTime(page, "12", "30", "pm");
     await expect(page.locator(".sky-window p")).toHaveText(messages[lang].sky.phases.day); // a wrong AM or PM can be seen
@@ -87,6 +87,21 @@ for (const lang of ["hi", "en"] as const) {
       await expect(reading).toContainText(messages[lang].sky[(ahead + 360) % 360 < 180 ? "above" : "below"]);
     }
 
+    // The Dasha list has every main period and opens the one that is running today.
+    const dasha = page.locator("section").filter({ has: page.getByRole("heading", { name: t.dasha.title }) });
+    const main = dasha.locator("> ul > li > details");
+    await expect(main).toHaveCount(chart.dasha.periods.length);
+    const today = new Date().toISOString();
+    const running = chart.dasha.periods.findIndex((p: { start: string; end: string }) => p.start <= today && today < p.end);
+    await expect(main.nth(running)).toHaveAttribute("open", "");
+    await expect(main.nth(running).locator("> summary")).toContainText(t.planets[chart.dasha.periods[running].lord]);
+    await expect(main.nth(running).locator("> summary")).toContainText(t.dasha.now);
+    await main.nth(1).locator("> summary").click();
+    await main.nth(1).locator("details > summary").first().click();
+    await expect(main.nth(1).locator("details").first().locator("li")).toHaveCount(9);
+    await expect(dasha).toContainText(t.dasha.review);
+    await accessible(page);
+
     // Nothing about the birth is kept in the address or the browser, and the details can be changed.
     expect(page.url()).not.toMatch(/1990|18\.5/);
     const stored = await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie]));
@@ -110,7 +125,7 @@ for (const lang of ["hi", "en"] as const) {
     const menu = page.getByRole("navigation", { name: messages[lang].nav.main });
     const waiting = messages[lang].unavailable.status;
     await expect(menu.getByRole("link").filter({ hasText: messages[lang].features.kundli.name })).not.toContainText(waiting);
-    await expect(menu.getByText(waiting)).toHaveCount(6);
+    await expect(menu.getByText(waiting)).toHaveCount(Object.keys(messages[lang].features).length - BUILT.length);
   });
 
   test(`${lang}: rough and unknown birth times say what is not settled`, async ({ page }) => {
@@ -123,6 +138,7 @@ for (const lang of ["hi", "en"] as const) {
     await submit(page);
     await expect(page.getByText(t.warnings.birth_time_approximate)).toBeVisible();
     await expect(page.getByText(t.warnings.historical_offset_check)).toBeVisible();
+    await expect(page.getByText(t.dasha.unsettledRough).or(page.getByText(t.dasha.intro))).toBeVisible();
     await accessible(page);
 
     await page.getByRole("button", { name: t.change }).click();
@@ -130,6 +146,7 @@ for (const lang of ["hi", "en"] as const) {
     await submit(page);
     await expect(page.getByText(t.warnings.birth_time_unknown)).toBeVisible();
     await expect(page.getByText(t.notSettled)).toBeVisible();
+    await expect(page.getByText(t.dasha.unsettled, { exact: true })).toBeVisible();
     await expect(radio(page, t.north)).toHaveCount(0);
     await expect(page.locator("svg.kundli .kundli-lagna")).toHaveCount(0);
     await accessible(page);

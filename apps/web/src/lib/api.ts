@@ -48,6 +48,8 @@ export type Position = Record<Settled, number | null> & {
 };
 export const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"] as const;
 export type Planet = (typeof PLANETS)[number];
+export type Period = { lord: Planet; start: string; end: string; periods: Period[] };
+export type Dasha = { year_days: number; shift_days: number; periods: Period[] };
 export type Chart = {
   engine_version: string;
   ephemeris_version: string;
@@ -59,8 +61,26 @@ export type Chart = {
   has_birth_time: boolean;
   ascendant: Position | null;
   planets: Record<Planet, Position>;
+  dasha: Dasha | null;
   warnings: string[];
 };
+
+export type Span = { number: number; start: string; end: string };
+export type Window = { start: string; end: string };
+export type Panchang = {
+  convention_version: string;
+  ephemeris_version: string;
+  weekday: number;
+  sunrise: string;
+  sunset: string;
+  next_sunrise: string;
+  moonrise: string | null;
+  moonset: string | null;
+  month: { amanta: number; purnimanta: number; adhika: boolean; kshaya: boolean; shaka_year: number; vikram_year: number };
+  rahu_kaal: Window;
+  gulika: Window;
+  yamaganda: Window;
+} & Record<"tithi" | "nakshatra" | "yoga" | "karana" | "moon_sign" | "sun_sign", Span[]>;
 
 async function call(method: string, path: string, body?: unknown): Promise<Response> {
   const { data } = await supabase.auth.getSession();
@@ -89,8 +109,10 @@ async function send(method: string, path: string, body?: unknown, token?: string
 }
 
 export const api = {
-  // These two work without an account, and never say who is asking.
+  // These work without an account, and never say who is asking.
   places: async (query: string): Promise<Place[]> => (await send("POST", "/places/search", { query })).json(),
+  panchang: async (date: string, { latitude, longitude, timezone }: Place): Promise<Panchang> =>
+    (await send("POST", "/panchang", { date, latitude, longitude, timezone })).json(),
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>

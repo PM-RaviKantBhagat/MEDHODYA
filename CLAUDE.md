@@ -20,7 +20,7 @@ Free Vedic Jyotish platform, Hindi and English. Read `docs/SYSTEM_ARCHITECTURE.m
 - Report failing tests plainly.
 
 ## Status
-Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10; the Kundli page shows them for birth details that are used once and not saved. The founder reviews before anything further.
+Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, Nakshatra, Pada, D1, D9, D10 and Vimshottari Dasha; the Kundli page shows them for birth details that are used once and not saved. The Panchang page shows one day at one place. On 25 December 2026 the founder approved building the remaining features, one pull request each. Public launch and any paid service still need the founder.
 
 ## Commands
 | Command | Does |
@@ -36,6 +36,7 @@ Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, N
 | `npm run openapi` | Rewrites `docs/openapi.json` after an API change |
 
 ## Where things go
+- Jyotish rule or table: its passage in `docs/RULE_SOURCES.md`, marked as not reviewed on the page until a named reviewer approves it.
 - New table: a new file in `supabase/migrations/` (never edit a merged one), then `tests/security/test_tables.py`, `tests/seed.py` and `EXPORT_TABLES`. Tests fail until all are updated.
 - New endpoint: add it to the two-user test in `tests/api/test_account.py`.
 - New public endpoint: add it to `PUBLIC` in the same file, give it a `Limit`, and test it in `tests/api/test_charts.py`.

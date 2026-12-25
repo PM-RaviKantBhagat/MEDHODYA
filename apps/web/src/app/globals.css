@@ -120,7 +120,8 @@
   .reading { display: flex; flex-direction: column; gap: 1.25rem; }
   .reading .graha, .reading-lagna { width: 4.5rem; height: 4.5rem; flex: none; }
   .reading-lagna { border-radius: 50%; background: linear-gradient(var(--color-haldi) 50%, var(--color-rani) 50%); }
-  .reading-body { display: flex; align-items: center; gap: 1rem; animation: fade 300ms; }
+  .reading-body { display: flex; align-items: center; gap: 1rem; }
+  .reading-body > :first-child { animation: pop 350ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
   .reading-name { color: var(--color-soft); font-size: 1.1rem; }
   .reading-name span { margin-left: 0.6rem; padding: 0.05rem 0.6rem; border-radius: 99px; background: var(--color-rani); color: #fff; font-size: 0.85rem; }
   .reading-sign { font-size: clamp(2rem, 1.6rem + 1.8vw, 3.1rem); font-weight: 800; font-stretch: 118%; line-height: 1.15; }
@@ -145,6 +146,31 @@
   .button, .field, .reading-pick button, .choice label, .pill { padding-top: calc(var(--pad, 0rem) + 0.28em); }
   .button { --pad: 0.6rem; }
   .field, .choice label { --pad: 0.3rem; }
+
+  /* ---------- periods and tithi ---------- */
+  .dasha-strip { display: flex; gap: 3px; margin-top: 1.5rem; }
+  .dasha-strip span { display: grid; place-items: center; flex-basis: 0; min-width: 0; height: 3.4rem; overflow: hidden; background: var(--strip); }
+  .dasha-strip span:first-child { border-radius: 14px 0 0 14px; }
+  .dasha-strip span:last-child { border-radius: 0 14px 14px 0; }
+  .dasha-strip span[data-now] { box-shadow: inset 0 0 0 3px var(--color-haldi); }
+  .dasha-strip .graha { width: 1.9rem; max-width: 90%; height: 1.9rem; }
+  .dasha-sun { --strip: #7a4a12; } .dasha-moon { --strip: #4d4a78; } .dasha-mars { --strip: #6d1c22; }
+  .dasha-mercury { --strip: #14573f; } .dasha-jupiter { --strip: #6f4417; } .dasha-venus { --strip: #7c3a5d; }
+  .dasha-saturn { --strip: #28397d; } .dasha-rahu { --strip: #46305a; } .dasha-ketu { --strip: #4b3024; }
+  .dasha { margin-top: 1rem; }
+  .dasha > li { border-bottom: 1px solid var(--color-line); }
+  .dasha > li[data-now] { background: var(--color-raised); border-radius: 16px; border-bottom-color: transparent; }
+  .dasha-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; min-height: 2.75rem; padding: 0.35rem 0.75rem; border-radius: 12px; }
+  summary.dasha-line { position: relative; padding-right: 2.6rem; list-style: none; }
+  .dasha > li > details > summary { font-size: 1.1rem; padding-block: 0.6rem; }
+  .dasha > li > details > summary::after { top: 1.4rem; }
+  summary.dasha-line::-webkit-details-marker { display: none; }
+  summary.dasha-line::after { content: ""; position: absolute; right: 1rem; top: 1.05rem; width: 0.55rem; height: 0.55rem; border: solid var(--color-soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 180ms; }
+  details[open] > summary.dasha-line::after { transform: translateY(0.25rem) rotate(225deg); }
+  summary.dasha-line:hover { background: var(--color-line); }
+  .dasha-line .graha { width: 2.2rem; height: 2.2rem; flex: none; }
+  .tithi-moon { flex: none; padding: 0.4rem; border-radius: 50%; background: #17185a; }
+  .tithi-moon .graha { display: block; width: clamp(5rem, 16vw, 8rem); height: clamp(5rem, 16vw, 8rem); }
 
   /* ---------- turmeric paper ---------- */
   .paper { background: var(--color-haldi); color: var(--color-ink); }
@@ -190,7 +216,9 @@
 @keyframes twinkle { 50% { opacity: 0.2; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise-turn { from { transform: rotate(-70deg); opacity: 0; } }
-@keyframes graha-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } }
+/* Names keep their full colour while they move, so they can always be read. */
+@keyframes graha-in { from { transform: translate(-50%, -50%) scale(0); } }
+@keyframes pop { from { transform: scale(0.6); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

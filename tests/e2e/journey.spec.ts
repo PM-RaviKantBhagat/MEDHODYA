@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { accessible, messages } from "./pages";
+import { BUILT, accessible, messages } from "./pages";
 
 const MAIL = "http://127.0.0.1:54324";
 
@@ -124,7 +124,7 @@ for (const lang of ["hi", "en"] as const) {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await accessible(page);
     }
-    for (const feature of Object.keys(t.features).filter((f) => f !== "kundli")) {
+    for (const feature of Object.keys(t.features).filter((f) => !BUILT.includes(f))) {
       await page.goto(`/${lang}/features/${feature}`);
       await expect(page.getByRole("main").getByText(t.unavailable.status)).toBeVisible();
       await expect(page.getByText(t.unavailable.body)).toBeVisible();

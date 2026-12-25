@@ -24,6 +24,7 @@ class ErrorCode(StrEnum):
     date_out_of_range = "date_out_of_range"
     time_skipped = "time_skipped"
     polar_latitude = "polar_latitude"
+    no_sunrise = "no_sunrise"
     too_many_requests = "too_many_requests"
     not_found = "not_found"
     method_not_allowed = "method_not_allowed"

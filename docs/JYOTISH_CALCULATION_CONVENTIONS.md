@@ -1,6 +1,6 @@
-# Jyotish calculation conventions, version 2026.1 (proposed)
+# Jyotish calculation conventions, version 2026.3 (proposed)
 
-The first five rows, Nakshatra, D9, D10 and birth time are built, in `packages/engine`. The values live in [`2026.1.toml`](../packages/engine/medhodya_engine/conventions/2026.1.toml), and each chart records the version used. Everything else on this page is still a plan. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
+The first five rows, Nakshatra, D9, D10, birth time, Vimshottari Dasha and the Panchang rows are built, in `packages/engine`. The values live in [`2026.3.toml`](../packages/engine/medhodya_engine/conventions/2026.3.toml) (2026.2 is the same without sunrise, 2026.1 also without the Dasha), the sources in [RULE_SOURCES.md](RULE_SOURCES.md), and each chart records the version used. Everything else on this page is still a plan. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
 
 | Topic | Proposed default | Alternatives kept open | Reviewer |
 |---|---|---|---|
@@ -14,15 +14,17 @@ The first five rows, Nakshatra, D9, D10 and birth time are built, in `packages/e
 | Nakshatra | 27 equal parts of 13°20', Pada 3°20'. A boundary belongs to the next part | | |
 | D9 | Nine parts of 3°20', counted continuously from Aries | | |
 | D10 | Ten parts of 3°. Odd signs count from the sign itself, even signs from the ninth | Other published variants | Yes |
-| Dasha | Vimshottari, 120 years, from the Moon's position in its Nakshatra | | |
+| Dasha | Vimshottari, 120 years, from the Moon's arc in its Nakshatra | By the time spent in the Nakshatra | **Yes** |
 | Dasha year | 365.25 days | 360 days, sidereal year | **Yes, moves dates** |
 | Dignity | Exaltation, debilitation, own sign, Moolatrikona, friendships from a cited table | | Yes |
 | Combustion | Off until a cited table is approved | | Yes |
 | Sunrise | Upper edge of the Sun, standard refraction, sea level | Centre of disc, no refraction | Yes |
 | Panchang day | Sunrise to next sunrise at the user's location | | |
 | Tithi, Karana, Yoga | Moon minus Sun in 12° and 6° steps; Sun plus Moon in 13°20' steps | | |
-| Lunar month | Amanta and Purnimanta both supported, chosen by region | | Yes |
+| Lunar month | Amanta and Purnimanta names both shown | | Yes |
+| Year | Shaka and Vikram, completed years, from Chaitra, an extra Chaitra included | Kartika start, as in Gujarat | Yes |
 | Rahu Kaal | Daylight in eight equal parts. Part used: Sun 8, Mon 2, Tue 7, Wed 5, Thu 6, Fri 4, Sat 3 | | Yes |
+| Gulika, Yamaganda | The same eighths. Gulika: Sun 7, Mon 6, Tue 5, Wed 4, Thu 3, Fri 2, Sat 1. Yamaganda: Sun 5, Mon 4, Tue 3, Wed 2, Thu 1, Fri 7, Sat 6 | | Yes |
 
 Vimshottari order and years: Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17.
 
