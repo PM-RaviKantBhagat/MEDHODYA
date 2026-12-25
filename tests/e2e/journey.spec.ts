@@ -1,19 +1,8 @@
 import { readFileSync } from "node:fs";
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { accessible, messages } from "./pages";
 
 const MAIL = "http://127.0.0.1:54324";
-const messages = {
-  hi: JSON.parse(readFileSync("apps/web/messages/hi.json", "utf8")),
-  en: JSON.parse(readFileSync("apps/web/messages/en.json", "utf8")),
-};
-
-async function accessible(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow, "the page must not scroll sideways").toBeLessThanOrEqual(0);
-}
 
 async function emailedLink(page: Page, to: string, type: "email" | "recovery"): Promise<string> {
   let link: string | undefined;
@@ -135,7 +124,7 @@ for (const lang of ["hi", "en"] as const) {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await accessible(page);
     }
-    for (const feature of Object.keys(t.features)) {
+    for (const feature of Object.keys(t.features).filter((f) => f !== "kundli")) {
       await page.goto(`/${lang}/features/${feature}`);
       await expect(page.getByRole("main").getByText(t.unavailable.status)).toBeVisible();
       await expect(page.getByText(t.unavailable.body)).toBeVisible();

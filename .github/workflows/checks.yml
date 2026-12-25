@@ -44,7 +44,9 @@ jobs:
       - name: Engine tests, with 200 reference charts
         run: npm run test:engine
       - name: Container builds
-        run: docker build -f apps/api/Dockerfile -t medhodya-api .
+        run: |
+          docker build -f apps/api/Dockerfile -t medhodya-api .
+          docker run --rm medhodya-api python -c "from medhodya.services.places import search; assert search('Pune')"
 
   stack:
     name: "Full stack: journeys, accessibility, two-user access"

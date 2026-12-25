@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
 import type { useAction } from "@/lib/use-action";
 
 type Action = ReturnType<typeof useAction>;
@@ -19,6 +19,18 @@ export function Field({ label, hint, ...input }: { label: string; hint?: string 
           {hint}
         </p>
       )}
+    </div>
+  );
+}
+
+export function Select({ label, ...select }: { label: string } & SelectHTMLAttributes<HTMLSelectElement>) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block font-semibold">
+        {label}
+      </label>
+      <select id={id} className="field" {...select} />
     </div>
   );
 }

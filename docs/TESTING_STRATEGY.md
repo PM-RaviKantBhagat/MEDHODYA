@@ -26,6 +26,8 @@ The 200 chart profiles use synthetic or published birth data, never real users'.
   - API: every endpoint without a token, with forged tokens and with two users; deletion, checked by searching every table in the database for the deleted user; logs free of personal data.
   - Browser: the full journey from sign-up to deletion in Hindi and in English at 360 pixels wide, with automated accessibility checks.
 
+- Kundli page: ten of the 200 reference charts through the API; births that cannot be right; nothing about a birth in logs, error replies, the web address or browser storage; the request limit. In the browser, in both languages at 360 pixels wide, every planet in all six drawings (D1, D9, D10; North and South Indian) is compared with the calculated sign.
+
 - Engine: 200 invented births from 1801 to 2025 against Swiss Ephemeris 2.10 with its full planet files.
 
 | | Largest difference | Pass mark |

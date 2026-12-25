@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { FEATURES } from "@/lib/features";
+import { PLANNED } from "@/lib/features";
 
 const HOUSES = [
   { feature: "kundli", place: "left-1/4 top-0" },
@@ -12,7 +12,7 @@ const HOUSES = [
   { feature: "marriage", place: "left-1/4 top-1/2" },
 ] as const;
 
-const NOW = ["account", "language", "export", "delete"] as const;
+const NOW = ["kundli", "account", "language", "export", "delete"] as const;
 
 export default function Home({ params }: PageProps<"/[locale]">) {
   setRequestLocale(use(params).locale as Locale);
@@ -25,9 +25,14 @@ export default function Home({ params }: PageProps<"/[locale]">) {
             <h1 className="text-title">{t("home.title")}</h1>
             <p className="text-lg">{t("home.intro")}</p>
             <p>{t("home.free")}</p>
-            <Link href="/sign-up" className="button">
-              {t("nav.signUp")}
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/features/kundli" className="button">
+                {t("home.start")}
+              </Link>
+              <Link href="/sign-up" className="button button-quiet">
+                {t("nav.signUp")}
+              </Link>
+            </div>
           </div>
           <div className="flex flex-col items-center gap-4">
             <nav className="chart" aria-label={t("home.chartLabel")}>
@@ -37,7 +42,7 @@ export default function Home({ params }: PageProps<"/[locale]">) {
                 <path pathLength="1" d="M50 1L99 50L50 99L1 50Z" />
               </svg>
               {HOUSES.map(({ feature, place }) => (
-                <Link key={feature} href={`/features/${feature}`} className={`chart-house ${place}`}>
+                <Link key={feature} href={`/features/${feature}`} className={`chart-house ${place} ${feature === "kundli" ? "bg-white" : ""}`}>
                   {t(`features.${feature}.name`)}
                 </Link>
               ))}
@@ -58,7 +63,7 @@ export default function Home({ params }: PageProps<"/[locale]">) {
         <section>
           <h2>{t("home.laterTitle")}</h2>
           <dl className="mt-4 divide-y divide-line">
-            {FEATURES.map((f) => (
+            {PLANNED.map((f) => (
               <div key={f} className="grid gap-x-6 py-3 sm:grid-cols-[11rem_1fr]">
                 <dt className="font-semibold">
                   <Link href={`/features/${f}`} className="link">

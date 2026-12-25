@@ -46,7 +46,7 @@
 
   /* The home page chart: a North Indian frame whose four large houses are links. */
   .chart { position: relative; aspect-ratio: 1; width: min(100%, 30rem); }
-  .chart-lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-ink); stroke-width: 0.7; }
+  .chart-lines { position: absolute; z-index: 1; pointer-events: none; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-ink); stroke-width: 0.7; }
   .chart-lines path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 900ms ease-out backwards; }
   .chart-lines path:nth-child(2) { animation-delay: 350ms; }
   .chart-lines path:nth-child(3) { animation-delay: 700ms; }
@@ -57,6 +57,20 @@
   }
   .chart-house:hover { background: var(--color-white); }
   .chart-house:focus-visible { background: var(--color-ink); color: var(--color-haldi); outline: none; }
+
+  /* A calculated chart, and the table of the same positions. */
+  .kundli { width: 100%; font-family: var(--font-body); }
+  .kundli path { fill: var(--color-white); stroke: var(--color-ink); stroke-width: 2; }
+  .kundli .kundli-lagna { fill: var(--color-haldi); }
+  .kundli text { text-anchor: middle; fill: var(--color-ink); }
+  .kundli-planet { font-size: 20px; font-weight: 600; }
+  .kundli-south .kundli-planet { font-size: 17px; }
+  .kundli .kundli-sign { font-size: 15px; fill: var(--color-rani-deep); }
+  .kundli-title { font-family: var(--font-display); font-size: 22px; }
+  .positions { width: 100%; text-align: left; border-collapse: collapse; }
+  .positions th, .positions td { padding: 0.45rem 1rem 0.45rem 0; vertical-align: top; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .positions thead th { border-bottom: 2px solid var(--color-ink); }
+  .positions td > span { max-width: 11rem; white-space: normal; }
 }
 
 @keyframes draw { from { stroke-dashoffset: 1; } }

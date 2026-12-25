@@ -20,7 +20,7 @@ Free Vedic Jyotish platform, Hindi and English. Read `docs/SYSTEM_ARCHITECTURE.m
 - Report failing tests plainly.
 
 ## Status
-Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10; no page or endpoint uses it yet. The founder reviews before anything further.
+Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10; the Kundli page shows them for birth details that are used once and not saved. The founder reviews before anything further.
 
 ## Commands
 | Command | Does |
@@ -38,5 +38,7 @@ Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, N
 ## Where things go
 - New table: a new file in `supabase/migrations/` (never edit a merged one), then `tests/security/test_tables.py`, `tests/seed.py` and `EXPORT_TABLES`. Tests fail until all are updated.
 - New endpoint: add it to the two-user test in `tests/api/test_account.py`.
+- New public endpoint: add it to `PUBLIC` in the same file, give it a `Limit`, and test it in `tests/api/test_charts.py`.
+- Birthplaces: `scripts/build_places.py` rebuilds `apps/api/medhodya/data/places.tsv.gz`. Corrected Hindi names go in that script.
 - New error: `ErrorCode` in the API and `errors` in both dictionaries.
 - Changed terms or privacy text: new `NOTICE_VERSION` in the API and `legal-page.tsx`. Users are then asked to agree again.

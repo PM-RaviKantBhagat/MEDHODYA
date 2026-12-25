@@ -11,7 +11,7 @@ Checked 25 December 2026. Prices are list prices in US dollars before tax. Pages
 | Web hosting | Vercel | Fits Next.js; the founder already has an account |
 | API hosting | Google Cloud Run, Mumbai | [Tier 1 pricing, monthly free allowance](https://cloud.google.com/run/pricing)†; runs a normal container, so it can move |
 | Astronomy | Skyfield 1.55 with JPL DE440 | See below |
-| Birthplaces | GeoNames, stored in our database | [Attribution licence, commercial use allowed](http://www.geonames.org/export/); no birthplace leaves our servers |
+| Birthplaces | GeoNames, a file inside the API, made by `scripts/build_places.py` | [Attribution licence, commercial use allowed](http://www.geonames.org/export/); no birthplace leaves our servers. Every town in India above 1,000 people and elsewhere above 15,000 |
 | Timezones | IANA database, pinned version | Handles India's wartime clock changes |
 
 ## Ephemeris licensing
