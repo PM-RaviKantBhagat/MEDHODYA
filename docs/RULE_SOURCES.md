@@ -147,6 +147,39 @@ Built in [`ashtakavarga.py`](../packages/engine/medhodya_engine/ashtakavarga.py)
 1. The Trikona and Ekadhipatya reductions in Iyer's notes are not applied, so nothing that needs them (such as length of life) is given.
 2. Verse 9.8 also weighs whether the sign is an Upachaya, own, friendly or exalted sign for the passing planet. The page gives the count only.
 
+## Shadbala
+
+Built in [`shadbala.py`](../packages/engine/medhodya_engine/shadbala.py) as `shadbala-2026.1`. Everything is from one book: Brihat Parashara Hora Shastra, ed. Shridhar Jatashankar, 1899, read from a computer text of the scan. "Later" is its later part, chapter 2 (pp. 39 to 67); "earlier" its earlier part.
+
+| Rule | Passage |
+|---|---|
+| Deepest exaltation, Moolatrikona degrees | Earlier 2.46 to 2.52 |
+| Friendship by nature, for the moment, and both together | Earlier 2.53 to 2.58 and the table on p. 9 |
+| Hora, Drekkana, Saptamsa, Dvadasamsa, Trimsamsa | Earlier 3.55 to 3.78 |
+| Aspects, with the extra for Saturn, Jupiter and Mars | Later, verses 3 to 7 |
+| Place: exaltation, seven divisions, odd and even, angles, Drekkana | Later, verses 8 to 12 |
+| Direction | Later, verse 13 |
+| Time: day and night, fortnight, thirds of the day, lords of year, month, day and hour | Later, verses 14 to 20, with the commentary's method for the four lords (p. 53) |
+| Half-year (Ayana) | Later, verses 21 to 25 |
+| Motion (Cheshta) | Later, verses 28 to 30 |
+| Natural strength, aspects added at a quarter | Later, verses 31 to 33 |
+| Total each planet needs | Later, verses 39 to 41 |
+
+The commentary works through a birth on 15 February 1844. The tests repeat its exaltation, direction, day and night, fortnight, Ayana, four lords and seven aspects, and agree with it. Mean positions of the planets for Cheshta are modern ones (Meeus, *Astronomical Algorithms*, table 31.A), checked against DE440.
+
+**For the reviewer to settle**
+
+1. **Seven divisions.** The verse scores where the planet stands. The commentary scores where the lord of the division stands. We follow the verse.
+2. **Exaltation inside a Moolatrikona sign** (Moon to 3 degrees of Vrishabha, Mercury to 15 of Kanya) counts as Moolatrikona. The commentary gives a full 60 for exaltation; the verse does not mention it.
+3. **Own divisions.** Verse 12 adds 30 for a planet in its own six divisions. We read this as the 30 already given in verse 9 and do not add it twice.
+4. **Odd and even.** We give 15 for the sign and 15 for the Navamsa. The verse names only the division; the commentary adds the sign from other texts.
+5. **Sun and Moon in motion.** We use verse 30 for both. The commentary's total for the Sun counts Ayana alone, and other editions use Ayana for the Sun and the fortnight for the Moon.
+6. **Which Cheshta.** Verses 26 and 27 also give fixed points by kind of motion. We use the measured one of verses 28 to 30.
+7. **Extra aspects** go by sign, as in the commentary's example, so a value can pass 60. The book sets no limit.
+8. **Hour lord.** We follow the commentary: one hour for each 15 degrees between the Sun and the Lagna. Many Panchangs use equal hours from sunrise.
+9. **Year and month lords** follow the Graha Laghava count in the commentary. Surya Siddhanta 1.51 and 1.52 gives other lords for the same date.
+10. **War between planets** (verse 25) is not applied. The commentary defines it as the same degree, minute and second, which practically never happens; other books say within one degree.
+
 ## Marriage matching (Ashtakoota)
 
 Built in [`matching.py`](../packages/engine/medhodya_engine/matching.py) as `ashtakoota-2026.1`. All tables were read from the page images, not from the computer's text.

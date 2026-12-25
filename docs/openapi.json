@@ -1018,6 +1018,16 @@
               }
             ]
           },
+          "shadbala": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Shadbala"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -1044,6 +1054,7 @@
           "dasha",
           "yogas",
           "ashtakavarga",
+          "shadbala",
           "warnings"
         ],
         "title": "Chart"
@@ -2437,6 +2448,32 @@
         "title": "Reply",
         "description": "`text` was written ahead of time. `passages` and `nothing` have none, and nothing is made up."
       },
+      "Shadbala": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "planets": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Strength"
+            },
+            "type": "object",
+            "title": "Planets"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "planets",
+          "certain"
+        ],
+        "title": "Shadbala"
+      },
       "Source": {
         "properties": {
           "book": {
@@ -2502,6 +2539,65 @@
           "number"
         ],
         "title": "Span"
+      },
+      "Strength": {
+        "properties": {
+          "place": {
+            "type": "number",
+            "title": "Place"
+          },
+          "direction": {
+            "type": "number",
+            "title": "Direction"
+          },
+          "time": {
+            "type": "number",
+            "title": "Time"
+          },
+          "course": {
+            "type": "number",
+            "title": "Course"
+          },
+          "motion": {
+            "type": "number",
+            "title": "Motion"
+          },
+          "natural": {
+            "type": "number",
+            "title": "Natural"
+          },
+          "aspect": {
+            "type": "number",
+            "title": "Aspect"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "needed": {
+            "type": "integer",
+            "title": "Needed"
+          },
+          "strong": {
+            "type": "boolean",
+            "title": "Strong"
+          }
+        },
+        "type": "object",
+        "required": [
+          "place",
+          "direction",
+          "time",
+          "course",
+          "motion",
+          "natural",
+          "aspect",
+          "total",
+          "needed",
+          "strong"
+        ],
+        "title": "Strength",
+        "description": "In Virupas, 60 to a Rupa."
       },
       "Timeline": {
         "properties": {

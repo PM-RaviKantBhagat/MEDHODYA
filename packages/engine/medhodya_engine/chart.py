@@ -13,6 +13,7 @@ from medhodya_engine.birth import BirthInput, resolve
 from medhodya_engine.career import Career, career
 from medhodya_engine.conventions import Conventions, load_conventions
 from medhodya_engine.dasha import Dasha, vimshottari
+from medhodya_engine.shadbala import Shadbala, shadbala
 from medhodya_engine.yogas import SEVEN, Signs, Yogas, yogas
 
 ENGINE_VERSION = version("medhodya-engine")
@@ -61,6 +62,9 @@ class Chart:
     yogas: Yogas | None  # None when the birth time is unknown
     career: Career | None  # None when the birth time is unknown
     ashtakavarga: Ashtakavarga | None  # None when the birth time is unknown
+    shadbala: (
+        Shadbala | None
+    )  # None when the birth time is unknown, or with settings from before the Panchang
     warnings: tuple[str, ...]
 
     def houses(self) -> dict[int, int]:
@@ -147,13 +151,22 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
     dasha = None
     if known_time and rules.dasha_year_days is not None:
         dasha = vimshottari(moments, [float(x) for x in sky.longitudes["moon"]], rules.dasha_year_days)
-    found = work = points = None
+    found = work = points = strengths = None
     if known_time:
         signs = {p: [zodiac.sign(float(x)) for x in sky.longitudes[p]] for p in SEVEN}
         d9 = {p: [zodiac.navamsa_sign(float(x)) for x in sky.longitudes[p]] for p in SEVEN}
         span = [Signs(r["sign"], {p: signs[p][i] for p in SEVEN}) for i, r in enumerate(rising)]
         found = yogas(span)
         points = ashtakavarga(span)
+        strengths = shadbala(
+            {p: float(sky.longitudes[p][0]) for p in SEVEN},
+            float(sky.ascendant[0]),
+            moment.utc,
+            moment.utc_offset_seconds,
+            (birth.latitude, birth.longitude),
+            rules,
+            certain=moment.earliest == moment.latest,
+        )
         work = career([(s, {p: d9[p][i] for p in SEVEN}) for i, s in enumerate(span)])
     return Chart(
         engine_version=ENGINE_VERSION,
@@ -174,5 +187,6 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
         yogas=found,
         career=work,
         ashtakavarga=points,
+        shadbala=strengths,
         warnings=moment.warnings,
     )

@@ -49,6 +49,8 @@ export type Position = Record<Settled, number | null> & {
 };
 export const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"] as const;
 export type Planet = (typeof PLANETS)[number];
+/** The parts of Shadbala, in the order they are shown. */
+export const STRENGTHS = ["place", "direction", "time", "course", "motion", "natural", "aspect"] as const;
 export type Seven = Exclude<Planet, "rahu" | "ketu">;
 export type Period = { lord: Planet; start: string; end: string; periods: Period[] };
 export type Dasha = { year_days: number; shift_days: number; periods: Period[] };
@@ -73,6 +75,11 @@ export type Chart = {
   dasha: Dasha | null;
   yogas: { rules_version: string; found: Yoga[] } | null;
   ashtakavarga: { rules_version: string; points: Record<Seven, number[]>; totals: number[]; certain: boolean } | null;
+  shadbala: {
+    rules_version: string;
+    planets: Record<Seven, Record<(typeof STRENGTHS)[number] | "total" | "needed", number> & { strong: boolean }>;
+    certain: boolean;
+  } | null;
   warnings: string[];
 };
 

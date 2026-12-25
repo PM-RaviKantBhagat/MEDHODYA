@@ -71,7 +71,7 @@ for (const lang of ["hi", "en"] as const) {
       await expect(page.locator("svg.kundli g").first()).toHaveAttribute("data-sign", String(chart.ascendant[division]));
     }
     for (const name of PLANETS) {
-      const row = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: t.planets[name] }) });
+      const row = page.getByRole("region", { name: t.tableTitle }).getByRole("row").filter({ has: page.getByRole("rowheader", { name: t.planets[name] }) });
       await expect(row).toContainText(t.signs[chart.planets[name].sign - 1]);
       await expect(row).toContainText(t.nakshatras[chart.planets[name].nakshatra - 1]);
     }
@@ -115,6 +115,11 @@ for (const lang of ["hi", "en"] as const) {
     const order = PLANETS.slice(0, 7);
     for (const i of [0, 11])
       await expect(points.nth(i).locator("td")).toHaveText([...order.map((p) => String(chart.ashtakavarga.points[p][i])), String(chart.ashtakavarga.totals[i])]);
+
+    const strengths = page.getByRole("region", { name: messages[lang].shadbala.title }).locator("tbody tr");
+    await expect(strengths).toHaveCount(7);
+    for (const [i, planet] of order.entries())
+      await expect(strengths.nth(i).locator("td").first()).toHaveText(chart.shadbala.planets[planet].total.toFixed(1));
     await accessible(page);
 
     // Nothing about the birth is kept in the address or the browser, and the details can be changed.
@@ -164,6 +169,7 @@ for (const lang of ["hi", "en"] as const) {
     await expect(page.getByText(t.dasha.unsettled, { exact: true })).toBeVisible();
     await expect(page.getByText(messages[lang].yogas.unsettled)).toBeVisible();
     await expect(page.getByText(messages[lang].ashtakavarga.unsettled)).toBeVisible();
+    await expect(page.getByText(messages[lang].shadbala.unsettled)).toBeVisible();
     await expect(radio(page, t.north)).toHaveCount(0);
     await expect(page.locator("svg.kundli .kundli-lagna")).toHaveCount(0);
     await accessible(page);

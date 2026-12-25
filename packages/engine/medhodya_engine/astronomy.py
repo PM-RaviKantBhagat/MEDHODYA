@@ -154,6 +154,40 @@ def _ascendant(t: Any, latitude: float, longitude: float, conventions: Conventio
     return np.asarray((np.degrees(rising) - nutation - ayanamsa(t.tt, conventions)) % 360)
 
 
+def midheaven(t: Any, longitude: float, conventions: Conventions) -> Array:
+    """The point of the ecliptic on the upper meridian."""
+    nutation, obliquity = _nutation_and_obliquity(t)
+    sidereal_time = np.radians(t.gast * 15 + longitude)
+    top = np.arctan2(np.sin(sidereal_time), np.cos(sidereal_time) * np.cos(np.radians(obliquity)))
+    return np.asarray((np.degrees(top) - nutation - ayanamsa(t.tt, conventions)) % 360)
+
+
+def sun_from_noon(t: Any, longitude: float) -> Array:
+    """How far the Sun is from the meridian, 0 at true noon to 180 at true midnight."""
+    right_ascension = equatorial("sun", t.tt)[0]
+    return np.asarray(np.abs((t.gast * 15 + longitude - right_ascension + 180) % 360 - 180))
+
+
+# Mean heliocentric longitudes on the mean equinox of date: Meeus, Astronomical Algorithms, table 31.A.
+# Degrees, then degrees per Julian century, its square and its cube, from J2000.
+_MEAN = {
+    "mercury": (252.250906, 149474.0722491, 0.00030350, 0.000000018),
+    "venus": (181.979801, 58519.2130302, 0.00031014, 0.000000015),
+    "earth": (100.466457, 36000.7698278, 0.00030322, 0.000000020),
+    "mars": (355.433000, 19141.6964471, 0.00031052, 0.000000016),
+    "jupiter": (34.351519, 3036.3027748, 0.00022330, 0.000000037),
+    "saturn": (50.077444, 1223.5110686, 0.00051908, -0.000000030),
+}
+
+
+def mean_longitudes(tt: Array, conventions: Conventions) -> dict[str, Array]:
+    """Sidereal mean longitudes: the Sun as seen from the Earth, the five planets as seen from the Sun."""
+    c = (tt - _J2000) / 36525
+    found = {p: a + b * c + d * c**2 + e * c**3 for p, (a, b, d, e) in _MEAN.items()}
+    found["sun"] = found.pop("earth") + 180
+    return {p: np.asarray((x - ayanamsa(tt, conventions)) % 360) for p, x in found.items()}
+
+
 def observe(moments: list[datetime], latitude: float, longitude: float, conventions: Conventions) -> Sky:
     t = times(moments)
     ts = _timescale()
