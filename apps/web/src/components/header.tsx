@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { FEATURES } from "@/lib/features";
+import { FEATURES, PLANNED } from "@/lib/features";
 import { useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
 
@@ -56,7 +56,7 @@ export function Header() {
                     <li key={f}>
                       <Link href={`/features/${f}`} className="flex flex-wrap items-baseline gap-x-3 py-2">
                         <span className="font-semibold underline-offset-4 hover:underline">{t(`features.${f}.name`)}</span>
-                        <span className="text-sm text-ink-soft">{t("unavailable.status")}</span>
+                        {PLANNED.includes(f) && <span className="text-sm text-ink-soft">{t("unavailable.status")}</span>}
                       </Link>
                     </li>
                   ))}
