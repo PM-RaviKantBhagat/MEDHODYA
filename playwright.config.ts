@@ -14,7 +14,8 @@ export default defineConfig({
   },
   webServer: {
     command: "npm start -- --production",
-    url: "http://127.0.0.1:3000/en",
+    // A new start is ready when both the web app and the API answer. Playwright's own check covers one address.
+    ...(process.env.CI ? { wait: { stdout: /4\/4 Ready/ } } : { url: "http://127.0.0.1:8000/api/v1/health" }),
     timeout: 600_000,
     reuseExistingServer: !process.env.CI,
     gracefulShutdown: { signal: "SIGTERM", timeout: 5_000 },

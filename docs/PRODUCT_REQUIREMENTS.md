@@ -24,7 +24,7 @@ MEDHODYA is a free, India-first Vedic Jyotish platform in Hindi and English. It 
 ## Requirements added by this blueprint
 1. **Unknown birth time is a real mode.** No ascendant, houses, D9/D10 ascendant or exact Dasha dates are shown. Moon sign and Nakshatra appear only if they hold for the whole day; otherwise all candidates are listed.
 2. **Approximate time shows what could change.** The engine recalculates at both ends of the stated range and marks every result that differs. A 5-minute shift changed the D9 ascendant in 39% and the D10 ascendant in 41% of 1,500 random charts (`docs/evidence/ephemeris_check.py`).
-3. **Guests are not stored.** A guest can calculate a chart and see Panchang; the server saves nothing. Saving and the AI Companion need an account.
+3. **Guests are not stored.** A guest can calculate a chart and see Panchang; the server saves nothing. The Library and today's Companion, which uses no AI, are open to guests too. Saving, and an AI Companion later, need an account.
 4. **Adults only for accounts in V1.** See SECURITY_AND_PRIVACY.md. Whether an adult may save a child's birth details is a founder and lawyer decision.
 5. **Someone else's birth details.** Compatibility involves a second person. The user confirms they have that person's permission.
 6. **Unavailable means labelled.** Features not yet built are hidden or marked "not available yet", so nothing looks finished before it is.

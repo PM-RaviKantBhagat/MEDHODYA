@@ -139,6 +139,22 @@ export type Muhurat = {
   closed: { reason: "sun_sign" | "month" | "adhika" | "kshaya" | "jupiter" | "venus"; first: string; last: string }[];
 };
 
+export const SHELVES = ["jyotish", "vedas"] as const;
+export type Shelf = (typeof SHELVES)[number];
+export type Book = { slug: string; shelf: Shelf; title: string; author: string; translator: string | null; year: number; url: string };
+export type Passage = { book: Book; page: number | null; page_url: string; parts: { text: string; found: boolean }[] };
+export type Found = { passages: Passage[]; total: number; all_words: boolean };
+export type Reply = {
+  kind: "answer" | "boundary" | "help" | "passages" | "nothing";
+  title: string | null;
+  text: string | null;
+  sources: { book: Book; page: number | null; page_url: string; text: string | null }[];
+  open_page: "kundli" | "marriage" | "panchang" | "muhurat" | "library" | null;
+  passages: Passage[];
+  all_words: boolean;
+  related: string[];
+};
+
 async function call(method: string, path: string, body?: unknown): Promise<Response> {
   const { data } = await supabase.auth.getSession();
   if (!data.session) throw new AppError("not_signed_in");
@@ -194,6 +210,13 @@ export const api = {
   career: async (birth: Birth): Promise<Career> => (await send("POST", "/career-analysis", birth)).json(),
   lifeJourney: async (birth: Birth): Promise<LifeJourney> => (await send("POST", "/life-journey", birth)).json(),
   match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
+  books: async (): Promise<Book[]> => (await send("GET", "/library/books")).json(),
+  search: async (query: string, shelf: Shelf, page: number): Promise<Found> =>
+    (await send("POST", "/library/search", { query, shelf, page })).json(),
+  readyQuestions: async (language: Locale): Promise<string[]> =>
+    (await send("GET", `/companion/questions?language=${language}`)).json(),
+  ask: async (question: string, language: Locale): Promise<Reply> =>
+    (await send("POST", "/companion/ask", { question, language })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>
     (await call("PATCH", "/me", changes)).json(),

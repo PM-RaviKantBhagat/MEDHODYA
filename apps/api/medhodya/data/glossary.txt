@@ -1,0 +1,242 @@
+# One idea on each line, in the spellings people type and the spellings the old books use.
+# Used to find passages and stored questions, never to state a rule. Latin spellings are also searched for in the books.
+# Spellings that differ only in long vowels, sh and s, w and v, or a Hindi ending need no entry of their own.
+
+# Planets
+sun, surya, ravi, सूर्य, रवि, सूरज
+moon, chandra, chandrama, chand, चंद्र, चंद्रमा, चाँद
+mars, mangal, kuja, mangala, मंगल, कुज, भौम
+mercury, budha, budh, buda, बुध
+jupiter, guru, brihaspati, गुरु, बृहस्पति, वृहस्पति
+venus, sukra, shukra, शुक्र
+saturn, sani, shani, शनि, शनैश्चर, शनिदेव
+rahu, dragon's head, ascending node, राहु
+ketu, dragon's tail, descending node, केतु
+planet, planets, graha, grah, grahas, navagraha, navgrah, ग्रह, नवग्रह
+node, nodes, chhaya graha, छाया ग्रह
+retrograde, vakra, vakri, वक्री, वक्र
+combust, astangata, अस्त
+
+# Signs
+sign, signs, rasi, rashi, raasi, rashiyan, राशि
+aries, mesha, mesh, मेष
+taurus, vrishabha, vrishabh, vrushabha, वृषभ, वृष
+gemini, mithuna, mithun, मिथुन
+cancer, karka, kark, kataka, karkataka, कर्क
+leo, simha, singh, sinha, सिंह
+virgo, kanya, kannya, कन्या
+libra, tula, thula, तुला
+scorpio, vrischika, vrishchik, vrishchika, वृश्चिक
+sagittarius, sagittari, dhanus, dhanu, धनु
+capricorn, makara, makar, makaram, मकर
+aquarius, kumbha, kumbh, कुंभ
+pisces, meena, meen, मीन
+zodiac, bhachakra, rashi chakra, भचक्र, राशिचक्र
+movable, chara, char, चर
+fixed, sthira, sthir, स्थिर
+common, dual, dwiswabhava, dvisvabhava, द्विस्वभाव
+odd, vishama, विषम
+even, sama rashi, सम राशि
+
+# Houses and the chart
+house, houses, bhava, bhav, ghar, भाव, घर, खाना
+1st, first, pratham, prathama, pehla, pahla, पहला, प्रथम
+2nd, second, dwitiya, dusra, doosra, दूसरा, द्वितीय
+3rd, third, tritiya, teesra, tisra, तीसरा, तृतीय
+4th, fourth, chaturtha, chautha, चौथा, चतुर्थ
+5th, fifth, panchama, pancham, panchva, पाँचवाँ, पंचम
+6th, sixth, shashtha, chhatha, chhata, छठा, छठवाँ, षष्ठ
+7th, seventh, saptama, saptam, satva, satvan, सातवाँ, सप्तम
+8th, eighth, ashtama, ashtam, aathva, athva, आठवाँ, अष्टम
+9th, ninth, navama, navam, nauva, नौवाँ, नवाँ, नवम
+10th, tenth, dasama, dashama, dasham, dasva, दसवाँ, दशम
+11th, eleventh, ekadasa, ekadash, gyarahva, ग्यारहवाँ, एकादश
+12th, twelfth, dwadasa, dwadash, barahva, बारहवाँ, द्वादश
+twelve, 12, barah, बारह
+nine, 9, nau, नौ
+seven, 7, saat, सात
+lord, lords, rules, rule, ruled, adhipati, swami, svami, swamy, ruler, स्वामी, अधिपति, मालिक, भावेश
+ascendant, lagna, lagn, rising sign, लग्न, लग्नेश, उदय लग्न
+horoscope, kundli, kundali, janma patri, janampatri, birth chart, jataka, chart, कुंडली, जन्मपत्री, जन्मकुंडली, जन्म पत्रिका, जातक
+quadrant, kendra, kendras, angle, angles, केंद्र
+trikona, trine, triangular, trikonas, त्रिकोण
+panaphara, panapara, पणफर
+apoklima, आपोक्लिम
+upachaya, उपचय
+trika, dusthana, त्रिक, दुःस्थान, दुस्थान
+navamsa, navamsha, navansh, navmansh, navamsas, d9, नवांश, नवमांश
+dasamsa, dashmansh, dashamsha, dasamsha, d10, दशांश, दशमांश
+drekkana, dreshkana, drekkanas, द्रेष्काण
+hora, होरा
+dwadasamsa, द्वादशांश
+trimsamsa, त्रिंशांश
+varga, vargas, divisional, shadvarga, वर्ग, षड्वर्ग
+vargottama, vargottam, वर्गोत्तम
+exaltation, exalted, uchcha, ucha, uchch, उच्च
+debilitation, depression, debilitated, fall, neecha, neech, nicha, नीच
+moolatrikona, moola trikona, multrikona, mooltrikona, मूलत्रिकोण
+aspect, aspects, drishti, drishthi, sight, दृष्टि
+conjunction, yuti, युति, संयोग
+strength, powerful, bala, bal, strong, shadbala, बल, बलवान, बली, षड्बल
+friend, friends, mitra, friendly, friendship, मित्र, मित्रता, दोस्त
+enemy, enemies, shatru, satru, enmity, शत्रु, शत्रुता, दुश्मन
+benefic, benefics, shubha, subha, shubh, auspicious, शुभ
+malefic, malefics, papa, paap, ashubha, ashubh, evil, inauspicious, पाप, अशुभ, क्रूर
+significator, karaka, karak, कारक
+ayanamsa, ayanamsha, ayanansh, precession, अयनांश
+sidereal, nirayana, nirayan, निरयण
+tropical, sayana, sayan, सायन
+
+# Nakshatras
+nakshatra, nakshatras, lunar mansion, asterism, asterisms, constellation, nakshatram, नक्षत्र
+pada, charan, charana, quarter, पाद, चरण
+ashwini, asvini, aswini, अश्विनी
+bharani, barani, भरणी
+krittika, kritika, krithika, कृत्तिका
+rohini, रोहिणी
+mrigasira, mrigashira, mrigshira, मृगशिरा
+ardra, aridra, आर्द्रा
+punarvasu, पुनर्वसु
+pushya, pushyami, पुष्य
+ashlesha, aslesha, आश्लेषा, अश्लेषा
+magha, makha, मघा
+purva phalguni, poorvaphalguni, pubba, पूर्वा फाल्गुनी
+uttara phalguni, uttaraphalguni, उत्तरा फाल्गुनी
+hasta, हस्त
+chitra, chitta, चित्रा
+swati, svati, स्वाति
+visakha, vishakha, विशाखा
+anuradha, अनुराधा
+jyeshtha, jyeshta, ज्येष्ठा
+moola, mula, मूल
+purva ashadha, poorvashadha, पूर्वाषाढ़ा
+uttara ashadha, uttarashadha, उत्तराषाढ़ा
+sravana, shravana, श्रवण
+dhanishta, dhanishtha, धनिष्ठा
+satabhisha, shatabhisha, satabhishak, शतभिषा
+purva bhadrapada, poorvabhadrapada, पूर्वा भाद्रपद
+uttara bhadrapada, uttarabhadrapada, उत्तरा भाद्रपद
+revati, रेवती
+abhijit, अभिजित
+
+# Periods, combinations
+dasa, dasha, mahadasha, mahadasa, vimshottari, vimsottari, periods, दशा, महादशा, विंशोत्तरी
+bhukti, antardasha, antardasa, sub-period, अंतर्दशा, भुक्ति
+yoga, yogas, yog, योग
+rajayoga, raja yoga, rajayogam, raj yog, rajyog, राजयोग, राज योग
+nabhasa, nabhasa yoga, नाभस
+gajakesari, gaja kesari, gajkesari, गजकेसरी, गज केसरी
+sunapha, sunapha yoga, सुनफा
+anapha, अनफा
+durudhura, durdhura, दुरुधरा
+kemadruma, kemdrum, kemadrum, केमद्रुम
+maraka, marakas, marak, मारक
+transit, gochara, gochar, गोचर
+sade sati, sadhe sati, साढ़े साती, साढ़ेसाती
+manglik, mangal dosh, mangal dosha, kuja dosha, mangalik, मांगलिक, मंगल दोष, मंगली
+dosha, dosh, दोष
+kaal sarp, kal sarp, kalsarpa, kaal sarp dosh, काल सर्प, कालसर्प
+ashtakavarga, ashtakvarga, अष्टकवर्ग
+balarishta, बालारिष्ट
+gemstone, gem, gems, ratna, रत्न
+remedy, remedies, upay, upaay, उपाय
+
+# Panchang and time
+panchang, panchanga, panchangam, almanac, almanacs, almanack, panchangs, पंचांग
+tithi, tithis, thithi, lunar day, तिथि
+karana, karanas, karan, करण
+weekday, weekdays, vara, vaar, var, week, वार
+sunday, ravivar, itvar, रविवार
+monday, somvar, सोमवार
+tuesday, mangalvar, मंगलवार
+wednesday, budhvar, बुधवार
+thursday, guruvar, गुरुवार
+friday, shukravar, शुक्रवार
+saturday, shanivar, शनिवार
+sunrise, suryoday, udaya, सूर्योदय
+paksha, fortnight, paksh, पक्ष
+bright fortnight, shukla paksha, shukla, sukla, शुक्ल पक्ष, शुक्ल
+dark fortnight, krishna paksha, krishna, कृष्ण पक्ष, कृष्ण
+full moon, purnima, pournami, पूर्णिमा, पूनम
+new moon, amavasya, amavasai, अमावस्या, अमावस
+intercalary, adhika, adhik, adhik maas, mal maas, purushottam maas, अधिक मास, अधिकमास, मलमास, पुरुषोत्तम मास
+month, months, masa, maas, mahina, mahine, mahinon, महीना, मास, माह
+year, years, varsha, varsh, saal, साल, वर्ष
+day, days, din, दिन
+rahu kalam, rahu kaal, rahukalam, rahu kala, rahukaal, राहु काल, राहुकाल
+gulika, gulik, गुलिक
+yamaganda, यमगंड
+samvat, samvatsara, vikram samvat, संवत, संवत्सर
+saka, shaka, शक
+sankranti, samkranti, sankraman, संक्रांति
+eclipse, eclipses, grahan, grahana, ग्रहण
+solstice, uttarayana, dakshinayana, uttarayan, dakshinayan, उत्तरायण, दक्षिणायन
+season, seasons, ritu, ऋतु, मौसम
+muhurta, muhurat, muhurtam, muhurth, मुहूर्त, मुहूर्त्त
+ghatika, ghati, ghatikas, घटी, घटिका
+bhadra, vishti, भद्रा, विष्टि
+yuga, yugas, kalpa, युग, कल्प
+kali yuga, kaliyuga, kaliyug, कलियुग
+amanta, अमांत
+purnimanta, पूर्णिमांत
+
+# Life
+marriage, married, marry, wedding, vivaha, vivah, shaadi, shadi, byah, विवाह, शादी, ब्याह
+matching, guna milan, gun milan, kundli milan, koota, kutas, ashtakoota, मिलान, गुण मिलान, कुंडली मिलान, अष्टकूट
+wife, patni, stri, पत्नी, स्त्री
+husband, pati, पति
+children, child, sons, son, daughter, baby, santan, santaan, bachcha, संतान, बच्चा, पुत्र
+father, pita, पिता
+mother, mata, maa, माता, माँ
+brother, brothers, bhai, भाई
+family, parivar, kutumba, परिवार, कुटुंब
+body, sharir, sareera, शरीर
+career, avocation, profession, professions, naukri, job, jobs, occupation, vyavsay, rozgar, नौकरी, करियर, व्यवसाय, पेशा, रोज़गार
+business, trade, vyapar, व्यापार, कारोबार
+wealth, dhan, money, dhana, paisa, rich, धन, पैसा, संपत्ति, दौलत
+education, vidya, learning, shiksha, padhai, विद्या, शिक्षा, पढ़ाई
+health, disease, diseases, swasthya, rog, bimari, स्वास्थ्य, रोग, बीमारी, सेहत
+death, die, mrityu, maut, मृत्यु, मौत
+long life, longevity, live, ayu, ayurdaya, आयु, उम्र
+travel, yatra, journey, यात्रा, सफर
+temple, mandir, मंदिर
+building, vastu, vaastu, वास्तु, मकान
+rain, varsha ritu, barish, vrishti, वर्षा, बारिश, वृष्टि
+dream, dreams, swapna, sapna, स्वप्न, सपना
+colour, color, rang, रंग
+direction, directions, disha, dik, quarter of the sky, दिशा
+shape, shapes, symbol, symbols, chinh, chinha, nishan, चिह्न
+name, names, naam, list, suchi, नाम, सूची
+result, results, effect, effects, phal, prabhav, फल, प्रभाव
+difference, differ, different, antar, alag, अंतर, अलग
+birth, janma, janam, born, जन्म
+time, samay, kaal, समय, काल
+fate, destiny, bhagya, kismat, भाग्य, किस्मत
+soul, atma, आत्मा
+mind, mana, manas, मन
+fire, agni, अग्नि
+water, jal, pani, जल, पानी
+earth, prithvi, पृथ्वी
+air, wind, vayu, वायु
+king, raja, राजा
+god, deity, deva, devta, देव, देवता
+
+# Subjects and books
+astrology, jyotish, jyotisha, jyotishi, astrologer, ज्योतिष, ज्योतिषी
+astronomy, siddhanta, खगोल, सिद्धांत
+veda, vedas, वेद
+rig veda, rigveda, ऋग्वेद
+yajur veda, yajurveda, यजुर्वेद
+sama veda, samaveda, सामवेद
+atharva veda, atharvaveda, अथर्ववेद
+vedanga, वेदांग
+mantra, mantras, मंत्र
+gayatri, savitri, गायत्री
+varahamihira, varaha mihira, वराहमिहिर
+parashara, parasara, parashar, पराशर, पाराशर
+aryabhata, aryabhatta, आर्यभट, आर्यभट्ट
+bhaskara, bhaskaracharya, भास्कर, भास्कराचार्य
+indra, इंद्र
+varuna, वरुण
+peace, shanti, santi, शांति
+palmistry, hand, palm, hasta rekha, हस्तरेखा, हाथ

@@ -1,9 +1,9 @@
 {
-  "brand": "MEDHODYA",
   "meta": {
     "title": "MEDHODYA: Vedic Jyotish in Hindi and English",
     "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features."
   },
+  "brand": "MEDHODYA",
   "nav": {
     "skip": "Skip to content",
     "menu": "Menu",
@@ -23,34 +23,13 @@
     "en": "English"
   },
   "features": {
-    "kundli": {
-      "name": "Kundli",
-      "about": "A birth chart calculated from date, time and place, with the method and settings shown beside the result."
-    },
-    "marriage": {
-      "name": "Marriage matching",
-      "about": "Ashtakoota matching of two charts, showing how each of the 36 points was reached."
-    },
-    "career": {
-      "name": "Career",
-      "about": "What traditional texts associate with your chart on work, each point with its source."
-    },
-    "panchang": {
-      "name": "Panchang",
-      "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date."
-    },
-    "muhurat": {
-      "name": "Muhurat",
-      "about": "Traditional timings for an occasion, with the rules used to find them."
-    },
-    "library": {
-      "name": "Library",
-      "about": "Passages from texts we have the right to use, checked by a reviewer before they appear."
-    },
-    "companion": {
-      "name": "Companion",
-      "about": "Ask questions about Jyotish or your own chart. It explains results and cites sources. It never calculates."
-    },
+    "kundli": { "name": "Kundli", "about": "A birth chart calculated from date, time and place, with the method and settings shown beside the result." },
+    "marriage": { "name": "Marriage matching", "about": "Ashtakoota matching of two charts, showing how each of the 36 points was reached." },
+    "career": { "name": "Career", "about": "What traditional texts associate with your chart on work, each point with its source." },
+    "panchang": { "name": "Panchang", "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date." },
+    "muhurat": { "name": "Muhurat", "about": "Traditional timings for an occasion, with the rules used to find them." },
+    "library": { "name": "Library", "about": "Search old books on Jyotish and the Vedas. Every passage comes with its book, page and a link to the scan." },
+    "companion": { "name": "Companion", "about": "Ask about Jyotish in Hindi or English. Answers come from old books, with the page. It never calculates and never predicts." },
     "life-journey": {
       "name": "Life Journey",
       "about": "The planetary periods of your past 15 years and of the next one, five and ten years."
@@ -77,6 +56,8 @@
       "marriage": "Match two charts by the eight kootas, with every point explained",
       "panchang": "See the Panchang for any day and city",
       "muhurat": "Find Muhurat times for eight occasions over the next three months",
+      "library": "Search twenty old books on Jyotish and the Vedas",
+      "companion": "Ask the Companion about Jyotish, with book pages as sources",
       "account": "Create an account and confirm it by email",
       "language": "Use every page in Hindi or English",
       "export": "Download everything we hold about you",
@@ -997,6 +978,51 @@
     "source": "The rules are from Muhurta Chintamani, with Mahidhar Sharma's Hindi commentary of 1905 and the Piyushadhara commentary. Each time shown passes the rules for Tithi, Nakshatra, Yoga, Karana, weekday and season together. Bhadra, Vyatipata, Vaidhriti, the new moon and the book's bad parts of the day are cut out. Times under 24 minutes are left out. Rules {rules}, settings {version}.",
     "rahu": "The book does not mention Rahu Kaal, so it is not cut out. The Panchang page shows it for any day.",
     "review": "A Jyotish reviewer has not confirmed these rules yet. Other Panchangs may list different days."
+  },
+  "library": {
+    "intro": "Search inside twenty old books. You see the passage as it was printed, with its book and page.",
+    "query": "What are you looking for?",
+    "queryHint": "Hindi, English or Hindi in English letters, such as seventh house or raj yog",
+    "shelf": "Shelf",
+    "shelves": {"jyotish": "Jyotish", "vedas": "Vedas"},
+    "submit": "Search",
+    "try": "Try one of these",
+    "examples": {"jyotish": ["Saturn in the tenth house", "raj yog", "adhik maas", "causes of eclipses"], "vedas": ["hymn to Dawn", "Agni", "Varuna", "peace in the sky"]},
+    "found": "{count, plural, =0 {Nothing found} one {# passage} other {# passages}}",
+    "foundMost": "The closest {count} passages",
+    "for": "For “{query}”, on the {shelf} shelf",
+    "some": "No passage has every word you asked for. These have some of them.",
+    "none": "Try fewer words, another spelling, or the other shelf.",
+    "more": "Show more",
+    "cite": "{title}, {author}, {year}",
+    "citeBy": "{title}, {author}, translated by {translator}, {year}",
+    "citedPage": "{cited}, {page}",
+    "page": "page {page}",
+    "noPage": "page number not readable",
+    "scan": "See the scanned page",
+    "booksTitle": "The books",
+    "booksNote": "All are old prints that are free to use in India. Each title opens the full scan at the Internet Archive.",
+    "noticeTitle": "Before you rely on a passage",
+    "notice": "A computer read these pages from scans, so letters and numbers can be wrong. Check the scan. The books are in English, are from 1860 to 1930, and carry the views of their time on caste, women and illness. No Jyotishi has reviewed them here."
+  },
+  "companion": {
+    "intro": "Ask about Jyotish in Hindi, English or Hindi in English letters. Answers come from old books, with the page.",
+    "question": "Your question",
+    "ask": "Ask",
+    "suggest": "Questions you can ask",
+    "you": "You asked:",
+    "reply": "Companion",
+    "related": "Related questions",
+    "sources": "From the books",
+    "table": "The table on this page.",
+    "unreviewed": "Written ahead of time from the pages below. No Jyotishi has reviewed it yet.",
+    "passages": "I have no ready answer for this. These are the closest passages in our books, as printed. They are not advice, and no Jyotishi has reviewed them.",
+    "some": "No passage has everything you asked about. These come closest.",
+    "nothing": "I have no answer for this, and found nothing in our books. Try asking in other words, or ask about planets, signs, houses, Dasha or the Panchang.",
+    "open": {"kundli": "Open Kundli", "marriage": "Open Marriage matching", "panchang": "Open Panchang", "muhurat": "Open Muhurat", "library": "Open the Library"},
+    "noticeTitle": "What it does and does not do",
+    "notice": "The Companion is not an AI chat and not a person. It finds answers written ahead of time and passages from our Library. It does not calculate, does not predict, and can misread a question. For health, law or money, ask someone qualified.",
+    "private": "Do not type names or birth details. Your questions are not saved, and disappear when you leave this page."
   },
   "errors": {
     "city_required": "Pick the city from the list.",
