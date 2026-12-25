@@ -19,7 +19,7 @@ A phase ends when its acceptance criteria pass and the founder has seen it. Crit
 **Suggested change:** begin the Phase 8 review desk and the first three books alongside Phase 4. Phases 4 to 6 cannot show cited rules without them.
 
 ## Engine progress
-At the founder's request on 25 December 2026 the calculation parts of Phases 2 and 3 were built first: birth time, planet positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10. Birthplace search, the birth details form, the chart drawings and the Kundli page followed the same day. Vimshottari Dasha (Phase 4) came next, after the founder approved building every remaining feature. The Panchang page (Phase 7) followed, then Ashtakoota marriage matching (Phase 5) without Manglik, and Muhurat (Phase 7) for eight occasions without the rising sign. Not yet built from Phases 2 and 3: saved birth profiles and saved charts.
+At the founder's request on 25 December 2026 the calculation parts of Phases 2 and 3 were built first: birth time, planet positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10. Birthplace search, the birth details form, the chart drawings and the Kundli page followed the same day. Vimshottari Dasha (Phase 4) came next, after the founder approved building every remaining feature. The Panchang page (Phase 7) followed, then Ashtakoota marriage matching (Phase 5) without Manglik, and Muhurat (Phase 7) for eight occasions without the rising sign. The Library search (Phase 8) and a Companion without AI (Phase 9) came next; the review desk, cleared rights and an AI service are still open in both phases. Not yet built from Phases 2 and 3: saved birth profiles and saved charts.
 
 ## Phase 1 scope
 Approved by the founder on 25 December 2026. Built; waiting for the founder's review.

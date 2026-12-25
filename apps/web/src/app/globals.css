@@ -60,6 +60,7 @@
   .check { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; flex: none; accent-color: var(--color-haldi); }
   .note { border-radius: 14px; padding: 0.75rem 1.1rem; background: #571436; }
   .note-good { background: #164536; }
+  mark { background: rgb(255 201 40 / 0.22); color: var(--color-haldi-bright); font-weight: 600; border-radius: 4px; }
   .notice { background: var(--color-raised); border-radius: 24px; padding: 1.5rem; }
 
   /* ---------- the sky ---------- */
