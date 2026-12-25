@@ -1,0 +1,2018 @@
+# What the old books say of each place in a chart. The engine chooses the entries, by the keys in `for`
+# (packages/engine/medhodya_engine/readings.py). No AI writes or changes them while the site runs.
+#
+# at: book (Brihat Jataka when left out), scan and verse. quote: words of that page, as they stand in the
+# Library, left out where the computer misread the line.
+# points: one for each line: + good, - hard, = neither; the part of life; English; Hindi.
+# partly = true: the verse also has things we do not repeat, such as illness, death, children, looks and slurs.
+# Every page was compared with its image. No Jyotishi has reviewed the choices or the wording.
+
+# ---------- The Moon's Nakshatra: 16.1 to 16.14 ----------
+
+[[reading]]
+for = ["moon.star.1"]
+at = [193, "16.1"]
+quote = "will be popular, skilled in work"
+points = """
++ nature | intelligence | बुद्धिमानी
++ work | skill at work | काम में कुशलता
++ name | popularity | लोकप्रियता
+= nature | a love of ornaments | गहनों का शौक
+"""
+
+[[reading]]
+for = ["moon.star.2"]
+at = [194, "16.1"]
+quote = "able and free from grief"
+points = """
++ work | success at work | काम में सफलता
++ nature | truthfulness and ability | सच बोलने का स्वभाव और योग्यता
++ comfort | freedom from grief | दुख से मुक्ति
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.3"]
+at = [194, "16.2"]
+quote = "of bright appearance and of wide-spread fame"
+points = """
++ name | wide fame | दूर तक प्रसिद्धि
+- nature | eating too much | ज़रूरत से ज़्यादा खाने की आदत
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.4"]
+at = [194, "16.2"]
+quote = "of cleanly habits, of sweet speech"
+points = """
++ nature | truthfulness, clean habits and firm views | सच्चाई, साफ़-सुथरी आदतें और पक्के विचार
++ friends | sweet speech | मीठी वाणी
++ money | no wish for what belongs to others | दूसरों के धन का लालच नहीं
+"""
+
+[[reading]]
+for = ["moon.star.5"]
+at = [194, "16.3"]
+quote = "of good speech, of active habits, rich"
+points = """
++ money | wealth | धन
++ work | ability and active habits | योग्यता और फुर्ती
++ friends | good speech | अच्छी बोलचाल
+- nature | timidity and changing principles | झिझक और बदलते सिद्धांत
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.6"]
+at = [194, "16.3"]
+quote = "will be insincere, of irascible temper"
+points = """
+- nature | a quick temper | जल्दी गुस्सा आना
+- friends | too little sincerity and gratitude | सच्चाई और आभार की कमी
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.7"]
+at = [194, "16.4"]
+quote = "will be devout and of patient habits"
+points = """
++ nature | devotion, patience and a quiet, good nature | भक्ति, धैर्य और शांत, अच्छा स्वभाव
++ comfort | a comfortable life, pleased with little | आराम का जीवन और थोड़े में खुशी
+- nature | mistaken views | गलत धारणाएँ
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.8"]
+at = [194, "16.5"]
+quote = "learned in the Sastras, rich"
+points = """
++ nature | control over desires and a love of giving | इच्छाओं पर काबू और दान में रुचि
++ learning | learning in the Shastras | शास्त्रों का ज्ञान
++ money | wealth | धन
++ name | being liked by most people | ज़्यादातर लोगों का स्नेह
+"""
+
+[[reading]]
+for = ["moon.star.9"]
+at = [194, "16.5"]
+quote = "will not be attentive to the work of"
+points = """
+- work | little care for other people's work | दूसरों के काम पर कम ध्यान
+- friends | ingratitude and a habit of misleading people | आभार न मानना और लोगों को भ्रम में रखना
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.10"]
+at = [194, "16.6"]
+quote = "will have numerous servants"
+points = """
++ work | important work, with many helpers | बड़े काम और मदद करने वाले बहुत लोग
++ nature | worship of the gods and respect for ancestors | देवताओं की पूजा और पितरों का सम्मान
+"""
+
+[[reading]]
+for = ["moon.star.11"]
+at = [195, "16.6"]
+quote = "of wandering habits and will serve under kings"
+points = """
++ nature | generosity | उदारता
++ friends | sweet speech | मीठी वाणी
++ work | work under the government or rulers | शासन या सरकार के अधीन काम
+= travel | moving from place to place | घूमते रहने का स्वभाव
+"""
+
+[[reading]]
+for = ["moon.star.12"]
+at = [195, "16.7"]
+quote = "money by his learning and will live in comfort"
+points = """
++ money | income from learning | विद्या से कमाई
++ comfort | a comfortable life | आराम का जीवन
++ name | being liked by most people | ज़्यादातर लोगों का स्नेह
+"""
+
+[[reading]]
+for = ["moon.star.13"]
+at = [195, "16.7"]
+quote = "will be of active habits, full of resources"
+points = """
++ work | energy and a way out of every problem | मेहनत और हर मुश्किल का हल निकालना
+- nature | too little shame or mercy | लज्जा और दया की कमी
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.14"]
+at = [195, "16.8"]
+quote = "will wear cloths and flowers of various"
+points = """
++ comfort | fine clothes and flowers of many colours | रंग-बिरंगे कपड़े और फूल
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.15"]
+at = [195, "16.8"]
+quote = "will be skilled in trade"
+points = """
++ nature | a mild nature with self-control and mercy | शांत स्वभाव, संयम और दया
++ work | skill in trade | व्यापार में कुशलता
++ friends | sweet speech and a wish to give | मीठी वाणी और देने की इच्छा
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.16"]
+at = [195, "16.9"]
+quote = "of distinct speech"
+points = """
++ money | skill in earning | कमाने में कुशलता
++ friends | clear speech | साफ़ बोलचाल
+- nature | jealousy of others' success | दूसरों की तरक्की से जलन
+- money | miserliness | कंजूसी
+- friends | setting people against one another | लोगों में झगड़ा कराना
+"""
+
+[[reading]]
+for = ["moon.star.17"]
+at = [195, "16.9"]
+quote = "will live in foreign lands"
+points = """
++ money | wealth | धन
+= travel | life in other lands and moving about | परदेस में रहना और घूमते रहना
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.18"]
+at = [195, "16.10"]
+quote = "will have few friends"
+points = """
++ nature | cheerfulness and virtue | प्रसन्न स्वभाव और सदाचार
+- nature | a quick temper | जल्दी गुस्सा आना
+- friends | few friends | कम मित्र
+"""
+
+[[reading]]
+for = ["moon.star.19"]
+at = [195, "16.10"]
+quote = "of firm views and will live in luxury"
+points = """
++ money | wealth | धन
++ comfort | happiness and luxury | सुख और ठाठ का जीवन
++ nature | firm views and no wish to harm anyone | पक्के विचार और किसी को हानि न पहुँचाने का स्वभाव
+- nature | pride | घमंड
+"""
+
+[[reading]]
+for = ["moon.star.20"]
+at = [196, "16.11"]
+quote = "will have an agreeable wife"
+points = """
++ marriage | an agreeable partner | मनपसंद जीवनसाथी
++ friends | loyalty to friends | मित्रों से गहरा लगाव
+- nature | pride | घमंड
+"""
+
+[[reading]]
+for = ["moon.star.21"]
+at = [196, "16.11"]
+quote = "will posses many friends"
+points = """
++ nature | obedience, gratitude and returning favours | आज्ञा मानना, आभार मानना और उपकार लौटाना
++ learning | knowledge of right conduct | सदाचार के नियमों का ज्ञान
++ friends | many friends, and being generally liked | बहुत मित्र और लोगों का स्नेह
+"""
+
+[[reading]]
+for = ["moon.star.22"]
+at = [196, "16.12"]
+quote = "will be prosperous and learned"
+points = """
++ money | prosperity and wealth | समृद्धि और धन
++ learning | learning | विद्या
++ marriage | a generous partner | उदार जीवनसाथी
++ name | wide fame | दूर तक प्रसिद्धि
+"""
+
+[[reading]]
+for = ["moon.star.23"]
+at = [196, "16.12"]
+quote = "fond of music and will be a niggard"
+points = """
++ money | wealth | धन
++ nature | courage and giving | साहस और दान
+= learning | a love of music | संगीत का शौक
+- money | miserliness, though the same verse speaks of giving | कंजूसी, हालाँकि इसी श्लोक में दान की बात भी है
+"""
+
+[[reading]]
+for = ["moon.star.24"]
+at = [196, "16.13"]
+quote = "will conquer his enemies"
+points = """
++ nature | truthfulness and independent ways | सच्चाई और अपने ढंग से जीना
++ friends | winning over rivals | विरोधियों पर जीत
+- friends | harsh speech | कड़वी बोली
+- work | starting work without enough thought | बिना ठीक से सोचे काम शुरू करना
+- comfort | some grief | कुछ दुख
+"""
+
+[[reading]]
+for = ["moon.star.25"]
+at = [196, "16.13"]
+quote = "will be skilled in earning money"
+points = """
++ money | skill in earning | कमाने में कुशलता
++ friends | clear speech | साफ़ बोलचाल
+= marriage | wealth placed in the partner's hands | धन जीवनसाथी के हाथ में सौंपना
+- money | miserliness | कंजूसी
+- comfort | some grief | कुछ दुख
+"""
+
+[[reading]]
+for = ["moon.star.26"]
+at = [196, "16.14"]
+quote = "will be an able speaker"
+points = """
++ work | able speaking | बोलने की अच्छी कला
++ comfort | happiness | सुख
++ nature | virtue | सदाचार
++ friends | winning over rivals | विरोधियों पर जीत
+"""
+partly = true
+
+[[reading]]
+for = ["moon.star.27"]
+at = [196, "16.14"]
+quote = "will be deeply learned"
+points = """
++ learning | deep learning | गहरी विद्या
++ money | wealth, and no wish for what belongs to others | धन, और दूसरों के धन का लालच नहीं
++ name | being liked by everyone | सबका स्नेह
+"""
+partly = true
+
+# ---------- The Moon in the signs: 17.1 to 17.12 ----------
+
+[[reading]]
+for = ["moon.sign.1"]
+at = [197, "17.1"]
+quote = "will be fond of travels"
+points = """
++ nature | quick to forgive after anger | गुस्से के बाद जल्दी मान जाना
++ friends | skill in making friends | मित्र बनाने में कुशलता
+= travel | a love of travel | यात्रा का शौक
+- money | wealth that does not stay | धन का टिककर न रहना
+- nature | a changeable mind, pride and a love of fights | चंचल मन, घमंड और लड़ने का स्वभाव
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.2"]
+at = [197, "17.2"]
+quote = "will possess great influence and authority"
+points = """
++ name | great influence and authority | बड़ा प्रभाव और अधिकार
++ nature | generosity, patience and agreeable manners | उदारता, धैर्य और अच्छा व्यवहार
++ comfort | happiness both in youth and in later life | जवानी और बुढ़ापे, दोनों में सुख
++ friends | loyalty to friends | मित्रों से गहरा लगाव
+- family | distance from relatives and from family wealth | रिश्तेदारों और पारिवारिक धन से दूरी
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.3"]
+at = [198, "17.3"]
+quote = "a sharp intellect"
+points = """
++ learning | a sharp mind and learning in the Shastras | तेज़ बुद्धि और शास्त्रों का ज्ञान
++ friends | wit, sweet speech and reading other people's thoughts | हाज़िरजवाबी, मीठी वाणी और दूसरों का मन समझना
++ work | carrying messages between people | लोगों के बीच संदेश पहुँचाने का काम
+= learning | a love of music and dance | संगीत और नृत्य का शौक
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.4"]
+at = [198, "17.4"]
+quote = "will be attached to his friends"
+points = """
++ friends | excellent friends, and love for them | बहुत अच्छे मित्र और उनसे लगाव
++ learning | knowledge of Jyotish | ज्योतिष का ज्ञान
++ comfort | several houses | कई मकान
++ nature | won over by kind words | मीठे शब्दों से मान जाना
+= money | wealth that grows and shrinks like the Moon | चंद्रमा की तरह घटता-बढ़ता धन
+= travel | a love of water and forests | जल और वन से प्रेम
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.5"]
+at = [198, "17.5"]
+quote = "will be of fixed principles"
+points = """
++ nature | firm principles, courage and generosity | पक्के सिद्धांत, साहस और उदारता
++ family | attachment to the mother | माँ से गहरा लगाव
+= travel | a love of forests and hills | वन और पहाड़ों से प्रेम
+- nature | anger over small things that lasts long, and pride | छोटी बातों पर देर तक रहने वाला गुस्सा और घमंड
+- comfort | worries of the mind | मन की चिंताएँ
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.6"]
+at = [198, "17.6"]
+quote = "music and painting"
+points = """
++ learning | learning in the Shastras, and skill in dance, music and painting | शास्त्रों का ज्ञान, और नृत्य, संगीत तथा चित्रकला में कुशलता
++ nature | modesty, truthfulness, virtue and intelligence | विनम्रता, सच्चाई, सदाचार और बुद्धि
++ comfort | a comfortable life | आराम का जीवन
++ money | use of other people's houses and property | दूसरों के मकान और संपत्ति का सुख
++ friends | sweet speech | मीठी वाणी
+= travel | life in other lands | परदेस में रहना
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.7"]
+at = [199, "17.7"]
+quote = "never covet the property of other men"
+points = """
++ money | wealth | धन
++ work | trade | व्यापार
++ nature | intelligence, a religious life and respect for holy people | बुद्धि, धार्मिक जीवन और संतों का सम्मान
++ name | a title given by learned people | विद्वानों से मिली उपाधि
++ family | protecting the family | परिवार की रक्षा
+= travel | a love of travel | यात्रा का शौक
+- family | being pushed away by relatives | रिश्तेदारों की ओर से दूरी
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.8"]
+at = [199, "17.8"]
+quote = "separated from his parents and preceptors"
+points = """
++ name | respect from rulers | शासन की ओर से सम्मान
+- nature | not being fully straightforward, and hiding faults | पूरी तरह सीधी बात न करना और गलती छिपाना
+- family | distance from parents and teachers | माता-पिता और गुरुजनों से दूरी
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.9"]
+at = [199, "17.9"]
+quote = "works; will be skilled in sculpture"
+points = """
++ money | inheriting the father's property | पिता की संपत्ति मिलना
++ work | many kinds of work, writing and skilled speaking | कई तरह के काम, लेखन और बोलने में कुशलता
++ learning | a deep, inventive mind and skill in sculpture | गहरी, नई बातें सोचने वाली बुद्धि और मूर्तिकला में कुशलता
++ nature | generosity, and yielding to kindness but never to force | उदारता, और दबाव से नहीं, प्यार से मानना
+- family | dislike of relatives | रिश्तेदारों से अनबन
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.10"]
+at = [199, "17.10"]
+quote = "will be open to advice"
+points = """
++ family | lasting love for partner and family | जीवनसाथी और परिवार से हमेशा लगाव
++ nature | virtue, good manners and listening to advice | सदाचार, अच्छा व्यवहार और सलाह मानना
++ work | writing, and strength | लेखन और शक्ति
+= travel | a wandering nature | घूमते रहने का स्वभाव
+- work | slowness at work | काम में धीमापन
+- money | miserliness | कंजूसी
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.11"]
+at = [200, "17.11"]
+quote = "will rise and fall by turns"
+points = """
++ friends | loyalty to friends | मित्रों से गहरा लगाव
++ travel | walking far without getting tired | बिना थके दूर तक चलना
+= comfort | a love of flowers and perfumes | फूलों और सुगंध का शौक
+- money | rise and fall by turns | बारी-बारी से चढ़ाव और उतार
+"""
+partly = true
+
+[[reading]]
+for = ["moon.sign.12"]
+at = [200, "17.12"]
+quote = "a dealer in the produce of the sea"
+points = """
++ work | trade, above all in what comes from the sea | व्यापार, खासकर समुद्र से मिलने वाली चीज़ों का
++ money | wealth | धन
++ learning | learning | विद्या
++ marriage | love for the partner | जीवनसाथी से प्रेम
++ comfort | happiness | सुख
++ friends | defeating rivals | विरोधियों पर जीत
+"""
+partly = true
+
+# ---------- The other planets in the signs: 18.1 to 18.19 ----------
+
+[[reading]]
+for = ["sun.sign.1"]
+at = [201, "18.1"]
+quote = "possessed of small wealth"
+points = """
++ name | wide fame | दूर तक प्रसिद्धि
++ work | ability | योग्यता
+= travel | wandering habits | घूमते रहने का स्वभाव
+- money | small wealth | कम धन
+"""
+
+[[reading]]
+for = ["sun.sign.1.deep"]
+at = [201, "18.1, note a"]
+quote = "degree will be very rich"
+points = """
++ money | great wealth | बहुत धन
++ name | great fame | बड़ी प्रसिद्धि
++ work | ability, with people to serve and guard | योग्यता और सेवा-रक्षा के लिए लोग
+= travel | staying settled in one place | एक ही जगह टिककर रहना
+"""
+
+[[reading]]
+for = ["sun.sign.2"]
+at = [201, "18.1"]
+quote = "perfumes and other articles"
+points = """
++ work | trade in cloth, perfumes and other goods | कपड़े, सुगंध और दूसरी चीज़ों का व्यापार
++ learning | skill in music | संगीत में कुशलता
+"""
+partly = true
+
+[[reading]]
+for = ["sun.sign.3"]
+at = [201, "18.2"]
+quote = "will be an Astrologer"
+points = """
++ learning | learning in grammar and Jyotish | व्याकरण और ज्योतिष का ज्ञान
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["sun.sign.4"]
+at = [201, "18.2"]
+quote = "suffer from the fatigue of foot-journey"
+points = """
++ nature | independence | स्वतंत्र स्वभाव
+- nature | fierceness | उग्र स्वभाव
+- money | little money | धन की कमी
+- work | doing other people's work | दूसरों का काम करना
+- travel | tiring journeys | थकाने वाली यात्राएँ
+"""
+
+[[reading]]
+for = ["sun.sign.5"]
+at = [201, "18.2"]
+quote = "of living in forests, mountains and cow-sheds"
+points = """
++ nature | strength | शक्ति
+= travel | a love of forests, mountains and cattle-sheds | वन, पहाड़ और गौशाला से प्रेम
+"""
+partly = true
+
+[[reading]]
+for = ["sun.sign.6"]
+at = [201, "18.2"]
+quote = "in literary productions"
+points = """
++ learning | skill in writing, painting, literature and mathematics | लेखन, चित्रकला, साहित्य और गणित में कुशलता
+"""
+partly = true
+
+[[reading]]
+for = ["sun.sign.7"]
+at = [201, "18.3"]
+quote = "will be an alchemist"
+points = """
+= work | work with metals and mixtures | धातुओं और रसायनों का काम
+= travel | a wandering nature | घूमते रहने का स्वभाव
+"""
+partly = true
+
+[[reading]]
+for = ["sun.sign.8"]
+at = [201, "18.3"]
+quote = "will thoughtlessly engage in work"
+points = """
++ learning | great knowledge of the use of arms | शस्त्र चलाने का गहरा ज्ञान
+= money | income from work with poisons | विष से जुड़े काम से कमाई
+- nature | fierceness | उग्र स्वभाव
+- work | starting work without thinking | बिना सोचे काम शुरू करना
+"""
+
+[[reading]]
+for = ["sun.sign.9"]
+at = [202, "18.3"]
+quote = "learned in medicine and sculpture"
+points = """
++ money | wealth | धन
++ name | respect from sages | संतों से सम्मान
++ nature | independence | स्वतंत्र स्वभाव
++ learning | knowledge of medicine and sculpture | चिकित्सा और मूर्तिकला का ज्ञान
+"""
+
+[[reading]]
+for = ["sun.sign.10"]
+at = [202, "18.4"]
+quote = "will possess small wealth"
+points = """
+- work | work below one's standing, and trade in poor goods | अपने स्तर से नीचे का काम और सस्ती चीज़ों का व्यापार
+- money | small wealth and greed | कम धन और लालच
+- learning | little learning | कम विद्या
+= money | use of other people's property | दूसरों की संपत्ति का उपयोग
+"""
+
+[[reading]]
+for = ["sun.sign.11"]
+at = [202, "18.4"]
+quote = "engage in deeds unsuited to his rank in life, will be poor"
+points = """
+- work | work below one's standing | अपने स्तर से नीचे का काम
+- money | little money | धन की कमी
+"""
+partly = true
+
+[[reading]]
+for = ["sun.sign.12"]
+at = [202, "18.4"]
+quote = "by dealing in the produce of water"
+points = """
++ money | wealth from trade in what water produces | जल से मिलने वाली चीज़ों के व्यापार से धन
++ name | respect from women | स्त्रियों से सम्मान
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.1", "mars.sign.8"]
+at = [202, "18.5"]
+quote = "will be a commander of armies or a trader"
+points = """
++ work | command of a force, or trade | सेना या दल का नेतृत्व, या व्यापार
++ money | wealth | धन
++ name | respect from rulers | शासन की ओर से सम्मान
+= travel | a wandering nature | घूमते रहने का स्वभाव
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.2", "mars.sign.7"]
+at = [202, "18.5"]
+quote = "will be learned in the games of magic"
+points = """
++ learning | knowledge of magic and its games | जादू के खेलों का ज्ञान
+= nature | a love of dressing well | सजने-सँवरने का शौक
+- friends | not listening to friends' advice | मित्रों की सलाह न मानना
+- nature | timidity | झिझक
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.3", "mars.sign.6"]
+at = [202, "18.6"]
+quote = "will be skilled in music and fight"
+points = """
++ nature | fearlessness and helping others | निडरता और दूसरों की मदद
++ learning | skill in music and in fighting | संगीत और युद्ध में कुशलता
+- friends | few friends | मित्रों की कमी
+- money | miserliness, and asking others for help | कंजूसी और दूसरों से माँगना
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.4"]
+at = [202, "18.6"]
+quote = "will cross seas"
+points = """
++ money | wealth earned across the seas | समुद्र पार जाकर कमाया धन
++ travel | journeys over the sea | समुद्र पार की यात्राएँ
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.5"]
+at = [203, "18.7"]
+quote = "will patiently bear afflictions"
+points = """
++ nature | patience in trouble and fearlessness | मुसीबत में धैर्य और निडरता
+= travel | wandering in forests | वनों में घूमना
+- money | little money | धन की कमी
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.9", "mars.sign.12"]
+at = [203, "18.7"]
+quote = "of wide-spread fame, will be fearless"
+points = """
++ work | a high post in government | शासन में ऊँचा पद
++ name | wide fame | दूर तक प्रसिद्धि
++ nature | fearlessness | निडरता
+- friends | many rivals | बहुत विरोधी
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.10"]
+at = [203, "18.7"]
+quote = "will be a king"
+points = """
++ money | great wealth | बहुत धन
++ name | a position like a king's | राजा जैसा पद
+"""
+partly = true
+
+[[reading]]
+for = ["mars.sign.11"]
+at = [203, "18.7"]
+quote = "will wander from place to place"
+points = """
++ nature | independence | स्वतंत्र स्वभाव
+- comfort | grief | दुख
+- money | little money | धन की कमी
+- travel | moving from place to place | जगह-जगह भटकना
+"""
+partly = true
+
+[[reading]]
+for = ["mercury.sign.1", "mercury.sign.8"]
+at = [203, "18.8"]
+quote = "will argue against the spirit"
+points = """
+- money | debt, gambling and little money | कर्ज़, जुआ और धन की कमी
+- nature | not keeping to the truth or the straight path | सच और सीधे रास्ते पर न टिकना
+= learning | arguing against the Shastras | शास्त्रों के विरुद्ध तर्क
+"""
+partly = true
+
+[[reading]]
+for = ["mercury.sign.2", "mercury.sign.7"]
+at = [203, "18.8"]
+quote = "ever be engaged in earning money"
+points = """
++ work | teaching or preaching | उपदेश देने या सिखाने का काम
++ money | always busy earning, and generous in giving | कमाई में लगे रहना और उदारता से देना
++ nature | respect for teachers | गुरु का सम्मान
+"""
+partly = true
+
+[[reading]]
+for = ["mercury.sign.3"]
+at = [203, "18.9"]
+quote = "will live in comfort"
+points = """
++ learning | learning in sciences, music, dance and painting | विज्ञान, संगीत, नृत्य और चित्रकला का ज्ञान
++ friends | sweet speech | मीठी वाणी
++ comfort | a comfortable life | आराम का जीवन
+- nature | talking too much, and not always truly | बहुत बोलना, और हमेशा सच नहीं
+"""
+
+[[reading]]
+for = ["mercury.sign.4"]
+at = [203, "18.9"]
+quote = "money by works connected with water"
+points = """
++ money | income from work connected with water | जल से जुड़े काम से कमाई
+- family | being disliked by relatives | रिश्तेदारों से अनबन
+"""
+
+[[reading]]
+for = ["mercury.sign.5"]
+at = [203, "18.10"]
+quote = "will wander from place to place, will be ignorant"
+points = """
+- money | little money | धन की कमी
+- comfort | little comfort | आराम की कमी
+- travel | moving from place to place | जगह-जगह भटकना
+- learning | little learning | कम विद्या
+- name | some loss of respect | सम्मान में कुछ कमी
+"""
+partly = true
+
+[[reading]]
+for = ["mercury.sign.6"]
+at = [204, "18.10"]
+quote = "will possess many virtues"
+points = """
++ learning | learning and an inventive mind | विद्या और नई बातें सोचने वाली बुद्धि
++ nature | many virtues, patience, generosity and fearlessness | कई गुण, धैर्य, उदारता और निडरता
++ comfort | a comfortable life | आराम का जीवन
+"""
+
+[[reading]]
+for = ["mercury.sign.10", "mercury.sign.11"]
+at = [204, "18.11"]
+quote = "will work for other men, will be poor"
+points = """
++ learning | skill in sculpture | मूर्तिकला में कुशलता
+- work | working for others, and for no fee | दूसरों के लिए, और बिना मेहनताने काम
+- money | debt and little money | कर्ज़ और धन की कमी
+"""
+
+[[reading]]
+for = ["mercury.sign.9"]
+at = [204, "18.11"]
+quote = "learned in sciences and in laws"
+points = """
++ name | respect from rulers | शासन की ओर से सम्मान
++ learning | learning in sciences and law | विज्ञान और कानून का ज्ञान
+"""
+
+[[reading]]
+for = ["mercury.sign.12"]
+at = [204, "18.11"]
+quote = "skilled in befriending other men"
+points = """
++ friends | making friends and quickly seeing what others think | मित्र बनाना और दूसरों के विचार जल्दी समझना
++ learning | skill in handicrafts | हस्तकला में कुशलता
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.sign.1", "jupiter.sign.8"]
+at = [204, "18.12"]
+quote = "will be a commander of armies, will be very rich"
+points = """
++ work | command of a force, with good helpers | सेना या दल का नेतृत्व और अच्छे सहायक
++ money | great wealth and generosity | बहुत धन और उदारता
++ marriage | happiness with the partner | जीवनसाथी के साथ सुख
++ name | great fame | बड़ी प्रसिद्धि
++ nature | patience | धैर्य
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.sign.2", "jupiter.sign.7"]
+at = [204, "18.12"]
+quote = "will live in comfort, will be rich"
+points = """
++ comfort | a comfortable life | आराम का जीवन
++ money | wealth and generosity | धन और उदारता
++ friends | friends, and being liked by all | मित्र और सबका स्नेह
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.sign.3", "jupiter.sign.6"]
+at = [204, "18.12"]
+quote = "will have many clothes, houses, servants"
+points = """
++ work | the post of a minister or adviser | मंत्री या सलाहकार का पद
++ comfort | many clothes, houses and helpers | बहुत कपड़े, मकान और सहायक
++ friends | many friends | बहुत मित्र
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.sign.4"]
+at = [204, "18.13"]
+quote = "possessed of gems"
+points = """
++ money | wealth and gems | धन और रत्न
++ name | influence | प्रभाव
++ nature | intelligence | बुद्धि
++ comfort | comfort | सुख-सुविधा
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.sign.5"]
+at = [204, "18.13"]
+quote = "will besides be a commander of armies"
+points = """
++ work | command of a force | सेना या दल का नेतृत्व
++ money | wealth and gems, as for Cancer | धन और रत्न, जैसा कर्क के लिए कहा है
++ name | influence | प्रभाव
++ nature | intelligence | बुद्धि
++ comfort | comfort | सुख-सुविधा
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.sign.9", "jupiter.sign.12"]
+at = [205, "18.13"]
+quote = "the ruler of a province or a minister under a king"
+points = """
++ work | high office: ruler, minister or commander | ऊँचा पद: शासक, मंत्री या सेनापति
++ money | or else great wealth | या फिर बहुत धन
+"""
+
+[[reading]]
+for = ["jupiter.sign.11"]
+at = [205, "18.13"]
+quote = "Moon in sign Cancer"
+note_en = "The verse gives Jupiter here the same effects as the Moon in Cancer, verse 17.4."
+note_hi = "श्लोक यहाँ गुरु के वही फल बताता है जो कर्क के चंद्रमा के हैं, श्लोक 17.4।"
+points = """
++ friends | excellent friends, and love for them | बहुत अच्छे मित्र और उनसे लगाव
++ learning | knowledge of Jyotish | ज्योतिष का ज्ञान
++ comfort | several houses | कई मकान
+= money | wealth that grows and shrinks like the Moon | चंद्रमा की तरह घटता-बढ़ता धन
+= travel | a love of water and forests | जल और वन से प्रेम
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.sign.10"]
+at = [205, "18.13"]
+quote = "will possess very little"
+points = """
+- work | work below one's standing | अपने स्तर से नीचे का काम
+- money | very little wealth | बहुत कम धन
+- comfort | grief | दुख
+"""
+
+[[reading]]
+for = ["venus.sign.1", "venus.sign.8"]
+at = [205, "18.14"]
+quote = "property through their influence"
+points = """
+- money | property lost through love affairs | प्रेम-संबंधों के कारण संपत्ति का नुकसान
+- family | harm to the family's name | परिवार के नाम को ठेस
+"""
+partly = true
+
+[[reading]]
+for = ["venus.sign.2", "venus.sign.7"]
+at = [205, "18.14"]
+quote = "acquire wealth by his own powers"
+points = """
++ money | wealth by one's own ability | अपनी योग्यता से कमाया धन
++ name | fame, and favour from rulers | प्रसिद्धि और शासन की कृपा
++ family | an important place among relatives | रिश्तेदारों में ऊँचा स्थान
++ nature | fearlessness | निडरता
+"""
+
+[[reading]]
+for = ["venus.sign.3"]
+at = [205, "18.15"]
+quote = "will be rich and learned in music"
+points = """
++ work | work for the government or rulers | शासन या सरकार का काम
++ money | wealth | धन
++ learning | learning in music | संगीत का ज्ञान
+"""
+
+[[reading]]
+for = ["venus.sign.6"]
+at = [205, "18.15"]
+quote = "will engage in hard work"
+points = """
+= work | hard work | कड़ी मेहनत का काम
+"""
+
+[[reading]]
+for = ["venus.sign.10", "venus.sign.11"]
+at = [205, "18.15"]
+quote = "will be liked by all"
+points = """
++ name | being liked by all | सबका स्नेह
+- marriage | being swayed in love | प्रेम में दूसरों के असर में आना
+"""
+partly = true
+
+[[reading]]
+for = ["venus.sign.4"]
+at = [205, "18.16"]
+quote = "will be timid and haughty"
+points = """
+- nature | timidity together with pride | झिझक और साथ में घमंड
+- money | having to ask others for money | दूसरों से धन माँगना
+- comfort | grief | दुख
+"""
+partly = true
+
+[[reading]]
+for = ["venus.sign.5"]
+at = [205, "18.16"]
+quote = "will have an excellent wife"
+points = """
++ marriage | an excellent partner | बहुत अच्छा जीवनसाथी
++ money | money that comes through women | स्त्रियों के माध्यम से धन
+"""
+partly = true
+
+[[reading]]
+for = ["venus.sign.9"]
+at = [205, "18.16"]
+quote = "possessed of excellent qualities and will be rich"
+points = """
++ nature | excellent qualities | बहुत अच्छे गुण
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["venus.sign.12"]
+at = [206, "18.16"]
+quote = "will be a man of authority"
+points = """
++ learning | learning | विद्या
++ work | authority | अधिकार का पद
++ money | wealth | धन
++ name | respect from rulers, and being liked by all | शासन से सम्मान और सबका स्नेह
+"""
+
+[[reading]]
+for = ["saturn.sign.1"]
+at = [206, "18.17"]
+quote = "will be separated from his friends"
+points = """
+- friends | distance from friends | मित्रों से दूरी
+- travel | moving from place to place | जगह-जगह भटकना
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.sign.8"]
+at = [206, "18.17"]
+quote = "will be indifferent to work"
+points = """
+- work | little interest in work | काम में कम रुचि
+- nature | hardness toward others | दूसरों के प्रति कठोरता
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.sign.3", "saturn.sign.6"]
+at = [206, "18.17"]
+quote = "a chief officer"
+points = """
++ work | guard duty, and the post of a chief officer | पहरेदारी और मुख्य अधिकारी का पद
+- money | little money | धन की कमी
+- comfort | grief | दुख
+- learning | little skill in painting | चित्रकला में कम कुशलता
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.sign.2"]
+at = [206, "18.18"]
+quote = "will possess small wealth"
+points = """
+- money | small wealth | कम धन
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.sign.7"]
+at = [206, "18.18"]
+quote = "village and will be rich"
+points = """
++ work | leading people in a town, village or force | नगर, गाँव या दल का नेतृत्व
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["saturn.sign.4"]
+at = [206, "18.18"]
+points = """
+- money | little money | धन की कमी
+- family | distance from the mother | माँ से दूरी
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.sign.5"]
+at = [206, "18.18"]
+quote = "deserving of respect, will suffer grief"
+points = """
+- work | carrying heavy loads | भारी बोझ उठाने का काम
+- name | little respect | कम सम्मान
+- comfort | grief | दुख
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.sign.9", "saturn.sign.12"]
+at = [206, "18.19"]
+quote = "a faithful officer"
+points = """
++ work | a trusted post in government, and leading a town or force | शासन में भरोसे का पद, और नगर या दल का नेतृत्व
++ marriage | a good partner | अच्छा जीवनसाथी
++ money | wealth | धन
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.sign.10", "saturn.sign.11"]
+at = [207, "18.19"]
+quote = "permanent wealth and authority"
+points = """
++ money | lasting wealth, and enjoying what one has earned | टिकने वाला धन और अपनी कमाई का सुख
++ work | lasting authority, leading a town, village or force | लंबे समय का अधिकार, और नगर, गाँव या दल का नेतृत्व
+"""
+partly = true
+
+# ---------- The rising sign: Satyacharya, in the translator's note to 18.20 ----------
+
+[[reading]]
+for = ["rising.1"]
+at = [207, "18.20, note 1"]
+quote = "will assist his brothers and kinsmen"
+points = """
++ nature | virtue | सदाचार
++ family | helping brothers, sisters and relatives | भाई-बहनों और रिश्तेदारों की मदद
+= travel | journeys to other lands | दूसरे देशों की यात्रा
+- nature | a quick temper, and acting against one's own views | जल्दी गुस्सा आना और अपने ही विचारों के उलट काम करना
+- work | spending effort on useless work | बेकार के काम में मेहनत
+- money | miserliness | कंजूसी
+- family | distance from parents when young | छोटी उम्र में माता-पिता से दूरी
+"""
+partly = true
+
+[[reading]]
+for = ["rising.2"]
+at = [208, "18.20, note 2"]
+quote = "will earn much wealth"
+points = """
++ money | earning much wealth | बहुत धन कमाना
++ work | a love of work | काम से प्रेम
++ marriage | lasting love for the partner | जीवनसाथी से हमेशा प्रेम
++ nature | generosity | उदारता
+- money | spending too much | ज़रूरत से ज़्यादा खर्च
+- family | trouble with parents | माता-पिता से अनबन
+"""
+partly = true
+
+[[reading]]
+for = ["rising.3"]
+at = [208, "18.20, note 3"]
+quote = "will engage in excellent works"
+points = """
++ work | excellent work, and eagerness for many tasks | बहुत अच्छे काम और कई काम करने की चाह
++ name | being liked by teachers and sages | गुरुजनों और संतों का स्नेह
++ friends | sweet speech | मीठी वाणी
++ nature | virtue and good qualities | सदाचार और अच्छे गुण
+= money | earning much and spending much | बहुत कमाना और बहुत खर्च करना
+- work | not very active habits | फुर्ती की कुछ कमी
+"""
+partly = true
+
+[[reading]]
+for = ["rising.4"]
+at = [208, "18.20, note 4"]
+quote = "will engage in important works in foreign"
+points = """
++ work | important work in other lands, and charge of other people | दूसरे देशों में बड़े काम और लोगों पर अधिकार
++ nature | gratitude and quick understanding | आभार मानना और जल्दी समझना
++ name | respect from many people | बहुत लोगों से सम्मान
+- nature | timidity and changing principles | झिझक और बदलते सिद्धांत
+- family | trouble with relatives | रिश्तेदारों से अनबन
+- marriage | an uneven match | बेमेल जोड़ी
+- money | spending other people's money too | दूसरों का धन भी खर्च करना
+"""
+partly = true
+
+[[reading]]
+for = ["rising.5"]
+at = [209, "18.20, note 5"]
+quote = "will support his family by engaging"
+points = """
++ work | ability and energy in many kinds of work | कई तरह के काम में योग्यता और ऊर्जा
++ family | supporting the family | परिवार का भरण-पोषण
++ name | renown | प्रसिद्धि
++ friends | liking people | लोगों से लगाव
+- nature | a severe nature | कठोर स्वभाव
+- money | miserliness | कंजूसी
+- family | trouble with relatives | रिश्तेदारों से अनबन
+"""
+partly = true
+
+[[reading]]
+for = ["rising.6"]
+at = [209, "18.20, note 6"]
+quote = "will be inclined to deeds of virtue"
+points = """
++ money | wealth, though the note also says not much is earned | धन, हालाँकि टिप्पणी में कम कमाई की बात भी है
++ work | skill at work | काम में कुशलता
++ friends | sweet speech | मीठी वाणी
++ family | love for relatives | रिश्तेदारों से लगाव
++ nature | a wish to do good | अच्छे काम करने की इच्छा
+- family | strain with brothers and sisters | भाई-बहनों से अनबन
+- money | miserliness | कंजूसी
+"""
+partly = true
+
+[[reading]]
+for = ["rising.7"]
+at = [209, "18.20, note 7"]
+quote = "will acquire much wealth"
+points = """
++ money | much wealth | बहुत धन
++ name | fame for generosity | दान के कामों से प्रसिद्धि
++ nature | gratitude and virtue | आभार मानना और सदाचार
++ family | respect from father, brothers and others | पिता, भाइयों और दूसरों से सम्मान
+- nature | a harsh nature and a love of fights | कठोर स्वभाव और लड़ने की आदत
+- work | starting work without thinking | बिना सोचे काम शुरू करना
+- comfort | grief | दुख
+"""
+partly = true
+
+[[reading]]
+for = ["rising.8"]
+at = [210, "18.20, note 8"]
+quote = "will be a master over others"
+points = """
++ work | charge of other people | दूसरों पर अधिकार
++ family | protecting a large family | बड़े परिवार की रक्षा
++ friends | never yielding to rivals, though the note also says the opposite | विरोधियों के आगे न झुकना, हालाँकि टिप्पणी में इसके उलट भी कहा है
+- nature | a harsh nature | कठोर स्वभाव
+- money | heavy spending | बहुत खर्च
+- comfort | little comfort | आराम की कमी
+- marriage | anger over the partner | जीवनसाथी को लेकर गुस्सा
+"""
+partly = true
+
+[[reading]]
+for = ["rising.9"]
+at = [210, "18.20, note 9"]
+quote = "will be bold in fight"
+points = """
++ work | skill at work, and work in other lands | काम में कुशलता और दूसरे देशों में काम
++ learning | knowledge of law | कानून का ज्ञान
++ name | respect from many, and favour from rulers | बहुत लोगों से सम्मान और शासन की कृपा
++ nature | courage | साहस
+- money | property lost to theft, fire or the state | चोरी, आग या शासन के कारण संपत्ति का नुकसान
+- family | trouble to brothers and sisters | भाई-बहनों से अनबन
+- marriage | quarrels with the partner | जीवनसाथी से झगड़े
+"""
+partly = true
+
+[[reading]]
+for = ["rising.10"]
+at = [210, "18.20, note 10"]
+quote = "acquire wealth by his valor"
+points = """
++ money | wealth through courage, rulers and forests | साहस, शासन और वन से धन
++ comfort | a life of plenty | भरा-पूरा जीवन
++ nature | keeping fasts | व्रत रखना
+- nature | timidity | झिझक
+- work | starting work without thinking | बिना सोचे काम शुरू करना
+- money | miserliness; the note also speaks of small wealth | कंजूसी; टिप्पणी में कम धन की बात भी है
+- family | a small family with few relatives | छोटा परिवार और कम रिश्तेदार
+"""
+partly = true
+
+[[reading]]
+for = ["rising.11"]
+at = [211, "18.20, note 11"]
+quote = "will be of inactive habits and of harsh nature"
+points = """
++ money | much property | बहुत संपत्ति
++ comfort | many helpers | बहुत सहायक
++ nature | worship of the gods | देवताओं की पूजा
+- money | wasting wealth, yet giving nothing to charity | धन की बरबादी, पर दान नहीं
+- work | little energy | फुर्ती की कमी
+- friends | being disliked by relatives and friends | रिश्तेदारों और मित्रों से अनबन
+- nature | a harsh nature | कठोर स्वभाव
+"""
+partly = true
+
+[[reading]]
+for = ["rising.12"]
+at = [211, "18.20, note 12"]
+quote = "will be disposed to deeds of virtue"
+points = """
++ nature | wisdom, virtue and active habits | ज्ञान, सदाचार और फुर्ती
++ family | good relatives, and helping the father | अच्छे रिश्तेदार और पिता की मदद
++ marriage | a good partner | अच्छा जीवनसाथी
++ comfort | good helpers | अच्छे सहायक
+= money | large gains and large losses | बड़ा लाभ और बड़ा नुकसान
+- friends | bad enemies | बुरे विरोधी
+"""
+partly = true
+
+# ---------- Two planets in one sign: 14.1 to 14.5 ----------
+
+[[reading]]
+for = ["sun.with.moon"]
+at = [178, "14.1"]
+quote = "maker of fire engines (a) and will work in stones"
+points = """
++ work | making machines, and work in stone | मशीन बनाने और पत्थर का काम
+"""
+
+[[reading]]
+for = ["sun.with.mars"]
+at = [178, "14.1"]
+quote = "addicted to sinful deeds"
+points = """
+- nature | a pull toward wrong deeds | गलत कामों की ओर झुकाव
+"""
+
+[[reading]]
+for = ["sun.with.mercury"]
+at = [178, "14.1"]
+quote = "intelligent and famous, and will live in comfort"
+points = """
++ work | skill at work | काम में कुशलता
++ nature | intelligence | बुद्धि
++ name | fame | प्रसिद्धि
++ comfort | a comfortable life | आराम का जीवन
+"""
+
+[[reading]]
+for = ["sun.with.jupiter"]
+at = [178, "14.1"]
+quote = "will work for other men"
+points = """
+- nature | harshness | कठोरता
+= work | working for other people | दूसरों के लिए काम
+"""
+
+[[reading]]
+for = ["sun.with.venus"]
+at = [178, "14.1"]
+quote = "engaging in public sports and by the use of weapons"
+points = """
++ money | income from public shows, sport or weapons | सार्वजनिक खेल-तमाशे या शस्त्रों से कमाई
+"""
+
+[[reading]]
+for = ["sun.with.saturn"]
+at = [178, "14.1"]
+quote = "skilled in metal work and in earthen-ware"
+points = """
++ work | skill in metal work and pottery | धातु और मिट्टी के बर्तनों के काम में कुशलता
+"""
+
+[[reading]]
+for = ["moon.with.mars"]
+at = [178, "14.2"]
+quote = "money by the sale of works of art"
+points = """
++ money | income from selling works of art and pots | कला की चीज़ें और बर्तन बेचकर कमाई
+- family | trouble to the mother | माँ को परेशानी
+"""
+partly = true
+
+[[reading]]
+for = ["moon.with.mercury"]
+at = [178, "14.2"]
+quote = "of sweet speech, skilled in literary interpretation"
+points = """
++ friends | sweet speech | मीठी वाणी
++ learning | skill in explaining literature | साहित्य समझाने में कुशलता
++ name | popularity and fame | लोकप्रियता और प्रसिद्धि
+"""
+
+[[reading]]
+for = ["moon.with.jupiter"]
+at = [178, "14.2"]
+quote = "person in his family"
+points = """
++ money | great wealth | बहुत धन
++ family | an important place in the family | परिवार में ऊँचा स्थान
++ friends | defeating rivals | विरोधियों पर जीत
+- nature | views that are not firm | विचारों में स्थिरता की कमी
+"""
+
+[[reading]]
+for = ["moon.with.venus"]
+at = [179, "14.2"]
+quote = "skilled in cloth work"
+points = """
++ work | skill in cloth: weaving, stitching, dyeing or trade | कपड़े के काम में कुशलता: बुनाई, सिलाई, रंगाई या व्यापार
+"""
+
+[[reading]]
+for = ["moon.with.saturn"]
+at = [179, "14.2"]
+points = ""
+partly = true
+
+[[reading]]
+for = ["mars.with.mercury"]
+at = [179, "14.3"]
+quote = "in oil, in works of art"
+points = """
++ work | trade in roots, oil and works of art | जड़ी-बूटी, तेल और कला की चीज़ों का व्यापार
++ learning | skill in wrestling or duels | कुश्ती या द्वंद्व में कुशलता
+"""
+
+[[reading]]
+for = ["mars.with.jupiter"]
+at = [179, "14.3"]
+quote = "the person will be the chief of a town or a king"
+points = """
++ work | leading a town, or higher office | नगर का नेतृत्व या उससे ऊँचा पद
++ money | gain of money | धन की प्राप्ति
+"""
+
+[[reading]]
+for = ["mars.with.venus"]
+at = [179, "14.3"]
+quote = "the person will protect cows"
+points = """
++ work | skill at work, and caring for cattle | काम में कुशलता और गायों की देखभाल
+- money | gambling | जुआ
+"""
+partly = true
+
+[[reading]]
+for = ["mars.with.saturn"]
+at = [179, "14.3"]
+quote = "will be despised by others"
+points = """
+- comfort | grief | दुख
+- nature | not keeping to the truth | सच पर न टिकना
+- name | loss of respect | सम्मान में कमी
+"""
+
+[[reading]]
+for = ["mercury.with.jupiter"]
+at = [179, "14.4"]
+quote = "fond of music and"
+points = """
++ learning | a love of music, and learning in dance | संगीत का शौक और नृत्य का ज्ञान
++ work | skill in wrestling or duels | कुश्ती या द्वंद्व में कुशलता
+"""
+
+[[reading]]
+for = ["mercury.with.venus"]
+at = [179, "14.4"]
+quote = "will be one of good speech"
+points = """
++ friends | good speech | अच्छी बोलचाल
++ work | rule over places and people | क्षेत्र और लोगों पर अधिकार
+"""
+
+[[reading]]
+for = ["mercury.with.saturn"]
+at = [179, "14.4"]
+quote = "advice of his preceptor"
+points = """
+- nature | skill in misleading people | लोगों को भ्रम में डालने की कला
+- learning | not listening to the teacher | गुरु की सलाह न मानना
+"""
+
+[[reading]]
+for = ["jupiter.with.venus"]
+at = [179, "14.4"]
+quote = "knowledge, will possess wealth, wife and various virtues"
+points = """
++ learning | learning in a respected subject | किसी सम्मानित विषय की विद्या
++ money | wealth | धन
++ marriage | a partner in life | जीवनसाथी का साथ
++ nature | many virtues | कई गुण
+"""
+
+[[reading]]
+for = ["jupiter.with.saturn"]
+at = [179, "14.4"]
+quote = "a potman or a cook"
+points = """
+= work | service work such as hairdressing, pottery or cooking | बाल काटने, बर्तन बनाने या खाना पकाने जैसा सेवा का काम
+"""
+
+[[reading]]
+for = ["venus.with.saturn"]
+at = [180, "14.5"]
+quote = "in writing and painting"
+points = """
++ learning | skill in writing and painting | लेखन और चित्रकला में कुशलता
++ money | wealth that grows through a woman's friendship | किसी स्त्री की मित्रता से बढ़ता धन
+"""
+partly = true
+
+# ---------- Planets in the houses: 20.1 to 20.9 ----------
+
+[[reading]]
+for = ["sun.house.1"]
+at = [217, "20.1"]
+quote = "the person will be fond of fight"
+points = """
+- nature | a love of fights, and little mercy | लड़ने का स्वभाव और दया की कमी
+- work | slowness at work | काम में धीमापन
+"""
+partly = true
+
+[[reading]]
+for = ["sun.house.1.1"]
+at = [217, "20.1"]
+quote = "Aries be the rising sign"
+points = """
++ money | wealth | धन
+"""
+partly = true
+
+[[reading]]
+for = ["sun.house.1.4", "sun.house.1.5"]
+at = [217, "20.1"]
+points = ""
+partly = true
+
+[[reading]]
+for = ["sun.house.1.7"]
+at = [217, "20.1"]
+quote = "if Libra be the rising sign"
+points = """
+- money | little money | धन की कमी
+"""
+partly = true
+
+[[reading]]
+for = ["sun.house.2"]
+at = [217, "20.1"]
+quote = "will be greatly rich"
+points = """
++ money | great wealth | बहुत धन
+- money | wealth taken away by the state | शासन के कारण धन का नुकसान
+"""
+partly = true
+
+[[reading]]
+for = ["sun.house.3", "mars.house.3", "saturn.house.3"]
+at = [217, "20.2"]
+quote = "the person will be intelligent"
+points = """
++ nature | intelligence and strength | बुद्धि और शक्ति
+"""
+
+[[reading]]
+for = ["sun.house.4", "mars.house.4", "saturn.house.4"]
+at = [217, "20.2"]
+quote = "and mental sufferings"
+points = """
+- comfort | grief and worries of the mind | दुख और मन की चिंताएँ
+"""
+
+[[reading]]
+for = ["sun.house.5", "mars.house.5", "saturn.house.5"]
+at = [217, "20.2"]
+points = """
+- money | little money | धन की कमी
+"""
+partly = true
+
+[[reading]]
+for = ["sun.house.6", "mars.house.6", "saturn.house.6"]
+at = [217, "20.2"]
+quote = "person will be powerful"
+note_en = "By another reading in the translator's note, it is the rivals who are defeated."
+note_hi = "अनुवादक की टिप्पणी में दिए दूसरे पाठ के अनुसार हार विरोधियों की होती है।"
+points = """
++ nature | strength | शक्ति
+- friends | being overcome by a rival | किसी विरोधी से हार
+"""
+
+[[reading]]
+for = ["sun.house.7", "mars.house.7", "saturn.house.7"]
+at = [217, "20.3"]
+quote = "at the hands of women"
+points = """
+- marriage | hurt pride in relationships | रिश्तों में सम्मान को ठेस
+"""
+
+[[reading]]
+for = ["sun.house.8", "mars.house.8", "saturn.house.8"]
+at = [217, "20.3"]
+points = ""
+partly = true
+
+[[reading]]
+for = ["sun.house.9", "mercury.house.9", "saturn.house.9"]
+at = [218, "20.3"]
+quote = "wealth and comfort"
+note_en = "By another reading in the translator's note, there is no wealth here."
+note_hi = "अनुवादक की टिप्पणी में दिए दूसरे पाठ के अनुसार यहाँ धन नहीं मिलता।"
+points = """
++ money | wealth | धन
++ comfort | comfort | आराम
+"""
+partly = true
+
+[[reading]]
+for = ["sun.house.10", "mars.house.10", "mercury.house.10", "saturn.house.10"]
+at = [218, "20.3"]
+quote = "live in comfort and will be powerful"
+points = """
++ comfort | a comfortable life | आराम का जीवन
++ work | strength and influence | शक्ति और प्रभाव
+"""
+
+[[reading]]
+for = ["sun.house.11", "mars.house.11", "mercury.house.11", "saturn.house.11"]
+at = [218, "20.3"]
+quote = "the person will be very rich"
+points = """
++ money | great wealth | बहुत धन
+"""
+
+[[reading]]
+for = ["sun.house.12", "mars.house.12", "mercury.house.12", "saturn.house.12"]
+at = [218, "20.3"]
+quote = "he will become an apostate"
+points = """
+- nature | turning away from one's own faith | अपने धर्म से दूर होना
+"""
+
+[[reading]]
+for = ["moon.house.1"]
+at = [218, "20.4"]
+quote = "he will do mean deeds"
+points = """
+- work | work without freedom | पराधीन काम
+"""
+partly = true
+
+[[reading]]
+for = ["moon.house.1.4"]
+at = [218, "20.4"]
+quote = "Cancer, Aries or Taurus the person will be rich"
+points = """
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["moon.house.1.1"]
+at = [218, "20.4"]
+points = ""
+partly = true
+
+[[reading]]
+for = ["moon.house.1.2"]
+at = [218, "20.4"]
+quote = "will be wealthy respectively"
+points = """
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["moon.house.2"]
+at = [218, "20.4"]
+quote = "a man of a large family"
+points = """
++ family | a large family | बड़ा परिवार
+"""
+
+[[reading]]
+for = ["moon.house.3"]
+at = [218, "20.4"]
+points = """
+- nature | harshness toward animals | पशुओं के प्रति कठोरता
+"""
+
+[[reading]]
+for = ["moon.house.4"]
+at = [218, "20.4, note a"]
+quote = "will have kinsmen and"
+points = """
++ comfort | happiness and houses | सुख और मकान
++ family | relatives close by | रिश्तेदारों का साथ
++ learning | learning | विद्या
+"""
+
+[[reading]]
+for = ["moon.house.5"]
+at = [218, "20.4, note a"]
+quote = "the person will possess intelligence"
+points = """
++ nature | intelligence | बुद्धि
+"""
+partly = true
+
+[[reading]]
+for = ["moon.house.6"]
+at = [218, "20.4"]
+points = """
+- work | slowness at work | काम में धीमापन
+- nature | harshness | कठोरता
+"""
+partly = true
+
+[[reading]]
+for = ["moon.house.7"]
+at = [218, "20.5"]
+quote = "will be jealous"
+points = """
+- nature | jealousy of others' success | दूसरों की तरक्की से जलन
+"""
+partly = true
+
+[[reading]]
+for = ["moon.house.8"]
+at = [218, "20.5"]
+points = """
+- nature | a changeable mind | चंचल मन
+"""
+partly = true
+
+[[reading]]
+for = ["moon.house.9"]
+at = [219, "20.5"]
+quote = "person will be liked by all"
+points = """
++ name | being liked by all | सबका स्नेह
++ family | relatives close by | रिश्तेदारों का साथ
++ money | wealth | धन
+"""
+partly = true
+
+[[reading]]
+for = ["moon.house.10"]
+at = [219, "20.5"]
+points = """
++ work | success everywhere | हर जगह सफलता
++ money | wealth | धन
++ nature | virtue, intelligence and courage | सदाचार, बुद्धि और साहस
+"""
+
+[[reading]]
+for = ["moon.house.11"]
+at = [219, "20.5"]
+quote = "famous and will gain wealth and the like"
+points = """
++ name | fame | प्रसिद्धि
++ money | gain of wealth | धन का लाभ
+"""
+
+[[reading]]
+for = ["moon.house.12"]
+at = [219, "20.5"]
+points = ""
+partly = true
+
+[[reading]]
+for = ["mars.house.1"]
+at = [219, "20.6"]
+points = ""
+partly = true
+
+[[reading]]
+for = ["mars.house.2"]
+at = [219, "20.6"]
+quote = "the person will eat low meals"
+points = """
+- comfort | poor food | साधारण भोजन
+"""
+
+[[reading]]
+for = ["mars.house.9"]
+at = [219, "20.6"]
+quote = "the person will be a sinner"
+points = """
+- nature | a pull toward wrong deeds | गलत कामों की ओर झुकाव
+"""
+
+[[reading]]
+for = ["mercury.house.1", "mercury.house.4"]
+at = [219, "20.6"]
+quote = "the person will be learned"
+points = """
++ learning | learning | विद्या
+"""
+
+[[reading]]
+for = ["mercury.house.2"]
+at = [219, "20.6"]
+quote = "will be wealthy"
+points = """
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["mercury.house.3"]
+at = [219, "20.6"]
+quote = "the person will be wicked"
+points = """
+- nature | a pull toward wrong deeds | गलत कामों की ओर झुकाव
+"""
+
+[[reading]]
+for = ["mercury.house.5"]
+at = [219, "20.6"]
+quote = "he will be a minister under a king"
+points = """
++ work | the post of a minister or adviser | मंत्री या सलाहकार का पद
+"""
+
+[[reading]]
+for = ["mercury.house.6"]
+at = [219, "20.6"]
+points = """
++ friends | no enemies | कोई शत्रु नहीं
+"""
+
+[[reading]]
+for = ["mercury.house.7"]
+at = [219, "20.6"]
+points = """
++ learning | knowledge of law | कानून का ज्ञान
+"""
+
+[[reading]]
+for = ["mercury.house.8"]
+at = [219, "20.6"]
+quote = "will be renowned for his virtues"
+points = """
++ name | fame for good qualities | अच्छे गुणों से प्रसिद्धि
+"""
+
+[[reading]]
+for = ["jupiter.house.1"]
+at = [219, "20.7"]
+points = """
++ learning | learning | विद्या
+"""
+
+[[reading]]
+for = ["jupiter.house.2", "venus.house.2"]
+at = [219, "20.7"]
+points = """
++ friends | good speech | अच्छी बोलचाल
+"""
+
+[[reading]]
+for = ["jupiter.house.3", "venus.house.3"]
+at = [219, "20.7"]
+points = """
+- money | miserliness | कंजूसी
+"""
+
+[[reading]]
+for = ["jupiter.house.4", "venus.house.4"]
+at = [219, "20.7"]
+points = """
++ comfort | a comfortable life | आराम का जीवन
+"""
+
+[[reading]]
+for = ["jupiter.house.5"]
+at = [219, "20.7"]
+points = """
++ nature | intelligence | बुद्धि
+"""
+
+[[reading]]
+for = ["jupiter.house.6", "venus.house.6"]
+at = [219, "20.7"]
+points = """
++ friends | no enemies | कोई शत्रु नहीं
+"""
+
+[[reading]]
+for = ["jupiter.house.7"]
+at = [219, "20.7"]
+quote = "possess qualities superior to those of his father"
+points = """
++ nature | finer qualities than the father's | पिता से भी अच्छे गुण
+"""
+
+[[reading]]
+for = ["jupiter.house.8", "venus.house.8"]
+at = [220, "20.7"]
+quote = "unsuited to his rank in life"
+points = """
+- work | work below one's standing | अपने स्तर से नीचे का काम
+"""
+
+[[reading]]
+for = ["jupiter.house.9", "venus.house.9"]
+at = [220, "20.7"]
+points = """
++ nature | devotion | भक्ति
+"""
+
+[[reading]]
+for = ["jupiter.house.10", "venus.house.10"]
+at = [220, "20.7"]
+points = """
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["jupiter.house.11", "venus.house.11"]
+at = [220, "20.7"]
+points = """
++ money | plenty of gain | भरपूर लाभ
+"""
+
+[[reading]]
+for = ["jupiter.house.12", "venus.house.12"]
+at = [220, "20.7"]
+quote = "unsuited to his rank in life"
+points = """
+- nature | fearful deeds | डरावने काम
+"""
+
+[[reading]]
+for = ["venus.house.1"]
+at = [220, "20.8"]
+quote = "will live in great comfort"
+points = """
++ comfort | great comfort | बहुत सुख-सुविधा
++ marriage | skill in love | प्रेम में निपुणता
+"""
+
+[[reading]]
+for = ["venus.house.5"]
+at = [220, "20.8"]
+quote = "if Venus occupy the 5th house the person will live"
+points = """
++ comfort | a comfortable life | आराम का जीवन
+"""
+
+[[reading]]
+for = ["venus.house.7"]
+at = [220, "20.8"]
+quote = "house, the person will be fond of quarrels"
+points = """
+- marriage | a habit of quarrelling | झगड़ने की आदत
+"""
+partly = true
+
+[[reading]]
+for = ["venus.house.pisces"]
+at = [220, "20.8"]
+quote = "but if Venus occupy sign Pisces at the time of birth"
+points = """
++ money | wealth | धन
+"""
+
+[[reading]]
+for = ["saturn.house.1"]
+at = [220, "20.9"]
+quote = "ascendant, such person will be poor"
+points = """
+- money | little money | धन की कमी
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.house.1.7", "saturn.house.1.9", "saturn.house.1.10", "saturn.house.1.11", "saturn.house.1.12"]
+at = [220, "20.9"]
+quote = "will rule over a village or a town, will be learned"
+points = """
++ comfort | the happiness of a king | राजा जैसा सुख
++ work | rule over a village or town | गाँव या नगर पर अधिकार
++ learning | learning | विद्या
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.house.2"]
+at = [217, "20.1"]
+quote = "will be greatly rich"
+points = """
++ money | great wealth | बहुत धन
+- money | wealth taken away by the state | शासन के कारण धन का नुकसान
+"""
+partly = true
+
+[[reading]]
+for = ["seventh.held"]
+at = [229, "23.1"]
+points = """
++ marriage | marriage: the 7th house is held or seen by a benefic planet or its own lord | विवाह: सातवें भाव में शुभ ग्रह या उसका स्वामी है, या उसे देखता है
+"""
+partly = true
+
+# ---------- What each planet's Dasha brings: 8.12 to 8.18 ----------
+
+[[reading]]
+for = ["sun.dasha"]
+at = [120, "8.12"]
+quote = "by means of roads, by the king and"
+points = """
++ money | gain from gold, perfumes, travel, the government or a contest | सोना, सुगंध, यात्रा, शासन या मुकाबले से लाभ
++ name | renown | प्रसिद्धि
++ nature | courage and steady effort | साहस और लगातार मेहनत
+- family | trouble over partner, family or money | जीवनसाथी, परिवार या धन को लेकर परेशानी
+- work | quarrels with people who work for you | साथ काम करने वालों से झगड़ा
+- comfort | trouble from rivals or the state, and worry of mind | विरोधियों या शासन से परेशानी और मन की चिंता
+"""
+partly = true
+
+[[reading]]
+for = ["moon.dasha"]
+at = [120, "8.13"]
+points = """
++ money | gain from cloth, flowers, milk, sugar and food | कपड़े, फूल, दूध, गन्ने की चीज़ों और भोजन से लाभ
++ nature | growing wisdom, and respect for the gods and the learned | बढ़ती समझ, और देवताओं तथा विद्वानों का सम्मान
++ name | growing renown | बढ़ती प्रसिद्धि
+- work | sleep and idleness | नींद और आलस
+- money | loss of wealth and good name | धन और नाम में कमी
+- family | quarrels with powerful people and with relatives | ताकतवर लोगों और रिश्तेदारों से झगड़ा
+"""
+partly = true
+
+[[reading]]
+for = ["mars.dasha"]
+at = [120, "8.14"]
+quote = "will acquire wealth through his"
+points = """
++ money | gain through a brother, the government, land or wool | भाई, शासन, ज़मीन या ऊन से लाभ
++ friends | standing up to rivals | विरोधियों का सामना
+- family | bitterness with friends, partner, brothers and teachers | मित्रों, जीवनसाथी, भाइयों और गुरुजनों से कटुता
+- friends | bad company and harsh speech | बुरी संगत और कड़वी बोली
+"""
+partly = true
+
+[[reading]]
+for = ["mercury.dasha"]
+at = [121, "8.15"]
+quote = "friends, preceptors and Brahmins"
+points = """
++ money | gain from carrying messages, friends, teachers, gold and land | संदेश के काम, मित्रों, गुरुजनों, सोने और ज़मीन से लाभ
++ name | renown among learned people | विद्वानों में प्रसिद्धि
++ learning | growing wisdom | बढ़ती समझ
++ comfort | comfort and ease | सुख और आराम
+= work | serving under others | दूसरों के अधीन काम
+- friends | harsh speech | कड़वी बोली
+- comfort | grief and pain of mind | दुख और मन की पीड़ा
+"""
+partly = true
+
+[[reading]]
+for = ["jupiter.dasha"]
+at = [121, "8.16"]
+quote = "by his learning, valor"
+points = """
++ money | gain through worship, learning, courage or the government | पूजा, विद्या, साहस या शासन से लाभ
++ friends | friendship with good leaders | अच्छे शासकों से मित्रता
+= learning | study of things that need much skill | बारीक समझ वाली चीज़ें सीखना
+- friends | quarrels with bad people | बुरे लोगों से झगड़ा
+- travel | tiring journeys on foot | पैदल यात्रा की थकान
+"""
+partly = true
+
+[[reading]]
+for = ["venus.dasha"]
+at = [122, "8.17"]
+quote = "skilled in trade and"
+points = """
++ comfort | music, good food, perfumes and fine clothes | संगीत, अच्छा भोजन, सुगंध और अच्छे कपड़े
++ work | skill in trade and farming | व्यापार और खेती में कुशलता
++ money | wealth, even hidden treasure | धन, छिपा खज़ाना भी
++ friends | new friends | नए मित्र
++ learning | learning in the Shastras | शास्त्रों का ज्ञान
+- friends | quarrels, and hurt from one's own friends | झगड़े, और अपने ही मित्रों से दुख
+- work | trouble with the state | शासन से परेशानी
+"""
+partly = true
+
+[[reading]]
+for = ["saturn.dasha"]
+at = [122, "8.18"]
+points = """
++ work | charge of a village or town | गाँव या नगर पर अधिकार
++ name | renown from that work | उसी काम से प्रसिद्धि
++ money | cattle and coarse grain | पशु और मोटा अनाज
+- nature | jealousy, anger and a scattered mind | जलन, गुस्सा और भटका हुआ मन
+- work | idleness | आलस
+- comfort | grief and much trouble | दुख और बहुत परेशानी
+- family | others in the house taking charge | घर में दूसरों का हुक्म चलना
+"""
+partly = true

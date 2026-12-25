@@ -1,0 +1,242 @@
+# The Library's books. Read by scripts/build_library.py.
+#
+# Only old prints that are free in India, where a text is protected for 60 years after its author's death.
+# GRETIL's Sanskrit files are left out until there is written permission: they are for non-commercial use only.
+# scans: the first and last scan of each part used. Title pages, indexes and number tables are left out.
+# fixes: corrections made after looking at the page image, by scan number, as [wrong, right].
+
+[[book]]
+shelf = "jyotish"
+slug = "brihat-jataka"
+title = "Brihat Jataka"
+author = "Varahamihira"
+translator = "N. Chidambaram Iyer"
+year = 1885
+url = "https://archive.org/details/wg1079"
+scans = [[3, 28], [35, 272]]
+
+[book.fixes]
+15 = [["Ayanamec", "Ayanamsa"], ["Ayanamssa", "Ayanamsa"], ["Ayanamss,", "Ayanamsa,"], ["ab present", "at present"]]
+36 = [["(karma) of men in their", "(karma) of men in their previous births."], ["’.two ankles", "two ankles"]]
+37 = [["four’ equal", "four equal"], ["asteriems", "asterisms"]]
+38 = [["or 2 stellar", "or 2¼ stellar"]]
+39 = [["80 20’ each", "3° 20’ each"], ["Navamea in which", "Navamsa in which"], ["nine eqnal", "nine equal"]]
+42 = [["Scorpio anh Aquairus", "Scorpio and Aquarius"]]
+43 = [["18. The Signs", "13. The Signs"], ["Uooha", "Uchcha"]]
+45 = [["rising — Bign (ascendant)", "rising sign (ascendant)"], ["brothers, -relations", "brothers, relations"], ["Upachaya -", "Upachaya"], ["not 80 aeoording", "not so according"]]
+46 = [["7th 4. + Wile", "7th,, ... Wife"], ["Gth,,", "6th,,"], ["The Ist, 4th", "The 1st, 4th"]]
+48 = [["the’ Bun", "the Sun"], ["Meroury", "Mercury"], ["isthe first", "is the first"], ["J Tupiter", "Jupiter"], ["ua sellors", "counsellors"], ["Satara is", "Saturn is"], ["are‘ less", "are less"], ["Kendr as", "Kendras"]]
+49 = [["Moou’s", "Moon’s"], ["Sun ‘presides", "Sun presides"], ["Sun‘is Agni", "Sun is Agni"], ["Yenus over", "Venus over"], ["Suturn over", "Saturn over"], ["Japiter north-east", "Jupiter north-east"], ["Rabu (the", "Rahu (the"]]
+52 = [["18. Allthe", "13. All the"], ["8th” houses", "8th houses"], ["and. the 7th house with a fall", "and the 7th house with a full"], ["Saturn, aspects", "Saturn aspects"], ["witha full", "with a full"]]
+54 = [["thé friends", "the friends"], ["reat ‘are", "rest are"], ["Saturn and Venns", "Saturn and Venus"]]
+55 = [["the rest are, his", "the rest are his"]]
+111 = [["itito 10\nequal", "into 10 equal"]]
+139 = [["always be 387", "always be 337"], ["48, 49, 89, 54, 56, 62 and 89", "48, 49, 39, 54, 56, 52 and 39"], ["exceed 80 then", "exceed 30 then"]]
+146 = [["gots wealth", "gets wealth"], ["is the fun", "is the Sun"]]
+173 = [["8. Excepting", "3. Excepting"], ["is.respectively", "is respectively"], ["Avapba and Dorudbura", "Anapha and Durudhura"]]
+176 = [["self-acquired", "self-acquired"]]
+
+[[book]]
+shelf = "jyotish"
+slug = "brihat-samhita"
+title = "Brihat Samhita"
+author = "Varahamihira"
+translator = "N. Chidambaram Iyer"
+year = 1884
+url = "https://archive.org/details/b29353130"
+scans = [[9, 17], [21, 492]]
+
+[book.fixes]
+43 = [["of the “earth", "of the earth"], ["Rihu", "Rahu"]]
+44 = [["ascending. nodeis termed Rahu ard", "ascending node is termed Rahu and"], ["tosuch node", "to such node"]]
+483 = [["9. When Saturn passes", "39. When Saturn passes"], ["kiusmen", "kinsmen"]]
+485 = [["throngh the 10th", "through the 10th"], ["benefice to", "benefic to"]]
+
+[[book]]
+shelf = "jyotish"
+slug = "jataka-chandrika"
+title = "Jataka Chandrika"
+author = "Venkatesha"
+translator = "B. Suryanarain Row"
+year = 1900
+url = "https://archive.org/details/jatakachandrikachundrikavenkateshapanditamoonlighttoastrologysuryanarainrowb.1900_202003_581_J"
+scans = [[3, 86]]
+
+[[book]]
+shelf = "jyotish"
+slug = "guide-hindu-astrology"
+title = "A Guide to Hindu Astrology"
+author = "T. S. Narayanaswami Iyer"
+year = 1889
+url = "https://archive.org/details/t-s-narayanaswami-iyer-a-guide-to-hindu-astrology-1889"
+scans = [[7, 156]]
+
+[book.fixes]
+38 = [["the result by!0", "the result by 10"], ["found ont", "found out"], ["isthe ninth", "is the ninth"]]
+
+[[book]]
+shelf = "jyotish"
+slug = "astrology-vedanta"
+title = "Astrology and its Connection with Vedanta"
+author = "C. Venkata Rao"
+year = 1899
+url = "https://archive.org/details/astrologyitsconn00venk"
+scans = [[9, 67]]
+
+[book.fixes]
+31 = [["Hach hour", "Each hour"]]
+43 = [["Moon—mother, Mars— brother", "Moon—mother, Mars—brother"], ["Ketuare", "Ketu are"]]
+
+[[book]]
+shelf = "jyotish"
+slug = "indian-calendar"
+title = "The Indian Calendar"
+author = "Robert Sewell and S. B. Dikshit"
+year = 1896
+url = "https://archive.org/details/indiancalendarwi00sewerich"
+scans = [[9, 10], [17, 122]]
+
+[book.fixes]
+19 = [["»ekshatra", "nakshatra"], ["called ayoga", "called a yoga"]]
+20 = [["end ofamavasya", "end of amavasya"], ["ptrnima; the second", "purnima; the second"], ["The pirnimanta scheme", "The purnimanta scheme"]]
+22 = [["Szvya", "Surya"], ["S#rya Srddhanta", "Surya Siddhanta"]]
+25 = [["called a sakranti", "called a sankranti"]]
+
+[[book]]
+shelf = "jyotish"
+slug = "surya-siddhanta"
+title = "Surya Siddhanta"
+author = "Traditional"
+translator = "Ebenezer Burgess"
+year = 1860
+url = "https://archive.org/details/bub_gb_AhXKVWQ_1ZsC"
+scans = [[10, 350]]
+
+[[book]]
+shelf = "jyotish"
+slug = "siddhanta-siromani"
+title = "Siddhanta Siromani, Goladhyaya"
+author = "Bhaskara II"
+translator = "Lancelot Wilkinson and Bapu Deva Sastri"
+year = 1861
+url = "https://archive.org/details/india.history.resource.106908"
+scans = [[13, 178]]
+
+[[book]]
+shelf = "jyotish"
+slug = "pancha-siddhantika"
+title = "Pancha Siddhantika"
+author = "Varahamihira"
+translator = "G. Thibaut and Sudhakara Dvivedi"
+year = 1889
+url = "https://archive.org/details/wg1078"
+scans = [[3, 59], [228, 330]]
+
+[[book]]
+shelf = "jyotish"
+slug = "aryabhatiya"
+title = "Aryabhatiya"
+author = "Aryabhata"
+translator = "Walter Eugene Clark"
+year = 1930
+url = "https://archive.org/details/The_Aryabhatiya_of_Aryabhata_Clark_1930"
+scans = [[5, 17], [31, 111]]
+
+[[book]]
+shelf = "jyotish"
+slug = "vedic-chronology"
+title = "Vedic Chronology and Vedanga Jyotisha"
+author = "B. G. Tilak"
+year = 1925
+url = "https://archive.org/details/vedicchronologya033083mbp"
+scans = [[15, 185]]
+
+[[book]]
+shelf = "jyotish"
+slug = "hindu-astronomy"
+title = "Hindu Astronomy"
+author = "W. Brennand"
+year = 1896
+url = "https://archive.org/details/hinduastronomy00brenuoft"
+scans = [[25, 351]]
+
+[[book]]
+shelf = "jyotish"
+slug = "nakshatra-origin"
+title = "On the Origin of the Lunar Division of the Zodiac"
+author = "Ebenezer Burgess"
+year = 1866
+url = "https://archive.org/details/jstor-592242"
+scans = [[2, 27]]
+
+[[book]]
+shelf = "jyotish"
+slug = "indian-palmistry"
+title = "Indian Palmistry"
+author = "J. B. Dale"
+year = 1895
+url = "https://archive.org/details/indianpalmistry00daleiala"
+scans = [[9, 11], [13, 70]]
+
+[[book]]
+shelf = "vedas"
+slug = "rig-veda-1"
+title = "Rig Veda, Books 1 to 6"
+author = "Traditional"
+translator = "Ralph T. H. Griffith"
+year = 1896
+url = "https://archive.org/details/in.gov.ignca.16311"
+scans = [[8, 659]]
+
+[book.fixes]
+405 = [["May wg attain", "May we attain"]]
+
+[[book]]
+shelf = "vedas"
+slug = "rig-veda-2"
+title = "Rig Veda, Books 7 to 10"
+author = "Traditional"
+translator = "Ralph T. H. Griffith"
+year = 1897
+url = "https://archive.org/details/in.ernet.dli.2015.104119"
+scans = [[8, 616]]
+
+[[book]]
+shelf = "vedas"
+slug = "sama-veda"
+title = "Sama Veda"
+author = "Traditional"
+translator = "Ralph T. H. Griffith"
+year = 1893
+url = "https://archive.org/details/in.ernet.dli.2015.47949"
+scans = [[8, 10], [14, 353]]
+
+[[book]]
+shelf = "vedas"
+slug = "white-yajur-veda"
+title = "White Yajur Veda"
+author = "Traditional"
+translator = "Ralph T. H. Griffith"
+year = 1899
+url = "https://archive.org/details/in.ernet.dli.2015.215626"
+scans = [[22, 332]]
+
+[[book]]
+shelf = "vedas"
+slug = "atharva-veda-1"
+title = "Atharva Veda, Books 1 to 7"
+author = "Traditional"
+translator = "W. D. Whitney and C. R. Lanman"
+year = 1905
+url = "https://archive.org/details/atharvavedasamhi01whituoft"
+scans = [[171, 640]]
+
+[[book]]
+shelf = "vedas"
+slug = "atharva-veda-2"
+title = "Atharva Veda, Books 8 to 19"
+author = "Traditional"
+translator = "W. D. Whitney and C. R. Lanman"
+year = 1905
+url = "https://archive.org/details/atharvavedasamhi02whituoft"
+scans = [[15, 553]]

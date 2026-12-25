@@ -1,0 +1,709 @@
+# Answers written ahead of time for the Companion. No AI writes or changes them while the site runs.
+#
+# Each statement about Jyotish comes from the pages listed in `quotes`: [book, scan, words as they stand in the
+# Library]. The words are left out only where the page is a table. Every quoted page was compared with its image.
+# No Jyotishi has reviewed the answers, and the page says so.
+# asks: other ways to ask, in Hindi, English and Hindi typed in English letters. page: a page of the site to open.
+# ready: offered as a question to tap. reading: the part of one's own chart to offer with the answer: all, marriage or work.
+
+# ---------- What Jyotish is ----------
+
+[[answer]]
+id = "jyotish"
+ask_hi = "ज्योतिष क्या है?"
+ask_en = "What is Jyotish?"
+asks = ["jyotish kya hota hai", "what is vedic astrology", "hindu astrology", "indian astrology", "jyotish shastra", "ज्योतिष शास्त्र क्या है", "karma and astrology", "कर्म और ज्योतिष", "purpose of astrology", "is astrology true", "kya jyotish sach hai", "क्या ज्योतिष सच है", "is astrology a science", "kya jyotish vigyan hai"]
+hi = "वराहमिहिर के बृहज्जातक में कहा गया है कि होरा शास्त्र पिछले जन्मों के अच्छे और बुरे कर्मों के फल की बात करता है। इसका आधार जन्म के समय ग्रहों और राशियों की स्थिति है। यह एक पुरानी परंपरा है, सिद्ध विज्ञान नहीं, इसलिए इसे सोचने का एक तरीका मानें, पक्की भविष्यवाणी नहीं।"
+en = "Varahamihira's Brihat Jataka says that this science deals with the effects of the good and bad deeds of earlier births. It works from where the planets and signs stood at the time of birth. It is an old tradition and not a proven science, so take it as a way to reflect and not as a sure forecast."
+quotes = [["brihat-jataka", 36, "effects of the good and bad deeds (karma) of men in their previous births"]]
+ready = true
+
+[[answer]]
+id = "old-books"
+ask_hi = "वराहमिहिर से पहले किसने ज्योतिष पर लिखा?"
+ask_en = "Who wrote on Jyotish before Varahamihira?"
+asks = ["varahamihira kaun the", "who was varahamihira", "वराहमिहिर कौन थे", "parashara garga satyacharya", "पराशर कौन थे", "old astrologers", "ancient jyotish authors"]
+hi = "बृहज्जातक की शुरुआत में वराहमिहिर कहते हैं कि इस विषय पर अच्छे ग्रंथ पहले से हैं, और वे उस विशाल सागर को पार करने के लिए यह छोटी नाव बना रहे हैं। अनुवादक की टिप्पणी में पराशर, गर्ग, बादरायण और सत्याचार्य के नाम दिए गए हैं।"
+en = "At the start of the Brihat Jataka, Varahamihira says that good works on the subject already exist, and that he is building a small boat to cross that vast ocean. The translator's note names Parasara, Garga, Badarayana and Satyacharya."
+quotes = [["brihat-jataka", 36, "I begin to construct (this) small boat"], ["brihat-jataka", 36, "Parasara, Garga, Badarayana, Satyacharya and others"]]
+
+# ---------- Planets ----------
+
+[[answer]]
+id = "planets"
+ask_hi = "नौ ग्रह कौन-से हैं?"
+ask_en = "Which are the nine planets?"
+asks = ["navagraha", "नवग्रह", "nav grah ke naam", "nau grah", "graha kitne hain", "how many planets in astrology", "ग्रह कितने हैं", "list of planets", "what are grahas"]
+hi = "सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु और केतु। पुस्तक के अनुसार आजकल फलित के लिए यही नौ माने जाते हैं, पर राहु और केतु स्वतंत्र ग्रह नहीं हैं।"
+en = "The Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu. The book says these nine are the ones generally used for prediction, and that Rahu and Ketu are not independent planets."
+quotes = [["astrology-vedanta", 25, "The planets that are generally recognized for purposes of prediction at the present day are (1) the Sun (2) Moon, (3) Mars, (4) Mercury, (5) Jupiter, (6) Venus (7) Saturn, (8) Rahu and (9) Ketu."]]
+ready = true
+
+[[answer]]
+id = "rahu-ketu"
+ask_hi = "राहु और केतु क्या हैं?"
+ask_en = "What are Rahu and Ketu?"
+asks = ["rahu kya hai", "ketu kya hai", "rahu", "ketu", "राहु क्या है", "केतु क्या है", "chhaya graha", "lunar nodes", "is rahu a planet", "is ketu a planet", "is rahu a real planet", "rahu ketu graha hain ya nahi"]
+hi = "राहु और केतु कोई दिखने वाले पिंड नहीं हैं। राहु वह बिंदु है जहाँ चंद्रमा का मार्ग सूर्य के मार्ग को ऊपर की ओर काटता है, और केतु उसके सामने का बिंदु। बृहत्संहिता भी चंद्र के आरोही पात को ही राहु कहती है।"
+en = "Rahu and Ketu are not bodies you can see. Rahu is the point where the Moon's path crosses the Sun's path going north, and Ketu is the opposite point. The Brihat Samhita also gives the name Rahu to the Moon's ascending node."
+quotes = [["brihat-jataka", 49, "Sikhi is the name of Ketu (the Moon’s descending node)"], ["brihat-samhita", 44, "the moon’s ascending node is termed Rahu"]]
+ready = true
+
+[[answer]]
+id = "sign-lords"
+ask_hi = "किस राशि का स्वामी कौन है?"
+ask_en = "Which planet rules which sign?"
+asks = ["rashi swami", "rashi ke swami", "राशि स्वामी", "राशियों के स्वामी ग्रह", "lord of aries", "mesh rashi ka swami kaun hai", "simha rashi ka swami", "lord of scorpio", "sign lords", "ruling planet of signs", "which signs does saturn own", "शनि किस राशि का स्वामी है"]
+hi = "सूर्य सिंह का और चंद्र कर्क का स्वामी है। मंगल मेष और वृश्चिक का, बुध मिथुन और कन्या का, गुरु धनु और मीन का, शुक्र वृषभ और तुला का, और शनि मकर और कुंभ का। इस पुस्तक के अनुसार राहु और केतु की अपनी कोई राशि नहीं है।"
+en = "The Sun rules Leo and the Moon rules Cancer. Mars rules Aries and Scorpio, Mercury rules Gemini and Virgo, Jupiter rules Sagittarius and Pisces, Venus rules Taurus and Libra, and Saturn rules Capricorn and Aquarius. This book gives Rahu and Ketu no sign of their own."
+quotes = [["astrology-vedanta", 46, "Rahu and Ketu have no Rasis of their own."], ["brihat-jataka", 39, "are respectively the lords of the Signs"]]
+ready = true
+
+[[answer]]
+id = "exaltation"
+ask_hi = "ग्रह उच्च और नीच कब होते हैं?"
+ask_en = "When is a planet exalted or debilitated?"
+asks = ["uchcha graha", "neech graha", "uchch neech rashi", "exaltation signs", "debilitation", "exalted planets table", "surya kis rashi me uchch hota hai", "where is jupiter exalted", "where is saturn debilitated", "शनि उच्च राशि", "मंगल नीच राशि", "नीच ग्रह का क्या अर्थ है"]
+hi = "हर ग्रह एक राशि में उच्च होता है और उसके सामने वाली राशि में नीच। उच्च राशियाँ हैं: सूर्य मेष, चंद्र वृषभ, मंगल मकर, बुध कन्या, गुरु कर्क, शुक्र मीन, शनि तुला। बृहज्जातक उच्च ग्रह को बहुत बली और नीच ग्रह को बहुत निर्बल मानता है।"
+en = "Each planet is exalted in one sign and debilitated in the sign opposite. The exaltation signs are: Sun in Aries, Moon in Taurus, Mars in Capricorn, Mercury in Virgo, Jupiter in Cancer, Venus in Pisces and Saturn in Libra. The Brihat Jataka treats an exalted planet as very powerful and a debilitated one as very weak."
+quotes = [["brihat-jataka", 43, "The Signs Aries, Taurus, Capricorn, Virgo, Cancer, Pisces and Libra are respectively the Uchcha (exaltation) signs"], ["brihat-jataka", 44, "A planet in his exaltation sign is considered as exceedingly powerful and one in his depression sign as exceedingly weak."]]
+
+[[answer]]
+id = "benefic-malefic"
+ask_hi = "शुभ और पाप ग्रह कौन-से हैं?"
+ask_en = "Which planets are benefic and which are malefic?"
+asks = ["shubh grah", "paap grah", "papa graha", "krur graha", "natural benefics", "natural malefics", "क्रूर ग्रह", "अशुभ ग्रह", "good and bad planets", "is saturn a malefic", "shani shubh hai ya ashubh", "is moon benefic"]
+hi = "इस पुस्तक में सूर्य, मंगल, शनि, राहु और केतु क्रूर माने गए हैं, और गुरु और शुक्र सौम्य। चंद्र शुक्ल पक्ष में सौम्य और कृष्ण पक्ष में क्रूर होता है। बुध अपने साथ बैठे ग्रह जैसा फल देता है, अकेला हो तो सौम्य है। किसी कुंडली में ग्रह किन भावों का स्वामी है, इससे भी उसका फल बदलता है।"
+en = "In this book the Sun, Mars, Saturn, Rahu and Ketu are cruel, and Jupiter and Venus are mild. The Moon is mild in the bright fortnight and cruel in the dark one. Mercury acts like the planet it sits with, and is mild on its own. In a given chart, the houses a planet rules also change its effect."
+quotes = [["astrology-vedanta", 43, "Jupiter and Venus are mild planets."], ["jataka-chandrika", 12, "Lords of the 5th and 9th houses are always good, while lords of the 3rd, 6th and 11th are always evil."]]
+
+[[answer]]
+id = "aspects"
+ask_hi = "ग्रहों की दृष्टि क्या है?"
+ask_en = "What is a planet's aspect (Drishti)?"
+asks = ["drishti", "grah drishti", "shani ki drishti", "saturn aspect", "mars aspects", "jupiter aspect houses", "guru ki drishti", "मंगल की दृष्टि", "which houses does saturn aspect", "शनि की दृष्टि किन भावों पर", "7th aspect", "special aspects"]
+hi = "हर ग्रह अपने से सातवें भाव को पूरी दृष्टि से देखता है। तीन ग्रहों की विशेष दृष्टि भी है: शनि की तीसरे और दसवें पर, गुरु की पाँचवें और नौवें पर, और मंगल की चौथे और आठवें पर। गिनती उस भाव से होती है जिसमें ग्रह बैठा है।"
+en = "Every planet looks with full sight at the seventh house from itself. Three planets also have special aspects: Saturn on the 3rd and 10th, Jupiter on the 5th and 9th, and Mars on the 4th and 8th. Count from the house where the planet sits."
+quotes = [["jataka-chandrika", 11, "Saturn aspects 3rd and 10th houses better, Jupiter 5th and 9th houses, and Mars 4th and 8th houses"], ["brihat-jataka", 52, "Saturn aspects the 3rd and 10th houses with a full sight; Jupiter aspects the 5th and 9th houses with a full sight, and Mars aspects the 4th and 8th houses with a full sight."]]
+ready = true
+
+[[answer]]
+id = "karakas"
+ask_hi = "कौन-सा ग्रह किस रिश्ते का कारक है?"
+ask_en = "Which planet stands for which relation?"
+asks = ["karak graha", "karaka", "कारक ग्रह", "which planet represents mother", "which planet represents father", "pita ka karak grah", "wife planet", "patni ka karak", "santan karak", "bhai ka karak", "significator of children", "माता का कारक ग्रह"]
+hi = "इस पुस्तक के अनुसार: सूर्य पिता, चंद्र माता, मंगल भाई, बुध मामा या चाचा, गुरु संतान, शुक्र पत्नी, शनि स्वयं, राहु दादा और केतु दादी। दूसरे ग्रंथों की सूचियाँ कुछ अलग हो सकती हैं।"
+en = "In this book: the Sun stands for the father, the Moon for the mother, Mars for a brother, Mercury for an uncle, Jupiter for children, Venus for the wife, Saturn for oneself, Rahu for the paternal grandfather and Ketu for the paternal grandmother. Lists in other books may differ."
+quotes = [["astrology-vedanta", 43, "Sun controls father, Moon—mother, Mars—brother, Mercury—uncle, Jupiter—children, Venus—wife, Saturn—self"]]
+
+[[answer]]
+id = "planet-nature"
+ask_hi = "कौन-सा ग्रह मन, बुद्धि और वाणी से जुड़ा है?"
+ask_en = "What does each planet stand for within a person?"
+asks = ["chandra man ka karak", "moon and mind", "sun and soul", "surya atma", "चंद्रमा और मन", "budh vani", "mercury speech", "what does jupiter represent", "what does mars represent", "what does venus represent", "what does saturn represent", "what does the sun represent", "guru kis cheez ka karak hai", "shukra kis cheez ka karak", "planet meanings", "grahon ka swabhav", "sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "mangal grah", "chandra kis ka karak hai"]
+hi = "बृहज्जातक ग्रहों को कालपुरुष के अंगों की तरह देखता है: सूर्य आत्मा, चंद्र मन, मंगल बल, बुध वाणी, गुरु ज्ञान और स्वास्थ्य, शुक्र कामना और शनि दुख। एक और पुस्तक कहती है कि जब कोई ग्रह बली न हो, तो उससे जुड़े गुण पर असर पड़ता है।"
+en = "The Brihat Jataka sees the planets as parts of the cosmic person: the Sun is the soul, the Moon the mind, Mars strength, Mercury speech, Jupiter knowledge and health, Venus desire, and Saturn sorrow. Another book adds that when a planet is weak, the quality it stands for is affected."
+quotes = [["brihat-jataka", 48, "the Sun is the soul, the Moon is the mind, Mars is strength, Mercury is speech, Jupiter is knowledge and health, Venus is desire, and Saturn is sorrow"], ["astrology-vedanta", 43, "when the planets are not powerful in the horoscope"]]
+
+[[answer]]
+id = "planet-ranks"
+ask_hi = "ग्रहों में राजा और मंत्री कौन हैं?"
+ask_en = "Which planets are king, minister and servant?"
+asks = ["grahon ka raja", "ग्रहों का राजा कौन है", "king of planets", "graha senapati", "planetary cabinet", "ग्रहों का सेनापति", "prince planet", "servant planet"]
+hi = "सूर्य और चंद्र राजा हैं, मंगल सेनापति, बुध राजकुमार, गुरु और शुक्र मंत्री, और शनि सेवक।"
+en = "The Sun and Moon are kings, Mars is the general, Mercury the prince, Jupiter and Venus the counsellors, and Saturn the servant."
+quotes = [["brihat-jataka", 48, "Of the planets the Sun and Moon are kings, Mars is General, Mercury is the first prince, Jupiter and Venus are counsellors and Saturn is servant."]]
+
+[[answer]]
+id = "friends"
+ask_hi = "कौन-से ग्रह मित्र और शत्रु हैं?"
+ask_en = "Which planets are friends and enemies?"
+asks = ["graha maitri", "ग्रह मैत्री", "mitra grah", "shatru grah", "friends of the sun", "surya ke mitra grah", "shani ke shatru", "enemies of saturn", "are sun and saturn enemies", "surya aur shani shatru", "planetary friendship table", "मित्र ग्रह", "naisargik maitri"]
+hi = "सूर्य: मित्र चंद्र, मंगल, गुरु; शत्रु शुक्र, शनि।\nचंद्र: मित्र सूर्य, बुध; कोई शत्रु नहीं।\nमंगल: मित्र सूर्य, चंद्र, गुरु; शत्रु बुध।\nबुध: मित्र सूर्य, शुक्र; शत्रु चंद्र।\nगुरु: मित्र सूर्य, चंद्र, मंगल; शत्रु बुध, शुक्र।\nशुक्र: मित्र बुध, शनि; शत्रु सूर्य, चंद्र।\nशनि: मित्र शुक्र, बुध; शत्रु सूर्य, चंद्र, मंगल।\nबाकी ग्रह सम हैं। यह सूची स्वाभाविक मैत्री की है। कुंडली में बैठने की जगह से कुछ समय की मैत्री भी बनती है।"
+en = "Sun: friends Moon, Mars, Jupiter; enemies Venus, Saturn.\nMoon: friends Sun, Mercury; no enemies.\nMars: friends Sun, Moon, Jupiter; enemy Mercury.\nMercury: friends Sun, Venus; enemy Moon.\nJupiter: friends Sun, Moon, Mars; enemies Mercury, Venus.\nVenus: friends Mercury, Saturn; enemies Sun, Moon.\nSaturn: friends Venus, Mercury; enemies Sun, Moon, Mars.\nThe rest are neutral. This is the natural friendship. Where the planets sit in a chart also makes some of them friends for a time."
+quotes = [["brihat-jataka", 54, "The Sun and Mercury are the friends of the Moon and the rest are her neutrals."], ["brihat-jataka", 55, "Venus and Mercury are the friends of Saturn; Jupiter is his neutral, and the rest are his enemies."]]
+
+[[answer]]
+id = "colours"
+ask_hi = "किस ग्रह का कौन-सा रंग है?"
+ask_en = "Which colour belongs to which planet?"
+asks = ["grahon ke rang", "ग्रहों के रंग", "colour of saturn", "shani ka rang", "color of jupiter", "guru ka rang", "planet colours", "lucky colour", "shubh rang", "शुक्र का रंग"]
+hi = "बृहज्जातक में सूर्य का रंग ताँबे जैसा, चंद्र का सफ़ेद, मंगल का लाल, बुध का हरा, गुरु का पीला, शुक्र का मिला-जुला और शनि का काला है। पुस्तक इन्हें किसी का \"शुभ रंग\" नहीं कहती।"
+en = "In the Brihat Jataka the Sun has the colour of copper, the Moon white, Mars red, Mercury green, Jupiter yellow, Venus a mixture of colours, and Saturn black. The book does not call these anyone's \"lucky colour\"."
+quotes = [["brihat-jataka", 49, "The Sun presides over copper color; the Moon over white color; Mars over red color; Mercury over green color; Jupiter over yellow color; Venus over a mixture of various colors; and Saturn over black color."]]
+
+[[answer]]
+id = "directions"
+ask_hi = "किस ग्रह की कौन-सी दिशा है?"
+ask_en = "Which direction belongs to which planet?"
+asks = ["grahon ki disha", "ग्रहों की दिशा", "direction of saturn", "shani ki disha", "surya ki disha", "planet directions", "east direction planet", "purva disha ka swami", "दिशा स्वामी", "north planet"]
+hi = "सूर्य पूर्व, शुक्र आग्नेय (दक्षिण-पूर्व), मंगल दक्षिण, राहु नैऋत्य (दक्षिण-पश्चिम), शनि पश्चिम, चंद्र वायव्य (उत्तर-पश्चिम), बुध उत्तर और गुरु ईशान (उत्तर-पूर्व) का स्वामी है।"
+en = "The Sun rules the east, Venus the south-east, Mars the south, Rahu the south-west, Saturn the west, the Moon the north-west, Mercury the north and Jupiter the north-east."
+quotes = [["brihat-jataka", 49, "The Sun presides over east; Venus, south-east; Mars South; Rahu south-west; Saturn west; the Moon north west; Mercury north; Jupiter north-east."]]
+
+[[answer]]
+id = "retrograde"
+ask_hi = "वक्री ग्रह क्या होता है?"
+ask_en = "What is a retrograde planet?"
+asks = ["vakri grah", "vakri shani", "retrograde saturn", "mercury retrograde", "budh vakri", "vakri ka matlab", "शनि वक्री", "वक्री गुरु", "vakra gati", "planet motion"]
+hi = "जब पृथ्वी से देखने पर ग्रह पीछे की ओर चलता लगे, तब उसे वक्री कहते हैं। सूर्य सिद्धांत ग्रहों की आठ प्रकार की चाल गिनाता है, जिनमें वक्र एक है। वक्री ग्रह का फल क्या होता है, इस पर यह सहायक अभी कोई तैयार उत्तर नहीं देता।"
+en = "A planet is called retrograde, or Vakri, when it seems to move backwards as seen from the Earth. The Surya Siddhanta lists eight kinds of planetary motion, and Vakra is one of them. The Companion has no ready answer yet on what a retrograde planet is said to do."
+quotes = [["surya-siddhanta", 63, "The motion of the planets is of eight kinds: retrograde"]]
+
+# ---------- Signs and Nakshatras ----------
+
+[[answer]]
+id = "signs"
+ask_hi = "राशि क्या है और राशियाँ कौन-सी हैं?"
+ask_en = "What is a Rashi, and which are the twelve?"
+asks = ["rashi", "12 rashi ke naam", "barah rashiyan", "बारह राशियाँ", "twelve signs of the zodiac", "zodiac signs list", "rashiyan", "rashi kitni hoti hai", "how many degrees in a sign", "ek rashi me kitne ansh", "राशि कितने अंश की होती है", "राशि चक्र"]
+hi = "पूरे आकाश-चक्र को बारह बराबर भागों में बाँटा गया है। हर भाग एक राशि है और 30 अंश का है: मेष, वृषभ, मिथुन, कर्क, सिंह, कन्या, तुला, वृश्चिक, धनु, मकर, कुंभ और मीन।"
+en = "The whole circle of the sky is divided into twelve equal parts. Each part is a Rashi, or sign, of 30 degrees: Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius and Pisces."
+quotes = [["astrology-vedanta", 22, "the whole Universe is divided into 12 portions and each portion is named a Rasi"], ["astrology-vedanta", 22, "A Rasi or a Zodiacal sign is made up of 30 degrees or Bhagas."]]
+ready = true
+
+[[answer]]
+id = "sign-kinds"
+ask_hi = "चर, स्थिर और द्विस्वभाव राशियाँ कौन-सी हैं?"
+ask_en = "Which signs are movable, fixed and dual?"
+asks = ["char rashi", "sthir rashi", "dwiswabhav rashi", "चर राशि", "स्थिर राशि", "द्विस्वभाव राशि", "movable signs", "fixed signs", "common signs", "dual signs", "cardinal signs", "is leo a fixed sign"]
+hi = "चर: मेष, कर्क, तुला, मकर। स्थिर: वृषभ, सिंह, वृश्चिक, कुंभ। द्विस्वभाव: मिथुन, कन्या, धनु, मीन।"
+en = "Movable: Aries, Cancer, Libra, Capricorn. Fixed: Taurus, Leo, Scorpio, Aquarius. Dual, or common: Gemini, Virgo, Sagittarius, Pisces."
+quotes = [["brihat-jataka", 42, "Aries, Cancer, Libra and Capricorn are movable signs."], ["brihat-jataka", 42, "Taurus, Leo, Scorpio and Aquarius are fixed signs."]]
+
+[[answer]]
+id = "sign-shapes"
+ask_hi = "राशियों के चिह्न क्या हैं?"
+ask_en = "What are the symbols of the signs?"
+asks = ["rashi chinh", "राशि चिह्न", "zodiac symbols", "mesh rashi ka chinh", "symbol of pisces", "makar rashi ka chinh", "shape of signs", "rashi ka nishan", "symbol of capricorn", "libra symbol"]
+hi = "मेष मेढ़ा, वृषभ बैल, मिथुन स्त्री-पुरुष का जोड़ा, कर्क केकड़ा, सिंह शेर, कन्या नाव में बैठी कन्या, तुला तराजू लिया हुआ व्यक्ति, वृश्चिक बिच्छू, धनु ऐसा धनुर्धर जिसका निचला भाग घोड़े का है, मकर हिरण के मुख वाला मगर, कुंभ घड़ा लिया हुआ व्यक्ति, और मीन दो मछलियाँ।"
+en = "Aries is a ram, Taurus a bull, Gemini a man and woman, Cancer a crab, Leo a lion, Virgo a maiden in a boat, Libra a person with scales, Scorpio a scorpion, Sagittarius a man whose lower half is a horse, Capricorn a crocodile with the face of a deer, Aquarius a man with a water pot, and Pisces two fish."
+quotes = [["brihat-jataka", 38, "Sign Pisces is of the shape of"], ["brihat-jataka", 39, "Scorpio (Vrischika), of the shape of a scorpion"]]
+
+[[answer]]
+id = "body"
+ask_hi = "कालपुरुष क्या है? किस राशि से शरीर का कौन-सा अंग?"
+ask_en = "What is Kalapurusha? Which sign goes with which part of the body?"
+asks = ["kaal purush", "kalpurush", "कालपुरुष", "rashi aur sharir ke ang", "signs and body parts", "body part of aries", "kalapurusha body", "zodiac body parts", "शरीर के अंग और राशि"]
+hi = "कालपुरुष वह कल्पित पुरुष है जिसका शरीर पूरा राशि चक्र है। मेष से क्रम में अंग हैं: सिर, मुख, छाती, हृदय, पेट, नाभि, उदर का निचला भाग, जननांग, जाँघें, घुटने, टखने और पैर। यह एक पारंपरिक चित्र है, रोग की जाँच नहीं।"
+en = "Kalapurusha is an imagined person whose body is the whole zodiac. In order from Aries the parts are: head, face, breast, heart, belly, navel, abdomen, genitals, thighs, knees, ankles and feet. It is a traditional picture and not a way to diagnose illness."
+quotes = [["brihat-jataka", 36, "are respectively the head, face, breast, heart, belly, navel, abdomen, genital organ, two thighs, two knees, two ankles and the two feet of Kalapurusha"]]
+
+[[answer]]
+id = "nakshatra"
+ask_hi = "नक्षत्र क्या है?"
+ask_en = "What is a Nakshatra?"
+asks = ["nakshatra kya hota hai", "nakshatra kitne hain", "nakshatra ka arth", "how many nakshatras", "नक्षत्र कितने हैं", "lunar mansions", "27 nakshatra", "nakshatra size degrees", "birth star meaning", "janma nakshatra kya hota hai", "difference between rashi and nakshatra", "राशि और नक्षत्र में अंतर"]
+hi = "आकाश में सूर्य के मार्ग के 27 बराबर भागों में से हर एक नक्षत्र है, यानी 13 अंश 20 कला। चंद्रमा लगभग एक दिन में एक नक्षत्र पार करता है। जन्म के समय चंद्रमा जिस नक्षत्र में हो, वही जन्म नक्षत्र है। सवा दो नक्षत्र मिलकर एक राशि बनाते हैं।"
+en = "The Sun's path in the sky is divided into 27 equal parts, and each is a Nakshatra of 13 degrees 20 minutes. The Moon crosses about one a day. The Nakshatra the Moon is in at birth is the birth star. Two and a quarter Nakshatras make one sign."
+quotes = [["indian-calendar", 19, "The 27th part of the ecliptic is called a nakshatra"], ["indian-calendar", 19, "the moon travels nearly one nakshatra daily"], ["astrology-vedanta", 27, "Thus the 27 stars make up the 12 zodiacal signs."]]
+ready = true
+
+[[answer]]
+id = "nakshatra-names"
+ask_hi = "27 नक्षत्रों के नाम क्या हैं?"
+ask_en = "What are the names of the 27 Nakshatras?"
+asks = ["sattais nakshatra ke naam", "nakshatra ke naam", "nakshatra names list", "नक्षत्रों की सूची", "names of nakshatras in order", "name all nakshatras", "नक्षत्र के नाम"]
+hi = "अश्विनी, भरणी, कृत्तिका, रोहिणी, मृगशिरा, आर्द्रा, पुनर्वसु, पुष्य, आश्लेषा, मघा, पूर्वा फाल्गुनी, उत्तरा फाल्गुनी, हस्त, चित्रा, स्वाति, विशाखा, अनुराधा, ज्येष्ठा, मूल, पूर्वाषाढ़ा, उत्तराषाढ़ा, श्रवण, धनिष्ठा, शतभिषा, पूर्वा भाद्रपद, उत्तरा भाद्रपद और रेवती।"
+en = "Ashwini, Bharani, Krittika, Rohini, Mrigashira, Ardra, Punarvasu, Pushya, Ashlesha, Magha, Purva Phalguni, Uttara Phalguni, Hasta, Chitra, Swati, Vishakha, Anuradha, Jyeshtha, Mula, Purva Ashadha, Uttara Ashadha, Shravana, Dhanishta, Shatabhisha, Purva Bhadrapada, Uttara Bhadrapada and Revati."
+quotes = [["brihat-jataka", 37]]
+
+[[answer]]
+id = "pada"
+ask_hi = "नक्षत्र का चरण या पाद क्या है?"
+ask_en = "What is a Pada of a Nakshatra?"
+asks = ["nakshatra charan", "nakshatra pada", "charan kya hota hai", "नक्षत्र चरण", "how many padas", "108 padas", "quarter of a nakshatra", "pada meaning"]
+hi = "हर नक्षत्र के चार बराबर भाग होते हैं, जिन्हें चरण या पाद कहते हैं। 27 नक्षत्रों के कुल 108 चरण हुए, और हर राशि में नौ चरण आते हैं। हर चरण एक नवांश के बराबर है।"
+en = "Each Nakshatra has four equal parts, called Padas or Charanas. That makes 108 in all, nine in every sign. Each Pada is the same size as one Navamsha."
+quotes = [["brihat-jataka", 37, "divided each into four equal parts known as Nakshatrapadas"], ["brihat-jataka", 38, "108 such parts in the ecliptic, and each sign contains nine such parts"]]
+
+# ---------- The chart ----------
+
+[[answer]]
+id = "lagna"
+ask_hi = "लग्न क्या है?"
+ask_en = "What is the Lagna?"
+asks = ["lagna kya hota hai", "ascendant meaning", "rising sign", "what is ascendant", "लग्न का मतलब", "lagna kaise nikalte hain", "why is birth time important", "janam samay kyon zaroori hai", "जन्म समय क्यों ज़रूरी है", "birth time accuracy", "लग्न और राशि में अंतर", "difference between lagna and rashi"]
+hi = "जन्म के समय पूर्वी क्षितिज पर जो राशि उग रही हो, वही लग्न है। उसी से बारह भाव गिने जाते हैं। लग्न दिन भर में सभी बारह राशियों से गुज़रता है, इसलिए पुस्तक जन्म का सही समय जानने पर बहुत ज़ोर देती है।"
+en = "The Lagna, or ascendant, is the sign rising in the east at the time of birth. The twelve houses are counted from it. All twelve signs rise in the course of a day, so the book insists on finding the birth time with great care."
+quotes = [["astrology-vedanta", 53, "Birth sign is the zodiacal Rasi that is rising at the time of birth."], ["astrology-vedanta", 53, "Greatest care is therefore necessary to find out the birth time."]]
+page = "kundli"
+ready = true
+
+[[answer]]
+id = "houses"
+ask_hi = "कुंडली के बारह भाव क्या बताते हैं?"
+ask_en = "What do the twelve houses show?"
+asks = ["12 bhav", "bhav kya hota hai", "ghar kya hote hain", "बारह भाव", "houses in astrology", "house meanings", "1st house", "pehla ghar", "2nd house", "dusra bhav", "3rd house", "tisra bhav", "4th house", "chautha ghar", "5th house", "panchva ghar", "6th house", "chhatha bhav", "8th house", "aathva ghar", "9th house", "nauva bhav", "11th house", "gyarahva bhav", "12th house", "barahva ghar", "अष्टम भाव", "पंचम भाव", "भाव का अर्थ", "kundli ke ghar"]
+hi = "1 शरीर\n2 परिवार, धन, वाणी\n3 भाई-बहन, साहस\n4 माता, घर, शिक्षा, सुख\n5 संतान, बुद्धि\n6 शत्रु, रोग\n7 जीवनसाथी\n8 आयु, मृत्यु\n9 धर्म, पिता\n10 काम-काज\n11 लाभ, कमाई\n12 हानि, यात्रा\nगिनती लग्न से होती है। हर भाव को उसके स्वामी और उसमें बैठे ग्रहों के साथ पढ़ा जाता है।"
+en = "1 body\n2 family, wealth, speech\n3 brothers and sisters, courage\n4 mother, home, education, comfort\n5 children, intelligence\n6 enemies, illness\n7 the spouse\n8 length of life, death\n9 good deeds, father\n10 work\n11 gains, earnings\n12 loss, travel\nCount from the Lagna. Each house is read with its lord and the planets in it."
+quotes = [["brihat-jataka", 45, "The significations of the 12 houses from the rising sign (ascendant) are respectively (a native’s) body, family, brothers, relations, sons, enemies, wife, death, deed of virtue, avocation, gain and loss"], ["brihat-jataka", 46, "Sons, intelligence, previous karma."]]
+page = "kundli"
+ready = true
+
+[[answer]]
+id = "seventh-house"
+ask_hi = "सातवाँ भाव क्या बताता है?"
+ask_en = "What does the seventh house show?"
+asks = ["7th house", "satva ghar", "satve ghar", "saptam bhav", "सप्तम भाव", "7th house marriage", "shaadi ka ghar kaun sa hai", "house of marriage", "vivah ka bhav", "विवाह का भाव", "saptam bhav vivah"]
+hi = "बृहज्जातक में सातवाँ भाव जीवनसाथी का है। अनुवादक की सूची में इसके साथ उदारता और सम्मान भी जुड़े हैं। हर ग्रह अपने से सातवें भाव को पूरी दृष्टि से देखता है, इसलिए पहले भाव में बैठे ग्रह का असर भी सातवें पर माना जाता है।"
+en = "In the Brihat Jataka the seventh house is that of the spouse. The translator's list adds generosity and respect. Every planet looks fully at the seventh house from itself, so a planet in the first house is taken to affect the seventh as well."
+quotes = [["brihat-jataka", 46, "Wife, generosity, respect."], ["jataka-chandrika", 11, "All the planets aspect the 7th house."]]
+page = "kundli"
+
+[[answer]]
+id = "kendra-trikona"
+ask_hi = "केंद्र और त्रिकोण भाव कौन-से हैं?"
+ask_en = "Which houses are Kendra and Trikona?"
+asks = ["kendra", "trikona", "kendra bhav", "trikon bhav", "quadrants and trines", "केंद्र भाव", "त्रिकोण भाव", "kendra trikona kya hai", "panaphara apoklima", "angular houses", "strongest houses"]
+hi = "केंद्र 1, 4, 7 और 10 हैं। त्रिकोण में 5 और 9 आते हैं, और कई ग्रंथ लग्न को भी इनमें गिनते हैं। केंद्र के बाद वाले भाव (2, 5, 8, 11) पणफर और उनके बाद वाले (3, 6, 9, 12) आपोक्लिम हैं। बृहज्जातक केंद्र को सबसे बली और आपोक्लिम को सबसे निर्बल मानता है।"
+en = "The Kendras are houses 1, 4, 7 and 10. The Trikonas are 5 and 9, and many books count the Lagna with them. The houses next to the Kendras (2, 5, 8, 11) are Panaphara and those after them (3, 6, 9, 12) are Apoklima. The Brihat Jataka treats the Kendras as the strongest and the Apoklimas as the weakest."
+quotes = [["brihat-jataka", 46, "The 1st, 4th, 7th and 10th houses are known as Kantaka or Kendra"], ["brihat-jataka", 47, "The 5th house is known as Trikona."], ["brihat-jataka", 48, "Panaphara houses are less powerful than the Kendras, and Apoklima houses are the weakest houses of all"]]
+
+[[answer]]
+id = "upachaya"
+ask_hi = "उपचय भाव कौन-से हैं?"
+ask_en = "Which houses are Upachaya?"
+asks = ["upachaya", "upachay bhav", "उपचय", "improving houses", "3 6 10 11 houses", "growth houses"]
+hi = "लग्न से 3, 6, 10 और 11 उपचय भाव हैं, यानी बढ़ने वाले भाव। गर्ग के मत वाले कहते हैं कि यदि पाप या शत्रु ग्रह इनमें बैठें या इन्हें देखें तो ये उपचय नहीं रहते, पर वराहमिहिर इससे सहमत नहीं हैं।"
+en = "Houses 3, 6, 10 and 11 from the Lagna are Upachaya, the houses of growth. Garga's school says they stop being so when malefic or unfriendly planets sit in them or look at them, but Varahamihira does not agree."
+quotes = [["brihat-jataka", 45, "The 3rd, 6th, 10th and 11th houses from the ascendant are known as the Upachaya"]]
+
+[[answer]]
+id = "navamsha"
+ask_hi = "नवांश (D9) क्या है?"
+ask_en = "What is the Navamsha (D9)?"
+asks = ["navamsa", "d9 chart", "navmansh kundli", "नवमांश", "नवांश कुंडली", "d9 kya hai", "what is d9", "navamsha meaning", "ninth divisional chart", "vargottama kya hai", "vargottam"]
+hi = "राशि के नौ बराबर भाग करें तो हर भाग नवांश है, यानी 3 अंश 20 कला। पूरे चक्र में 108 नवांश होते हैं। मेष का पहला नवांश मेष है, वृषभ का मकर, मिथुन का तुला और कर्क का कर्क, फिर यही क्रम दोहराता है। जब ग्रह राशि और नवांश दोनों में एक ही राशि में हो, तो उसे वर्गोत्तम कहते हैं।"
+en = "Divide a sign into nine equal parts and each part is a Navamsha, 3 degrees 20 minutes wide. There are 108 in the whole circle. The first Navamsha of Aries is Aries, of Taurus Capricorn, of Gemini Libra and of Cancer Cancer, and then the order repeats. A planet that has the same sign in both the birth chart and the Navamsha is called Vargottama."
+quotes = [["brihat-jataka", 39, "in which a sign is divided into nine equal parts of 3° 20’ each"], ["brihat-jataka", 45, "bear the same names as the signs themselves"]]
+page = "kundli"
+
+[[answer]]
+id = "dashamsha"
+ask_hi = "दशांश (D10) क्या है?"
+ask_en = "What is the Dashamsha (D10)?"
+asks = ["dasamsa", "d10 chart", "dashansh kundli", "दशमांश", "d10 kya hai", "what is d10", "dashamsha meaning", "tenth divisional chart"]
+hi = "राशि के दस बराबर भाग करें तो हर भाग दशांश है, यानी 3 अंश। विषम राशि में गिनती उसी राशि से शुरू होती है, और इस पुस्तक के अनुसार सम राशि में उससे दसवीं राशि से। इस बिंदु पर परंपराएँ अलग हैं, और हमारा कुंडली पृष्ठ सम राशि में नौवीं से गिनता है।"
+en = "Divide a sign into ten equal parts and each part is a Dashamsha, 3 degrees wide. For odd signs the count begins from the sign itself. For even signs this book begins from the tenth sign from it. Traditions differ on this point, and our Kundli page counts from the ninth."
+quotes = [["brihat-jataka", 111, "Dasamsa is division of a sign of the Zodiac into 10 equal parts."]]
+page = "kundli"
+
+[[answer]]
+id = "ayanamsha"
+ask_hi = "अयनांश क्या है? सायन और निरयण में क्या अंतर है?"
+ask_en = "What is the Ayanamsha? How do Sayana and Nirayana differ?"
+asks = ["ayanamsa", "ayanansh kya hai", "अयनांश", "sidereal vs tropical", "sayan nirayan", "tropical zodiac", "western and indian astrology difference", "why is my western sign different", "lahiri ayanamsa", "सायन निरयण", "western astrology", "पश्चिमी ज्योतिष"]
+hi = "सायन गणना वसंत संपात से शुरू होती है, जो हर वर्ष लगभग 50 विकला पीछे खिसकता है। निरयण गणना एक स्थिर तारे से शुरू होती है। दोनों के बीच का अंतर अयनांश है, और भारतीय ज्योतिष निरयण पर चलता है। इसी कारण पश्चिमी और भारतीय राशि अलग हो सकती है। अयनांश का सही मान कितना हो, इस पर पंचांगकारों में मतभेद रहा है।"
+en = "Sayana positions are measured from the spring equinox, which slips back by about 50 seconds of arc a year. Nirayana positions are measured from a fixed star. The gap between the two is the Ayanamsha, and Hindu astrology rests on Nirayana. That is why your Western and Indian signs may differ. Almanac makers have long disagreed on the exact value."
+quotes = [["brihat-jataka", 15, "Planetary places from this star are known as the Nirayana Sphutam, and places from the Vernal Equinox are known as the Sayana Sphutam."], ["brihat-jataka", 15, "Now Hindu astrology rests on the Nirayana Sphutam of the planets"]]
+
+[[answer]]
+id = "almanacs-differ"
+ask_hi = "दो पंचांग या कुंडलियाँ अलग परिणाम क्यों देती हैं?"
+ask_en = "Why do two almanacs or Kundli programs differ?"
+asks = ["panchang alag kyon hote hain", "different almanacs", "why do panchangs differ", "पंचांग में अंतर क्यों", "kundli software different result", "do kundli alag kyon", "almanacs differ", "why different apps show different kundli"]
+hi = "बृहज्जातक के अनुवादक 1885 में ही लिखते हैं कि पंचांगकार अलग-अलग अयनांश मानते हैं, और कुछ पुरानी सारणियाँ ग्रहों की सही जगह नहीं देतीं। आज भी अयनांश, सूर्योदय की परिभाषा और जन्म के समय का छोटा अंतर परिणाम बदल सकता है। हमारा कुंडली पृष्ठ बताता है कि उसने क्या माना है।"
+en = "The translator of the Brihat Jataka noted back in 1885 that almanac makers assume different lengths for the Ayanamsha, and that some old tables do not give the true places of the planets. Today, too, the Ayanamsha, the definition of sunrise or a small difference in birth time can change a result. Our Kundli page shows the settings it uses."
+quotes = [["brihat-jataka", 15, "The several almanac publishers already referred to have arbitrarily assumed different lengths of the Ayanamsa"], ["brihat-jataka", 15, "not give the true places of the planets"]]
+page = "kundli"
+
+# ---------- Periods and combinations ----------
+
+[[answer]]
+id = "dasha"
+ask_hi = "विंशोत्तरी दशा क्या है?"
+ask_en = "What is the Vimshottari Dasha?"
+asks = ["mahadasha", "dasha kya hai", "महादशा", "mahadasha kitne saal ki", "how long is saturn dasha", "shani ki mahadasha kitne saal", "rahu mahadasha years", "dasha years of each planet", "dasha order", "दशा का क्रम", "shukra mahadasha", "120 years dasha", "dasha periods", "गुरु की महादशा कितने वर्ष"]
+hi = "इस पद्धति में जीवन के 120 वर्ष नौ ग्रहों में बँटे हैं: केतु 7, शुक्र 20, सूर्य 6, चंद्र 10, मंगल 7, राहु 18, गुरु 16, शनि 19 और बुध 17 वर्ष। पहली दशा जन्म नक्षत्र से तय होती है। जन्म तक नक्षत्र का जितना भाग बीत चुका हो, उतनी दशा घटा दी जाती है।"
+en = "This system divides 120 years of life among the nine planets: Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19 and Mercury 17 years. The birth star decides which period comes first, and the share of the star already passed at birth is taken off it."
+quotes = [["guide-hindu-astrology", 37], ["guide-hindu-astrology", 38, "Total number of Stars 27—Period 120 years."]]
+page = "kundli"
+ready = true
+
+[[answer]]
+id = "antardasha"
+ask_hi = "अंतर्दशा कैसे निकालते हैं?"
+ask_en = "How is an Antardasha worked out?"
+asks = ["antardasha", "bhukti", "अंतर्दशा", "sub period", "antardasha calculation", "antardasha kaise nikale", "sub-periods of dasha", "pratyantar dasha", "भुक्ति"]
+hi = "दो ग्रहों की दशा के वर्षों को आपस में गुणा करें और 10 से भाग दें। भागफल महीने हैं, और शेष को 3 से गुणा करें तो दिन। उदाहरण: शुक्र की दशा में सूर्य की अंतर्दशा 20 × 6 ÷ 10 = 12 महीने। हर दशा में ऐसी नौ अंतर्दशाएँ होती हैं।"
+en = "Multiply the Dasha years of the two planets and divide by 10. The answer is in months, and the remainder times 3 gives days. For example, the Sun's part of the Venus Dasha is 20 × 6 ÷ 10 = 12 months. Every Dasha has nine such parts."
+quotes = [["guide-hindu-astrology", 38, "multiply the total period of the Dasa by the total period of the Dasa of the planet whose Bukthi period has to be found out, and divide the result by 10"]]
+page = "kundli"
+
+[[answer]]
+id = "dasha-results"
+ask_hi = "दशा का फल कैसे देखते हैं?"
+ask_en = "How are the results of a Dasha judged?"
+asks = ["dasha phal", "दशा फल", "mahadasha effects", "is rahu mahadasha bad", "shani mahadasha ka phal", "good dasha bad dasha", "result of dasha", "kaun si dasha acchi hoti hai", "dasha ka prabhav"]
+hi = "जातक चंद्रिका के अनुसार दशा का फल उस ग्रह के बल और कुंडली में उसकी स्थिति से देखा जाता है। जो ग्रह दशा के स्वामी के साथ बैठे हों, उसकी राशि में हों या उसके बराबर बली हों, वे अपनी अंतर्दशा में वैसा ही फल देते हैं। इसलिए केवल ग्रह का नाम देखकर किसी दशा को अच्छा या बुरा नहीं कहा जा सकता।"
+en = "The Jataka Chandrika judges a Dasha by the planet's strength and its place in the chart. Planets that sit with the lord of the period, occupy his house or equal him in strength give similar results in their own sub-periods. So a Dasha cannot be called good or bad from the planet's name alone."
+quotes = [["jataka-chandrika", 42, "Planets who are with the lords of the periods, planets who occupy the houses of the lords of the periods and planets who are otherwise equal in strength to the lords of the periods, give similar results as the lords of the periods themselves"]]
+
+[[answer]]
+id = "raja-yoga"
+ask_hi = "राजयोग क्या है?"
+ask_en = "What is a Raja Yoga?"
+asks = ["rajyog", "raj yoga kaise banta hai", "राज योग", "rajayoga meaning", "yoga for success", "kendra trikona yoga", "9th and 10th lord", "राजयोग कैसे बनता है"]
+hi = "जातक चंद्रिका में केंद्र के स्वामी और त्रिकोण के स्वामी का मेल राजयोग बनाता है। नौवें और दसवें भाव के स्वामियों का मेल सबसे अच्छा माना गया है, पर आठवें या ग्यारहवें के स्वामी साथ आ जाएँ तो सफलता खतरे में पड़ती है। पुस्तक के अनुसार इसका अर्थ राजा बनना नहीं, अपने काम में सफलता है।"
+en = "In the Jataka Chandrika, the lord of a Kendra joining the lord of a Trikona makes a Raja Yoga. The lords of the 9th and 10th houses together are held to be the best, but the lords of the 8th or 11th joining them puts the success in danger. The book takes it to mean success in one's work, not becoming a king."
+quotes = [["jataka-chandrika", 30, "the combination of the lords of the 9th and 10th houses is always productive of splendid Rajayogam or success"], ["jataka-chandrika", 30, "Where the lords of the 9th and 10th houses are joined by the lords of the 8th and 11th houses success is endangered."]]
+ready = true
+
+[[answer]]
+id = "moon-yogas"
+ask_hi = "सुनफा, अनफा और दुरुधरा योग क्या हैं?"
+ask_en = "What are the Sunapha, Anapha and Durudhura Yogas?"
+asks = ["sunapha yoga", "anapha yoga", "durudhura yoga", "सुनफा योग", "अनफा योग", "दुरुधरा योग", "yogas from the moon", "chandra se yoga"]
+hi = "सूर्य को छोड़कर कोई ग्रह चंद्र से दूसरे भाव में हो तो सुनफा, बारहवें में हो तो अनफा, और दोनों में हों तो दुरुधरा योग बनता है। बृहज्जातक सुनफा को अपनी कमाई और बुद्धि से, अनफा को प्रभाव और अच्छे स्वास्थ्य से, और दुरुधरा को सुख और उदारता से जोड़ता है।"
+en = "Leaving out the Sun, a planet in the 2nd house from the Moon makes Sunapha, one in the 12th makes Anapha, and planets in both make Durudhura. The Brihat Jataka links Sunapha with self-earned wealth and intelligence, Anapha with influence and good health, and Durudhura with comfort and generosity."
+quotes = [["brihat-jataka", 173, "Excepting the Sun if the other planets occupy the 2nd, the 12th, or both the 2nd and the 12th houses from the Moon, the yoga is respectively known as Sunapha, Anapha or Durudhura"], ["brihat-jataka", 176, "A person born in a Sunapha yoga will be possessed of self-acquired property"]]
+
+[[answer]]
+id = "kemadruma"
+ask_hi = "केमद्रुम योग क्या है?"
+ask_en = "What is the Kemadruma Yoga?"
+asks = ["kemadruma", "kemdrum yog", "kemdrum dosh", "केमद्रुम", "केमद्रुम दोष", "kemadruma cancellation", "no planet near the moon", "kemdrum bhang"]
+hi = "जब चंद्र से दूसरे और बारहवें भाव में सूर्य के सिवा कोई ग्रह न हो, तो केमद्रुम योग बनता है। बृहज्जातक में इसका फल गरीबी और दुख कहा गया है। वहीं यह भी लिखा है कि कुछ आचार्यों के मत में चंद्र लग्न से केंद्र में हो या किसी ग्रह के साथ हो तो यह योग नहीं रहता, पर ग्रंथ इस मत को प्रमाण नहीं मानता। एक योग से जीवन तय नहीं होता, इसलिए इससे डरें नहीं।"
+en = "Kemadruma is said to form when no planet except the Sun is in the 2nd or 12th house from the Moon. The Brihat Jataka ties it to poverty and grief. It also notes that some writers cancel it when the Moon is in a Kendra from the Lagna or sits with a planet, though the text does not treat that view as authoritative. One combination does not decide a life, so do not let it frighten you."
+quotes = [["brihat-jataka", 173, "if the Moon occupy the Kendra house from the ascendant or if the Moon be accompanied by a planet"], ["brihat-jataka", 176]]
+
+[[answer]]
+id = "ashtakavarga"
+ask_hi = "अष्टकवर्ग क्या है?"
+ask_en = "What is Ashtakavarga?"
+asks = ["ashtakavarga", "ashtakvarg", "अष्टकवर्ग", "sarvashtakavarga", "bhinnashtakavarga", "337 points", "bindu in ashtakavarga", "सर्वाष्टकवर्ग"]
+hi = "इसमें हर ग्रह हर राशि में कुछ अंक पाता है। सातों ग्रहों के अंक जोड़ने पर सर्वाष्टकवर्ग बनता है, जिसका कुल योग सदा 337 होता है। इस पुस्तक में जिस राशि के अंक 30 से अधिक हों, उससे गुज़रता ग्रह शुभ फल देता है, 25 से 30 के बीच फल मध्यम है और 25 से कम में अशुभ।"
+en = "Each planet gets points in each sign. Adding the points of the seven planets gives the Sarvashtakavarga, whose total is always 337. In this book, a planet passing through a sign with more than 30 points gives good results, 25 to 30 is neither good nor bad, and fewer than 25 is bad."
+quotes = [["brihat-jataka", 139, "The total of these figures will always be 337"], ["brihat-jataka", 139, "if the figure be less than 25 the effects will be bad"]]
+
+[[answer]]
+id = "career"
+ask_hi = "कुंडली में करियर कहाँ से देखते हैं?"
+ask_en = "How does a chart show a person's work?"
+asks = ["career in kundli", "10th house", "dasham bhav", "दशम भाव", "dasva ghar", "profession in astrology", "naukri ka ghar", "which house is for career", "job house", "avocation", "karma bhav", "नौकरी का भाव", "career ke liye kaun sa grah", "business yoga", "व्यापार का योग", "which planet for career"]
+hi = "बृहज्जातक लग्न और चंद्र से दसवें भाव में बैठे ग्रह को देखता है: सूर्य हो तो धन पिता से, चंद्र माता से, मंगल शत्रु से, बुध मित्र से, गुरु भाई से, शुक्र स्त्री से और शनि सेवकों से। वहाँ कोई ग्रह न हो, तो दसवें भाव का स्वामी जिस नवांश में हो, उसके स्वामी से काम देखा जाता है।"
+en = "The Brihat Jataka looks at the planet in the 10th house from the Lagna and from the Moon: with the Sun, wealth comes through the father, the Moon the mother, Mars an enemy, Mercury a friend, Jupiter a brother, Venus the wife and Saturn servants. If no planet is there, it looks at the lord of the Navamsha that the lord of the 10th house occupies."
+quotes = [["brihat-jataka", 146, "according as the planet which occupies the 10th house from the Lagna or from the Moon"]]
+ready = true
+
+[[answer]]
+id = "planet-work"
+ask_hi = "किस ग्रह से कौन-सा काम जुड़ा है?"
+ask_en = "Which kinds of work go with each planet?"
+asks = ["professions by planet", "grah aur vyavsay", "ग्रह और व्यवसाय", "mercury career", "budh career", "budh grah vyavsay", "mars career", "shani career", "saturn profession", "venus profession", "jupiter job", "ग्रह के अनुसार नौकरी", "work of each planet"]
+hi = "बृहज्जातक की सूची: सूर्य से सुगंध, सोना, ऊन और औषधि; चंद्र से खेती और जल की वस्तुएँ; मंगल से धातु, अग्नि और हथियार; बुध से लेखन, हिसाब और हस्तकला; गुरु से विद्वानों का साथ, खान और धर्म के काम; शुक्र से रत्न, चाँदी और पशु; शनि से कड़ी मेहनत और बोझ ढोना। यह बहुत पुराने समाज की सूची है। आज के पेशों पर इसे ज्यों का त्यों न लगाएँ।"
+en = "The Brihat Jataka lists: for the Sun, perfumes, gold, wool and medicine; the Moon, farming and things from water; Mars, metals, fire and weapons; Mercury, writing, accounts and handicraft; Jupiter, the company of the learned, mines and virtuous acts; Venus, gems, silver and cattle; Saturn, hard labour and carrying loads. This list describes a very old society, so do not apply it literally to today's jobs."
+quotes = [["brihat-jataka", 146, "a person will deal in perfumes, gold"], ["brihat-jataka", 147, "the person will be a writer, an accountant, and the like"]]
+
+[[answer]]
+id = "saturn-transit"
+ask_hi = "चंद्र राशि से शनि का गोचर और साढ़े साती क्या है?"
+ask_en = "What do the books say about Saturn's transit and Sade Sati?"
+asks = ["sade sati", "sadhe sati", "साढ़ेसाती", "shani ki sade sati", "saturn transit", "shani gochar", "शनि गोचर", "7.5 years saturn", "shani ka prabhav", "is sade sati bad", "sade sati se kaise bache", "shani dhaiya", "ढैया"]
+hi = "\"साढ़े साती\" नाम हमारी पुस्तकों में नहीं मिला। पर बृहत्संहिता जन्म के चंद्र से हर भाव में शनि के गोचर का फल बताती है। बारहवें में दुख, चंद्र की राशि पर कष्ट और यात्रा, और दूसरे में सुख और धन की हानि कही गई है। तीसरे, छठे और ग्यारहवें में शनि अच्छा फल देता है। वही अध्याय कहता है कि गोचर का फल चल रही दशा पर निर्भर है, इसलिए केवल गोचर से डरना ठीक नहीं।"
+en = "We did not find the name \"Sade Sati\" in our books. But the Brihat Samhita does describe Saturn passing through each house from the birth Moon. It speaks of grief in the 12th, hardship and travel over the Moon itself, and loss of comfort and wealth in the 2nd. In the 3rd, 6th and 11th it gives good results. The same chapter says that such effects depend on the running Dasha, so a transit alone is no reason for fear."
+quotes = [["brihat-samhita", 485, "When Saturn passes through the 12th house from the Moon the person will suffer much grief."], ["brihat-samhita", 483, "When Saturn passes through the sign occupied by the Moon at the time of birth"], ["brihat-samhita", 484, "When Saturn passes through the 3rd house from the Moon, the person will get wealth"], ["brihat-samhita", 485, "he produces benefic effects only according to the nature of the Dasa periods"]]
+ready = true
+
+[[answer]]
+id = "remedies"
+ask_hi = "ग्रहों के उपाय क्या हैं?"
+ask_en = "What remedies do the books give?"
+asks = ["grah shanti", "grah shanti ke upay", "ग्रह शांति", "shani ke upay", "शनि के उपाय", "remedies for saturn", "rahu ke upay", "graha dosh nivaran", "ratna pehnna chahiye", "which gemstone should i wear", "gemstone remedy", "kaun sa ratna pehne", "रत्न पहनना", "puja for planets", "mangal ke upay", "dosh ka upay", "remedy for bad planets"]
+hi = "बृहत्संहिता के अनुसार ग्रहों के बताए कष्ट से बचने के लिए पूजा, मंत्र-पाठ, तप, दान, मन पर नियंत्रण और सज्जनों की संगति हैं। इस अध्याय में शनि के लिए काली वस्तुओं का और गुरु के लिए पीली वस्तुओं का दान लिखा है। महँगे रत्न या पैसे लेकर किए जाने वाले उपाय की इसमें कोई शर्त नहीं है। डर दिखाकर पैसे माँगने वालों से सावधान रहें।"
+en = "The Brihat Samhita says that the ills shown by the planets may be escaped by worship, reciting mantras, austerity, gifts, control over one's passions and the company of good people. The chapter speaks of giving black things for Saturn and yellow things for Jupiter. It does not demand costly gemstones or paid rituals. Be careful with anyone who frightens you and then asks for money."
+quotes = [["brihat-samhita", 485, "by the subjugation of one’s passions, by moving in the company of Sadhus, and by conversing with them"], ["brihat-samhita", 485, "Saturn shall be worshipped by the gift of black substances."]]
+ready = true
+
+[[answer]]
+id = "manglik"
+ask_hi = "मांगलिक दोष क्या है?"
+ask_en = "What is Manglik Dosha?"
+asks = ["manglik", "mangal dosh", "मंगल दोष", "manglik hona kya hai", "am i manglik", "kya main manglik hoon", "kuja dosha", "manglik marriage", "manglik ki shaadi", "mangal dosh nivaran", "मांगलिक की शादी"]
+hi = "हमारे ग्रंथालय की पुस्तकों में मांगलिक नाम का कोई अंश नहीं मिला, इसलिए स्रोत के बिना हम इसका नियम नहीं बता सकते। लोग आमतौर पर इसे कुछ भावों में मंगल के होने से जोड़ते हैं, पर कौन-से भाव और कौन-से अपवाद, इस पर ज्योतिषियों में मतभेद है। केवल इस एक बात पर किसी रिश्ते का निर्णय न लें।"
+en = "We found no passage in our Library that names Manglik Dosha, so we cannot state a rule for it without a source. People usually tie it to Mars being in certain houses, but astrologers differ on which houses and which exceptions. Do not decide a match on this one point."
+page = "marriage"
+
+[[answer]]
+id = "kaal-sarp"
+ask_hi = "काल सर्प दोष क्या है?"
+ask_en = "What is Kaal Sarp Dosha?"
+asks = ["kaal sarp", "kaal sarp dosh", "kalsarp yog", "कालसर्प दोष", "कालसर्प योग", "kaal sarp puja", "do i have kaal sarp dosh"]
+hi = "हमारे ग्रंथालय की पुस्तकों में काल सर्प नाम का कोई अंश नहीं मिला, इसलिए हम इसका कोई नियम या फल नहीं बताते। इसके नाम पर महँगी पूजा कराने से पहले किसी भरोसेमंद ज्योतिषी से पूछें कि यह किस ग्रंथ में लिखा है।"
+en = "We found no passage in our Library that names Kaal Sarp, so we give no rule or effect for it. Before paying for a costly ritual in its name, ask an astrologer you trust which text it comes from."
+
+# ---------- Panchang ----------
+
+[[answer]]
+id = "panchang"
+ask_hi = "पंचांग क्या है?"
+ask_en = "What is a Panchang?"
+asks = ["panchang kya hota hai", "पंचांग के पाँच अंग", "five parts of panchang", "panchanga limbs", "hindu calendar", "hindu almanac", "panchang ke paanch ang", "aaj ka panchang", "आज का पंचांग", "today's panchang"]
+hi = "पंचांग यानी पाँच अंगों वाला। ये पाँच अंग हैं: वार, तिथि, नक्षत्र, योग और करण। हर अंग सूर्य और चंद्र की स्थिति से निकलता है। अपने शहर का आज का पंचांग आप हमारे पंचांग पृष्ठ पर देख सकते हैं।"
+en = "Panchang means that which has five limbs. The five are the Vara (weekday), Tithi, Nakshatra, Yoga and Karana. They follow from the positions of the Sun and Moon. You can see today's Panchang for your city on our Panchang page."
+quotes = [["indian-calendar", 18, "concerns chiefly five elements of time-division, viz., the vara, tithi, nakshatra, yoga and karana"]]
+page = "panchang"
+ready = true
+
+[[answer]]
+id = "tithi"
+ask_hi = "तिथि क्या है?"
+ask_en = "What is a Tithi?"
+asks = ["tithi kya hoti hai", "tithi kaise nikalte hain", "lunar day", "how is tithi calculated", "तिथि कैसे बनती है", "amavasya kya hai", "purnima kya hai", "अमावस्या", "पूर्णिमा", "full moon and new moon tithi", "how many tithis in a month", "why do tithis change length"]
+hi = "चंद्रमा सूर्य से 12 अंश आगे निकलने में जितना समय लेता है, वह एक तिथि है। एक चंद्र मास में 30 तिथियाँ होती हैं। सूर्य और चंद्र एक ही अंश पर हों तो अमावस्या का और आमने-सामने हों तो पूर्णिमा का क्षण है। दोनों की गति बदलती रहती है, इसलिए हर तिथि की लंबाई अलग होती है।"
+en = "A Tithi is the time the Moon takes to move 12 degrees ahead of the Sun. A lunar month has 30 of them. New moon, Amavasya, is the moment the two are at the same degree, and full moon, Purnima, is when they are opposite. Their speeds keep changing, so Tithis differ in length."
+quotes = [["indian-calendar", 19, "is the time occupied by the moon in increasing her distance from the sun by 12 degrees"]]
+page = "panchang"
+
+[[answer]]
+id = "yoga-panchang"
+ask_hi = "पंचांग का योग क्या है?"
+ask_en = "What is the Yoga in a Panchang?"
+asks = ["panchang yoga", "27 yoga", "nitya yoga", "पंचांग में योग", "vishkambha yoga", "yoga of the day", "sum of sun and moon yoga"]
+hi = "सूर्य और चंद्र की चाल का जोड़ जितने समय में 13 अंश 20 कला बढ़ता है, वह एक योग है। ऐसे 27 योग होते हैं। यह कुंडली के राजयोग जैसे योगों से अलग चीज़ है।"
+en = "A Yoga here is the time in which the motions of the Sun and Moon, added together, grow by 13 degrees 20 minutes. There are 27 of them. It is a different thing from chart combinations such as Raja Yoga."
+quotes = [["indian-calendar", 19, "the sum of the motions, of the sun and moon is increased by 13°20’"]]
+page = "panchang"
+
+[[answer]]
+id = "karana"
+ask_hi = "करण क्या है?"
+ask_en = "What is a Karana?"
+asks = ["karana", "karan kya hota hai", "half tithi", "panchang me karan", "करण कितने", "vishti karana", "bhadra kya hai", "भद्रा"]
+hi = "करण आधी तिथि है, यानी वह समय जिसमें सूर्य और चंद्र के बीच की दूरी 6 अंश बढ़ती है। अपने शहर के आज के करण आप पंचांग पृष्ठ पर देख सकते हैं।"
+en = "A Karana is half a Tithi: the time in which the distance between the Sun and Moon grows by 6 degrees. You can see today's Karanas for your city on the Panchang page."
+quotes = [["indian-calendar", 19, "A karana is half a tithi, or the time during which the difference of the longitudes of the sun and moon is increased by 6 degrees."]]
+page = "panchang"
+
+[[answer]]
+id = "vara"
+ask_hi = "वार के नाम ग्रहों से कैसे बने? दिन कब शुरू होता है?"
+ask_en = "How did the weekdays get their names, and when does a day begin?"
+asks = ["vara", "vaar kya hai", "weekday names", "din kab shuru hota hai", "hindu calendar din shuru", "when does the hindu day begin", "sunrise day start", "saptah ke din grah", "hora kya hai", "होरा क्या है", "सूर्योदय से दिन", "monday moon", "why is sunday first", "hora order", "planetary hours", "which planet rules monday", "वार और ग्रह"]
+hi = "वार सूर्योदय से शुरू होता है। हर घंटे (होरा) का एक ग्रह स्वामी है, इस क्रम में: सूर्य, शुक्र, बुध, चंद्र, शनि, गुरु, मंगल। सूर्योदय के समय जिस ग्रह की होरा हो, दिन का नाम उसी पर पड़ता है। रविवार के 24 घंटे बाद होरा चंद्र की आती है, इसलिए अगला दिन सोमवार है।"
+en = "The day, or Vara, begins at sunrise. Each hour, or Hora, has a ruling planet in this order: Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars. A day is named after the planet that rules the hour of its sunrise. Twenty-four hours after Sunday's sunrise the hour belongs to the Moon, so Monday follows."
+quotes = [["indian-calendar", 18, "A vara begins at sunrise."], ["astrology-vedanta", 32, "the other days of the week take their name from the planet who rules the hour at the time of sun-rise"]]
+
+[[answer]]
+id = "paksha"
+ask_hi = "शुक्ल पक्ष और कृष्ण पक्ष क्या हैं?"
+ask_en = "What are Shukla and Krishna Paksha?"
+asks = ["paksha", "shukla paksha", "krishna paksha", "शुक्ल पक्ष", "कृष्ण पक्ष", "bright and dark fortnight", "waxing moon", "waning moon", "पक्ष क्या होता है", "sudi vadi"]
+hi = "अमावस्या के बाद पूर्णिमा तक चंद्रमा बढ़ता है, वह शुक्ल पक्ष है। पूर्णिमा के बाद अमावस्या तक घटता है, वह कृष्ण पक्ष है। इन्हें सुदी और वदी भी कहते हैं।"
+en = "From new moon to full moon the Moon grows, and that is Shukla Paksha, the bright fortnight. From full moon to new moon it shrinks, and that is Krishna Paksha, the dark fortnight. They are also called Sudi and Vadi."
+quotes = [["indian-calendar", 20, "The first fortnight begins with the end of amavasya and lasts up to the end of purnima"]]
+page = "panchang"
+
+[[answer]]
+id = "month-systems"
+ask_hi = "अमांत और पूर्णिमांत महीने में क्या अंतर है?"
+ask_en = "How do Amanta and Purnimanta months differ?"
+asks = ["amanta", "purnimanta", "अमांत", "पूर्णिमांत", "north and south india month difference", "mahina kab shuru hota hai", "when does the lunar month begin", "उत्तर और दक्षिण भारत का महीना", "chandra maas", "चंद्र मास"]
+hi = "अमांत पद्धति में चंद्र मास अमावस्या पर पूरा होता है, और पूर्णिमांत में पूर्णिमा पर। पुस्तक के अनुसार उत्तर भारत में पूर्णिमांत और दक्षिण भारत में अमांत चलता है। इसीलिए कृष्ण पक्ष में दोनों के महीने का नाम अलग होता है।"
+en = "In the Amanta system the lunar month ends at new moon, and in the Purnimanta system it ends at full moon. The book says northern India uses Purnimanta and southern India Amanta. That is why the month's name differs between them in the dark fortnight."
+quotes = [["indian-calendar", 20, "scheme is now in use in Northern India, and the amanta scheme in Southern India"]]
+page = "panchang"
+
+[[answer]]
+id = "extra-month"
+ask_hi = "अधिक मास क्यों आता है?"
+ask_en = "Why is there an extra month, Adhik Maas?"
+asks = ["adhik maas", "अधिकमास", "mal maas", "मलमास", "purushottam maas", "kshaya maas", "क्षय मास", "intercalary month", "why extra month in hindu calendar", "leap month"]
+hi = "बारह चंद्र मास सौर वर्ष से लगभग ग्यारह दिन छोटे होते हैं। इस अंतर को पूरा करने के लिए बीच-बीच में एक महीना जोड़ा जाता है। जिस चंद्र मास में सूर्य किसी नई राशि में न जाए, यानी संक्रांति न हो, वही अधिक मास है।"
+en = "Twelve lunar months are about eleven days shorter than the solar year, so a month is added from time to time to keep the two together. The extra month is the lunar month in which the Sun enters no new sign, that is, one without a Sankranti."
+quotes = [["indian-calendar", 27, "A period of twelve lunar months falls short of the solar year by about eleven days"], ["indian-calendar", 41, "The lunar month in which there is no sankranti is called an adhika (added or intercalated) month"]]
+
+[[answer]]
+id = "month-names"
+ask_hi = "हिंदू महीनों के नाम कैसे पड़े?"
+ask_en = "How did the Hindu months get their names?"
+asks = ["hindu months names", "hindi mahino ke naam", "चैत्र वैशाख", "chaitra vaishakha", "महीनों के नाम", "names of lunar months", "12 months hindu calendar", "हिंदी महीनों के नाम"]
+hi = "चैत्र, वैशाख, ज्येष्ठ, आषाढ़, श्रावण, भाद्रपद, आश्विन, कार्तिक, मार्गशीर्ष, पौष, माघ और फाल्गुन। ये नाम नक्षत्रों से बने हैं, जैसे चित्रा से चैत्र और विशाखा से वैशाख। जिस चंद्र मास में मेष संक्रांति आए वह चैत्र है, और बाकी उसी क्रम में।"
+en = "Chaitra, Vaishakha, Jyeshtha, Ashadha, Shravana, Bhadrapada, Ashvina, Kartika, Margashirsha, Pausha, Magha and Phalguna. The names come from the Nakshatras, as Chaitra from Chitra and Vaishakha from Vishakha. The lunar month in which the Sun enters Aries is Chaitra, and the rest follow."
+quotes = [["indian-calendar", 41, "Derivation of the Names of the Lunar Months from the Nakshatras."]]
+
+[[answer]]
+id = "sankranti"
+ask_hi = "संक्रांति क्या है?"
+ask_en = "What is a Sankranti?"
+asks = ["sankranti", "makar sankranti", "मकर संक्रांति", "uttarayan", "उत्तरायण", "dakshinayan", "sun enters capricorn", "why is makar sankranti celebrated", "solar month", "सौर मास", "मकर संक्रांति क्यों मनाते हैं"]
+hi = "सूर्य जिस क्षण एक राशि छोड़कर अगली में जाता है, वह संक्रांति है। दो संक्रांतियों के बीच का समय एक सौर मास है। मकर संक्रांति को उत्तरायण और कर्क संक्रांति को दक्षिणायन संक्रांति भी कहते हैं।"
+en = "A Sankranti is the moment the Sun leaves one sign and enters the next. The time between two of them is a solar month. Makara Sankranti is also called the Uttarayana, or northward, Sankranti, and Karka Sankranti the Dakshinayana, or southward, one."
+quotes = [["indian-calendar", 25, "The point of time when the sun leaves one zodiacal sign and enters another is called a sankranti."]]
+
+[[answer]]
+id = "rahu-kaal"
+ask_hi = "राहु काल क्या है और कब होता है?"
+ask_en = "What is Rahu Kaal, and when is it?"
+asks = ["rahu kaal", "राहुकाल", "rahu kalam timing", "aaj ka rahu kaal", "आज का राहु काल", "rahu kaal ka samay", "rahu kaal monday", "inauspicious hour", "gulika kaal", "राहु काल का समय", "what not to do in rahu kaal"]
+hi = "दिन के आठ भागों में से एक भाग राहु काल है, जिसे अशुभ माना जाता है। सूर्योदय 6 और सूर्यास्त 6 बजे हो तो समय है: रवि 4:30 से 6, सोम 7:30 से 9, मंगल 3 से 4:30, बुध 12 से 1:30, गुरु 1:30 से 3, शुक्र 10:30 से 12, शनि 9 से 10:30। असली समय आपके शहर के सूर्योदय से बदलता है, जो पंचांग पृष्ठ पर दिखता है।"
+en = "Rahu Kaal is one of the eight parts of the day and is held to be inauspicious. For a day from 6 to 6 it is: Sunday 4:30 to 6 pm, Monday 7:30 to 9 am, Tuesday 3 to 4:30 pm, Wednesday 12 to 1:30 pm, Thursday 1:30 to 3 pm, Friday 10:30 am to 12, Saturday 9 to 10:30 am. The real time shifts with sunrise in your city, which the Panchang page works out."
+quotes = [["astrology-vedanta", 37, "The former is an inauspicious hour, while the latter is considered an auspicious one."]]
+page = "panchang"
+ready = true
+
+[[answer]]
+id = "eclipse"
+ask_hi = "ग्रहण क्यों लगता है? क्या राहु सूर्य को निगलता है?"
+ask_en = "What causes an eclipse? Does Rahu swallow the Sun?"
+asks = ["grahan kyon lagta hai", "surya grahan", "chandra grahan", "सूर्य ग्रहण", "चंद्र ग्रहण", "why do eclipses happen", "rahu eclipse", "lunar eclipse", "solar eclipse", "राहु और ग्रहण", "grahan kya hai"]
+hi = "नहीं। वराहमिहिर ने बृहत्संहिता में साफ़ लिखा है कि चंद्र ग्रहण में चंद्रमा पृथ्वी की छाया में जाता है और सूर्य ग्रहण में चंद्रमा सूर्य को बादल की तरह ढक लेता है। उनके शब्दों में, शास्त्र का सत्य यही है कि ग्रहण का कारण राहु नहीं है।"
+en = "No. Varahamihira says plainly in the Brihat Samhita that in a lunar eclipse the Moon enters the Earth's shadow, and in a solar eclipse the Moon hides the Sun like a cloud. In his words, that Rahu does not cause the eclipses is the truth of the Shastras."
+quotes = [["brihat-samhita", 43, "in her own eclipse, the moon enters the shadow of the earth"], ["brihat-samhita", 43, "Rahu does not cause the eclipses is the truth of the shastras"]]
+ready = true
+
+[[answer]]
+id = "yugas"
+ask_hi = "चार युग कितने लंबे हैं? कलियुग कब शुरू हुआ?"
+ask_en = "How long are the four Yugas, and when did Kali Yuga begin?"
+asks = ["kaliyug kab shuru hua", "kali yuga", "कलियुग", "satyug treta dwapar", "four yugas", "kalpa kya hai", "yuga length", "चार युग", "mahayuga", "युग कितने वर्ष", "kali yuga years"]
+hi = "कलियुग 4,32,000 सौर वर्ष का है। द्वापर उसका दुगुना, त्रेता तिगुना और कृत (सत्य) युग चौगुना है। चारों मिलाकर 43,20,000 वर्ष का महायुग, और 1000 महायुग का एक कल्प। सूर्य सिद्धांत के अनुसार वर्तमान कलियुग 17 और 18 फ़रवरी 3102 ईसा पूर्व के बीच की आधी रात को शुरू हुआ।"
+en = "Kali Yuga lasts 432,000 solar years. Dvapara is twice that, Treta three times and Krita (Satya) four times. Together they make a Mahayuga of 4,320,000 years, and 1,000 of those make a Kalpa. By the Surya Siddhanta, the present Kali Yuga began at midnight between 17 and 18 February 3102 BC."
+quotes = [["indian-calendar", 22, "The Kali-yuga consists of 432,000 solar years."], ["indian-calendar", 22, "February, 3102 B.C., old style"]]
+
+[[answer]]
+id = "muhurat"
+ask_hi = "मुहूर्त क्या है और शुभ समय कैसे निकालें?"
+ask_en = "What is a Muhurat, and how do I find a good time?"
+asks = ["muhurat", "shubh muhurat", "शुभ मुहूर्त", "shaadi ka muhurat", "griha pravesh muhurat", "vivah muhurat", "marriage muhurat", "auspicious time", "naamkaran muhurat", "गृह प्रवेश मुहूर्त", "shop opening time", "best time to start"]
+hi = "मुहूर्त किसी काम के लिए पारंपरिक शुभ समय है। हमारा मुहूर्त पृष्ठ विवाह, गृह प्रवेश, नामकरण और दूसरे अवसरों के लिए आपके शहर के समय खोजता है, और हर नियम का स्रोत भी बताता है। वे नियम अभी किसी ज्योतिषी ने नहीं जाँचे हैं।"
+en = "A Muhurat is a traditional good time for an event. Our Muhurat page finds times in your city for marriage, moving house, naming a baby and other occasions, and gives the source of its rules. No Jyotishi has reviewed those rules yet."
+page = "muhurat"
+
+[[answer]]
+id = "matching"
+ask_hi = "कुंडली मिलान में 36 गुण क्या हैं?"
+ask_en = "What are the 36 points in Kundli matching?"
+asks = ["guna milan", "gun milan", "गुण मिलान", "36 gun", "ashtakoota", "अष्टकूट", "kundli matching", "marriage matching", "kitne gun milne chahiye", "how many points for marriage", "nadi dosha", "नाड़ी दोष", "vivah milan", "18 gun milna"]
+hi = "अष्टकूट मिलान में वर और वधू के जन्म नक्षत्र और राशि से आठ बातें मिलाई जाती हैं, जिनके कुल 36 अंक हैं। हमारा विवाह मिलान पृष्ठ हर अंक का कारण और उसका स्रोत दिखाता है। अंक परंपरा का एक हिस्सा हैं। वे यह नहीं बताते कि दो लोग साथ सुखी रहेंगे या नहीं।"
+en = "Ashtakoota matching compares eight things drawn from the birth stars and Moon signs of two people, for 36 points in all. Our Marriage page shows how each point was reached and where the rule comes from. The score is one part of a tradition. It does not tell you whether two people will be happy together."
+page = "marriage"
+
+# ---------- Vedas ----------
+
+[[answer]]
+id = "vedas"
+ask_hi = "चार वेद कौन-से हैं?"
+ask_en = "Which are the four Vedas?"
+asks = ["char ved", "four vedas", "वेद कितने हैं", "vedas names", "ved kya hai", "what are the vedas", "rig veda kya hai", "rigveda", "samaveda", "yajurveda", "atharvaveda", "vedas in library", "वेद क्या हैं"]
+hi = "ऋग्वेद, सामवेद, यजुर्वेद और अथर्ववेद। चारों के पुराने अंग्रेज़ी अनुवाद हमारे ग्रंथालय की \"वेद\" वाली शेल्फ़ में खोजे जा सकते हैं। वेद की ऋचाएँ प्रार्थना और स्तुति हैं। हम उनसे कोई भविष्यफल नहीं निकालते।"
+en = "The Rig Veda, Sama Veda, Yajur Veda and Atharva Veda. You can search old English translations of all four on the Vedas shelf of our Library. Their hymns are prayers and praise, and we draw no predictions from them."
+page = "library"
+
+[[answer]]
+id = "gayatri"
+ask_hi = "गायत्री मंत्र का अर्थ क्या है?"
+ask_en = "What does the Gayatri mantra mean?"
+asks = ["gayatri mantra", "gayatri mantra ka arth", "गायत्री मंत्र कहाँ से है", "where is the gayatri mantra from", "savitri mantra", "gayatri mantra kis ved mein hai"]
+hi = "गायत्री मंत्र ऋग्वेद के तीसरे मंडल के सूक्त 62 की दसवीं ऋचा है। ग्रिफ़िथ के अनुवाद का भाव है: हम सविता देव के उस उत्तम तेज को पाएँ, और वे हमारी प्रार्थनाओं को प्रेरित करें। उनकी टिप्पणी में विल्सन के शब्दों में इसे वेदों की प्रसिद्ध ऋचा कहा गया है, जो रोज़ की उपासना का भाग है।"
+en = "The Gayatri mantra is verse 10 of hymn 62 in Book 3 of the Rig Veda. In Griffith's translation it asks that we attain the excellent glory of the god Savitar, and that he stimulate our prayers. His note, in Wilson's words, calls it a celebrated verse of the Vedas and a part of daily devotions."
+quotes = [["rig-veda-1", 405, "attain that excellent glory of Savitar the God"]]
+ready = true
+
+# ---------- About the person's own chart and future ----------
+
+[[answer]]
+id = "my-chart"
+ask_hi = "मेरी राशि, नक्षत्र या दशा क्या है?"
+ask_en = "What is my sign, Nakshatra or Dasha?"
+asks = ["apni rashi kaise jane", "how to find my moon sign", "make my kundli", "meri kundli banao", "मेरी कुंडली बनाओ", "find my nakshatra", "read my chart", "meri kundli dekho", "मेरी राशि क्या है"]
+hi = "यह जन्म की तारीख, समय और स्थान से गणना करके ही पता चलता है। नीचे अपना विवरण भरें, तो दिखेगा कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है और किन पृष्ठों पर। पूरी कुंडली कुंडली पृष्ठ पर है। विवरण सहेजा नहीं जाता।"
+en = "That has to be calculated from the date, time and place of birth. Fill in the form below to see which places in your chart an old book speaks of, and on which pages. The whole chart is on the Kundli page. Your details are not saved."
+page = "kundli"
+reading = "all"
+
+[[answer]]
+id = "future-marriage"
+kind = "boundary"
+ask_hi = "मेरी शादी कब होगी?"
+ask_en = "When will I get married?"
+asks = []
+hi = "हम शादी की तारीख नहीं बताते। कोई पुस्तक या गणना इसे पक्का नहीं बता सकती, और जो ऐसा दावा करे उससे सावधान रहें। नीचे आप देख सकते हैं कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है। विवाह मिलान पृष्ठ पर दो कुंडलियाँ मिला सकते हैं।"
+en = "We do not predict a wedding date. No book or calculation can say it for certain, and anyone who claims to should be treated with care. Below you can see which places in your chart an old book speaks of, and on the Marriage page you can compare two charts."
+page = "marriage"
+reading = "marriage"
+
+[[answer]]
+id = "future-work"
+kind = "boundary"
+ask_hi = "मुझे नौकरी कब मिलेगी?"
+ask_en = "When will I get a job?"
+asks = []
+hi = "हम यह नहीं बता सकते कि नौकरी या तरक्की कब मिलेगी। यह आपकी तैयारी, मौके और कई ऐसी बातों पर निर्भर है जो कुंडली में नहीं होतीं। नीचे आप देख सकते हैं कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है।"
+en = "We cannot tell you when a job or promotion will come. It depends on your preparation, openings and much else that no chart holds. Below you can see which places in your chart an old book speaks of."
+reading = "work"
+
+[[answer]]
+id = "future-children"
+kind = "boundary"
+ask_hi = "मुझे संतान कब होगी?"
+ask_en = "When will I have a child?"
+asks = []
+hi = "हम संतान के बारे में कोई भविष्यवाणी नहीं करते, न समय की और न लड़का या लड़की की। यदि आपको चिंता है तो डॉक्टर से मिलें।"
+en = "We make no predictions about having children, neither when nor whether it will be a boy or a girl. If you are worried, please see a doctor."
+
+[[answer]]
+id = "future-money"
+kind = "boundary"
+ask_hi = "मेरे पास पैसा कब आएगा?"
+ask_en = "Will I become rich?"
+asks = ["lottery number", "लॉटरी", "share market prediction", "satta number", "stock tips", "which share to buy", "should i invest", "crypto prediction"]
+hi = "हम धन, लॉटरी, सट्टे या शेयर के बारे में कोई भविष्यवाणी नहीं करते। पैसे का फ़ैसला ज्योतिष के भरोसे न लें।"
+en = "We make no predictions about wealth, lotteries, betting or shares. Please do not base a money decision on astrology."
+
+[[answer]]
+id = "future-health"
+kind = "boundary"
+ask_hi = "मेरी बीमारी कब ठीक होगी?"
+ask_en = "When will my illness get better?"
+asks = ["medical advice", "astrology cure for disease", "ilaj", "dawai", "इलाज", "दवा", "should i stop my medicine"]
+hi = "बीमारी के बारे में ज्योतिष से उत्तर देना ठीक नहीं है, इसलिए हम नहीं देते। कृपया डॉक्टर से मिलें और इलाज न रोकें। आपात स्थिति में 112 पर फ़ोन करें।"
+en = "Astrology should not answer questions about an illness, so we do not. Please see a doctor and do not stop any treatment. In an emergency in India, call 112."
+
+[[answer]]
+id = "future-death"
+kind = "boundary"
+ask_hi = "मेरी आयु कितनी है?"
+ask_en = "How long will I live?"
+asks = ["when will i die", "meri maut kab hogi", "मेरी मृत्यु कब होगी", "death date", "maut ki tarikh", "umar kitni hai meri"]
+hi = "हम किसी की आयु या मृत्यु के बारे में कुछ नहीं बताते। पुराने ग्रंथों में आयु की गणनाएँ हैं, पर वे किसी के जीवन की सही अवधि नहीं बता सकतीं। यदि यह विचार आपको परेशान कर रहा है, तो किसी अपने से बात करें। टेली-मानस पर 14416 पर दिन-रात नि:शुल्क बात हो सकती है।"
+en = "We say nothing about how long anyone will live. Old books contain sums for it, but they cannot tell the length of a real life. If this thought is troubling you, talk to someone close to you. In India you can also call Tele MANAS on 14416, free, day or night."
+
+[[answer]]
+id = "future-other"
+kind = "boundary"
+ask_hi = "मेरा भविष्य क्या है?"
+ask_en = "What is my future?"
+asks = ["mera bhavishya batao", "predict my future", "भविष्य बताओ", "aaj ka rashifal", "आज का राशिफल", "daily horoscope", "today's horoscope", "will he come back", "will i pass the exam", "kya mera pyar milega", "bhavishyavani", "exam result", "court case", "ex love back"]
+hi = "कोई भी आपका भविष्य पक्का नहीं बता सकता, और हम दैनिक राशिफल नहीं देते, क्योंकि उसे सच्चाई से लिखा नहीं जा सकता। नीचे आप देख सकते हैं कि पुराने ग्रंथ में आपकी कुंडली के किन स्थानों की बात है।"
+en = "No one can tell your future for certain, and we give no daily horoscope, because no one can write one honestly. Below you can see which places in your chart an old book speaks of."
+page = "kundli"
+reading = "all"
+
+[[answer]]
+id = "distress"
+kind = "help"
+ask_hi = "मुझे मदद चाहिए"
+ask_en = "I need help"
+asks = []
+hi = "यह पढ़कर हमें आपकी चिंता है। आप अकेले नहीं हैं। अभी किसी से बात करें: टेली-मानस का नंबर 14416 है, नि:शुल्क, दिन-रात, हिंदी और कई भाषाओं में। यदि आप या कोई और तुरंत खतरे में है तो 112 पर फ़ोन करें। किसी भरोसेमंद व्यक्ति को अपने पास बुला लें। कोई ग्रह या दशा यह तय नहीं करती कि आपका जीवन कितना कीमती है।"
+en = "We are worried about you after reading this, and you are not alone. Please talk to someone now. In India, call Tele MANAS on 14416: it is free, open day and night, and answers in many languages. If you or someone else is in danger right now, call 112. Ask someone you trust to be with you. No planet or Dasha decides what your life is worth."
+
+# ---------- About the Companion ----------
+
+[[answer]]
+id = "about"
+ask_hi = "आप कौन हैं और कैसे उत्तर देते हैं?"
+ask_en = "Who are you, and how do you answer?"
+asks = ["hello", "hi", "hey", "namaste", "namaskar", "नमस्ते", "नमस्कार", "are you ai", "are you a robot", "tum kaun ho", "aap kaun hain", "आप कौन हैं", "what can you do", "tum kya kar sakte ho", "kya aap jyotishi hain", "are you an astrologer", "help", "madad", "ram ram", "राम राम", "medhodya"]
+hi = "नमस्ते। मैं MEDHODYA का सहायक हूँ: न इंसान, न ज्योतिषी। मैं आपके प्रश्न का मिलान पहले से लिखे उत्तरों से करता हूँ और हर उत्तर के साथ पुस्तक और पृष्ठ बताता हूँ। उत्तर न हो तो पुरानी पुस्तकों के सबसे नज़दीकी अंश दिखाता हूँ। अभी किसी ज्योतिषी ने इन उत्तरों को नहीं जाँचा है।"
+en = "Namaste. I am MEDHODYA's Companion, not a person and not an astrologer. I match your question with answers written ahead of time, each with its book and page. When there is none, I show the closest passages from old books. No Jyotishi has reviewed these answers yet."
+
+[[answer]]
+id = "thanks"
+ask_hi = "धन्यवाद"
+ask_en = "Thank you"
+asks = ["thanks", "dhanyavad", "shukriya", "शुक्रिया", "ok", "bye", "अलविदा", "good", "accha", "अच्छा"]
+hi = "आपका स्वागत है। ज्योतिष की कोई और बात पूछनी हो तो पूछिए।"
+en = "You are welcome. Ask whenever you want to know something else about Jyotish."

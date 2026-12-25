@@ -44,6 +44,9 @@ for (const lang of ["hi", "en"] as const) {
           typeof value === "number" ? t.place.replace("{count}", String(value)) : koota.name === "graha_maitri" ? k.planets[value] : t.values[value],
         );
     }
+    for (const person of ["bride", "groom"])
+      await expect(page.getByRole("heading", { name: messages[lang].readings.marriage[person], exact: true })).toBeVisible();
+    await expect(page.locator("[data-readings=ready]")).toHaveCount(2);
     await expect(page.getByText(t.care)).toBeVisible();
     await accessible(page);
     expect(page.url()).not.toMatch(/199/);

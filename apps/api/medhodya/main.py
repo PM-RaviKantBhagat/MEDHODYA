@@ -7,7 +7,20 @@ from fastapi.middleware.gzip import GZipMiddleware
 
 from medhodya import db, errors, logs
 from medhodya.config import get_settings
-from medhodya.routes import career, charts, health, life_journey, matching, me, muhurat, panchang, places
+from medhodya.routes import (
+    career,
+    charts,
+    companion,
+    health,
+    library,
+    life_journey,
+    matching,
+    me,
+    muhurat,
+    panchang,
+    places,
+    readings,
+)
 from medhodya.version import VERSION
 
 
@@ -36,9 +49,12 @@ def create_app() -> FastAPI:
         charts.router,
         career.router,
         life_journey.router,
+        readings.router,
         panchang.router,
         matching.router,
         muhurat.router,
+        library.router,
+        companion.router,
     ):
         app.include_router(router, prefix="/api/v1")
     errors.install(app)

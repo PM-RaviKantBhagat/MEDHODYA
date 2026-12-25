@@ -6,13 +6,14 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
 from importlib.metadata import version
 
-from medhodya_engine import zodiac
+from medhodya_engine import astronomy, zodiac
 from medhodya_engine.ashtakavarga import Ashtakavarga, ashtakavarga
 from medhodya_engine.astronomy import EPHEMERIS_VERSION, PLANETS, Array, observe
 from medhodya_engine.birth import BirthInput, resolve
 from medhodya_engine.career import Career, career
 from medhodya_engine.conventions import Conventions, load_conventions
 from medhodya_engine.dasha import Dasha, vimshottari
+from medhodya_engine.readings import Readings, hidden, readings
 from medhodya_engine.shadbala import Shadbala, shadbala
 from medhodya_engine.yogas import SEVEN, Signs, Yogas, yogas
 
@@ -65,6 +66,7 @@ class Chart:
     shadbala: (
         Shadbala | None
     )  # None when the birth time is unknown, or with settings from before the Panchang
+    readings: Readings  # without a birth time, those that need no houses
     warnings: tuple[str, ...]
 
     def houses(self) -> dict[int, int]:
@@ -168,6 +170,16 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
             certain=moment.earliest == moment.latest,
         )
         work = career([(s, {p: d9[p][i] for p in SEVEN}) for i, s in enumerate(span)])
+    lost = hidden(
+        astronomy.times(moments[:1]).tt, {p: float(sky.speeds[p][0]) for p in SEVEN}, birth.latitude
+    )
+    passages = readings(
+        [
+            (r["sign"] if known_time else None, {p: float(sky.longitudes[p][i]) for p in PLANETS})
+            for i, r in enumerate(rising)
+        ],
+        lost,
+    )
     return Chart(
         engine_version=ENGINE_VERSION,
         ephemeris_version=EPHEMERIS_VERSION,
@@ -188,5 +200,6 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
         career=work,
         ashtakavarga=points,
         shadbala=strengths,
+        readings=passages,
         warnings=moment.warnings,
     )
