@@ -1,0 +1,35 @@
+{
+  "manifest_version": "2026-12-25.1",
+  "origin": "User-provided Book list.xlsx, Best books first sheet",
+  "policy": {
+    "all_rights_status": "unverified",
+    "all_ingestion_status": "not_ingested",
+    "production_eligible": false,
+    "rule_gate": "rights-cleared edition and passage, exact citation, reviewer approval, regression tests",
+    "initial_tradition": "Parashari",
+    "separate_traditions": ["Jaimini", "KP", "Nadi", "Lal Kitab"],
+    "model_training": "Retrieval and approved deterministic rules only; foundation-model weights are not changed."
+  },
+  "priority_sources": [
+    {"id":"booklist-001","title":"Brihat Jataka, English translation by N. Chidambaram Iyer","year":1885,"language":"English","workbook_flag":"Low risk","ocr_claim":"Good","url":"https://archive.org/details/brihatjatakavar00iyergoog","tradition":"classical Jyotisha; classify rule by rule"},
+    {"id":"booklist-002","title":"Brihat Jataka, Iyer translation, later edition","year":1905,"language":"Sanskrit / Hindi","workbook_flag":"Low risk","ocr_claim":"Rough, proofread","url":"https://archive.org/details/brihatjataka00varaiala","tradition":"classical Jyotisha; classify rule by rule"},
+    {"id":"booklist-003","title":"Brihat Jataka, English translation by B. Suryanarain Row","year":1919,"language":"English","workbook_flag":"Probably fine","ocr_claim":"Unusable, redo OCR","url":"https://archive.org/details/in.ernet.dli.2015.406251","tradition":"classical Jyotisha; classify rule by rule"},
+    {"id":"booklist-004","title":"Brihat Samhita, English translation by N. Chidambaram Iyer","year":1884,"language":"English","workbook_flag":"Low risk","ocr_claim":"Good","url":"https://archive.org/details/dli.csl.4675","tradition":"mundane and other topics; not default natal rules"},
+    {"id":"booklist-005","title":"Brihat Samhita, translation by V. Subrahmanya Sastri","year":1946,"language":"English","workbook_flag":"Check first","ocr_claim":"Good","url":"https://archive.org/details/in.ernet.dli.2015.102832","tradition":"mundane and other topics; rights review required"},
+    {"id":"booklist-006","title":"Saravali of Kalyana Varma, Sanskrit edition","year":1907,"language":"Sanskrit","workbook_flag":"Probably fine","ocr_claim":"Unusable, redo OCR","url":"https://archive.org/details/saravali00kalyuoft","tradition":"classical Jyotisha; rule-level school mapping required"},
+    {"id":"booklist-007","title":"Saravali, 1928 Sanskrit edition","year":1928,"language":"Sanskrit","workbook_flag":"Probably fine","ocr_claim":"Unusable, redo OCR","url":"https://archive.org/details/dli.csl.7888","tradition":"classical Jyotisha; rule-level school mapping required"},
+    {"id":"booklist-008","title":"Phaladeepika, translation by V. Subrahmanya Sastri","year":1937,"language":"English","workbook_flag":"Check first","ocr_claim":"Good","url":"https://archive.org/details/in.ernet.dli.2015.92117","tradition":"classical Jyotisha; rights review required"},
+    {"id":"booklist-009","title":"Jataka Parijata, translation by V. Subrahmanya Sastri","year":1932,"language":"English","workbook_flag":"Check first","ocr_claim":"Good","url":"https://archive.org/details/JatakaParijata1932","tradition":"classical Jyotisha; rights review required"},
+    {"id":"booklist-010","title":"Jataka Parijata, Sanskrit edition","year":1922,"language":"Sanskrit","workbook_flag":"Probably fine","ocr_claim":"Unusable, redo OCR","url":"https://archive.org/details/in.ernet.dli.2015.312156","tradition":"classical Jyotisha; edition and rights review required"},
+    {"id":"booklist-011","title":"Jataka Chandrika, translation by B. Suryanarain Row","year":1900,"language":"English","workbook_flag":"Low risk","ocr_claim":"Unusable, redo OCR","url":"https://archive.org/details/jatakachandrikachundrikavenkateshapanditamoonlighttoastrologysuryanarainrowb.1900_202003_581_J","tradition":"Parashari-related candidate; verify text and edition"},
+    {"id":"booklist-012","title":"Laghu Parashari, commentary by Ram Yatna Ojha","year":1926,"language":"Sanskrit / Hindi","workbook_flag":"Probably fine","ocr_claim":"Rough, proofread","url":"https://archive.org/details/Rtjy_laghu-parashari-with-commentary-of-ram-yatna-ojha-1926-varanasi-jangamwadi-math-collection","tradition":"Parashari-related candidate; commentary must be distinguished from root text"},
+    {"id":"booklist-013","title":"Jaimini Sutras, translation by B. Suryanarain Rao","year":1949,"language":"English","workbook_flag":"Check first","ocr_claim":"Unusable, redo OCR","url":"https://archive.org/details/in.ernet.dli.2015.486584","tradition":"Jaimini; isolated from Parashari"},
+    {"id":"booklist-014","title":"Jatakabharanam","year":1935,"language":"Sanskrit / Hindi","workbook_flag":"Check first","ocr_claim":"Rough, proofread","url":"https://archive.org/details/in.ernet.dli.2015.407324","tradition":"classical Jyotisha; identify school before rule extraction"},
+    {"id":"booklist-015","title":"Jataka Tattva, translation by V. Subrahmanya Sastri","year":1941,"language":"English","workbook_flag":"Check first","ocr_claim":"Good","url":"https://archive.org/details/MahadevasJatakaTatva1941EditionByVSubrahmanyaSastri","tradition":"classical Jyotisha; rights review required"},
+    {"id":"booklist-016","title":"Horasara of Prithuyasas, translation by V. Subrahmanya Sastri","language":"English","workbook_flag":"Check first","ocr_claim":"Good","url":"https://archive.org/details/horasara-of-prithuyasas-by-v.-subrahmanya-sastri","tradition":"classical Jyotisha; rights review required"},
+    {"id":"booklist-017","title":"Manasagari and Vivaha Vrindavan","year":1887,"language":"Sanskrit","workbook_flag":"Low risk","ocr_claim":"Rough, proofread","url":"https://archive.org/details/ManasagariAndVivahaVrindavanWithTika1887KRI48PrabhakarPress","tradition":"marriage/muhurta candidate; verify scope and school"},
+    {"id":"booklist-018","title":"Bhrigu Samhita Yogavali","year":1910,"language":"Sanskrit","workbook_flag":"Probably fine","ocr_claim":"Rough, proofread","url":"https://archive.org/details/Bhrigu_Samhita_Yogavali_-_Nandalal_Sastri_1910_Khemraj","tradition":"Bhrigu; isolated from Parashari"},
+    {"id":"booklist-019","title":"Krishneeyam","language":"Sanskrit","workbook_flag":"Check first","ocr_claim":"Check source","url":"https://archive.org/details/Krishneeyam","tradition":"school and edition unverified"}
+  ],
+  "status_note": "These 19 are the initial priority queue transcribed from the workbook's Core Jyotish rows, not a claim that all are Parashari or legally cleared. The workbook contains 63 shortlisted records overall; the remaining 44 stay in the source workbook pending staged classification."
+}
