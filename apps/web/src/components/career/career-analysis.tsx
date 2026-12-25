@@ -23,6 +23,7 @@ type Report = {
   interpretation_status: string;
   interpretation_message: string;
   limitations: string[];
+  forecasts: { years: number; explanation: string; status: string; periods: { level: string; lord: string; start: string; end: string }[] }[];
 };
 
 const signsEn = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
@@ -113,6 +114,19 @@ export function CareerAnalysis() {
         </button>
       </form>
       {report && <section aria-live="polite" className="flex flex-col gap-6">
+        <div className="rounded-2xl border border-line p-5">
+          <h2 className="text-xl font-semibold">{hi ? "आने वाले 5 और 10 साल: दशा समयरेखा" : "Your next 5 and 10 years: Dasha timeline"}</h2>
+          <p className="mt-2 text-sm text-muted-foreground">{hi ? "यह गणना की गई विंशोत्तरी दशा-अवधियों की समयरेखा है, करियर की गारंटीकृत भविष्यवाणी नहीं।" : "This is a timeline of calculated Vimshottari periods, not a guaranteed career prediction."}</p>
+          {report.forecasts.map(h => <div key={h.years} className="mt-4 rounded-xl bg-raised p-4">
+            <h3 className="font-semibold">{hi ? "अगले" : "Next"} {h.years} {hi ? "वर्ष" : "years"}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{hi ? "इन अवधियों का करियर अर्थ अभी विशेषज्ञ समीक्षा की प्रतीक्षा में है।" : h.explanation}</p>
+            <ol className="mt-3 space-y-2">{h.periods.map((p, i) => <li key={p.level + p.lord + p.start + i} className="border-t border-line pt-2">
+              <span className="font-medium capitalize">{p.lord} · {hi ? (p.level === "Mahadasha" ? "महादशा" : p.level === "Antardasha" ? "अंतर्दशा" : "प्रत्यंतर दशा") : p.level}</span>
+              <p className="text-sm text-muted-foreground">{new Date(p.start).toLocaleDateString(hi ? "hi-IN" : "en-IN")} – {new Date(p.end).toLocaleDateString(hi ? "hi-IN" : "en-IN")}</p>
+            </li>)}</ol>
+          </div>)}
+          <p className="mt-4 text-xs text-muted-foreground">{hi ? "दशा की तारीखें गणना हैं; व्यक्तिगत करियर निष्कर्ष अभी उपलब्ध नहीं हैं।" : "Dasha dates are calculated outputs; personalized career conclusions are not yet available."}</p>
+        </div>
         <div className="rounded-2xl border border-line p-5">
           <p className="font-semibold">{hi ? "व्याख्या की स्थिति" : "Interpretation status"}</p>
           <p className="mt-2">{hi ? "विशेषज्ञ समीक्षा लंबित" : "Expert review pending"}</p>
