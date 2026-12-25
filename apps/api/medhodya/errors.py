@@ -19,6 +19,12 @@ class ErrorCode(StrEnum):
     recent_sign_in_required = "recent_sign_in_required"
     notice_outdated = "notice_outdated"
     invalid_request = "invalid_request"
+    birth_invalid = "birth_invalid"
+    birth_in_future = "birth_in_future"
+    date_out_of_range = "date_out_of_range"
+    time_skipped = "time_skipped"
+    polar_latitude = "polar_latitude"
+    too_many_requests = "too_many_requests"
     not_found = "not_found"
     method_not_allowed = "method_not_allowed"
     service_unavailable = "service_unavailable"
@@ -49,7 +55,10 @@ def safe_trace(exc: BaseException) -> list[str]:
 def install(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     def api_error(request: Request, exc: ApiError) -> JSONResponse:
-        return error_response(request, exc.status, exc.code, exc.details)
+        response = error_response(request, exc.status, exc.code, exc.details)
+        if "retry_after" in exc.details:
+            response.headers["Retry-After"] = str(exc.details["retry_after"])
+        return response
 
     @app.exception_handler(RequestValidationError)
     def invalid(request: Request, exc: RequestValidationError) -> JSONResponse:

@@ -27,6 +27,7 @@ Not yet tried. Steps to follow once the accounts exist:
    - Leave the default sign-in limits. The local file raises them for tests.
    - Turn the Data API off. The app does not use it, and the access rules hold even if it is on.
 4. **API.** `docker build -f apps/api/Dockerfile -t medhodya-api .` from the project folder. Settings: `MEDHODYA_DATABASE_URL`, `MEDHODYA_SUPABASE_URL`, `MEDHODYA_WEB_ORIGINS`. The container runs without administrator rights and listens on `PORT`.
+   Rate limits go by network address. Behind a host's proxy every visitor appears to come from the proxy, so they would share one limit. Before opening the site, find out how the host passes on the visitor's address, set `FORWARDED_ALLOW_IPS` to match, and check that a visitor cannot forge it.
 5. **Web.** Settings: the three in `apps/web/.env.example`. All are public.
 
 ## Release steps

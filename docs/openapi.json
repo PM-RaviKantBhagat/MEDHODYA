@@ -218,10 +218,273 @@
           }
         ]
       }
+    },
+    "/api/v1/places/search": {
+      "post": {
+        "tags": [
+          "places"
+        ],
+        "summary": "Search",
+        "operationId": "search_api_v1_places_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlaceQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Place"
+                  },
+                  "type": "array",
+                  "title": "Response Search Api V1 Places Search Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charts/calculate": {
+      "post": {
+        "tags": [
+          "charts"
+        ],
+        "summary": "Calculate Chart",
+        "operationId": "calculate_chart_api_v1_charts_calculate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Birth"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Chart"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Birth": {
+        "properties": {
+          "birth_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Birth Date"
+          },
+          "local_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Time"
+          },
+          "accuracy": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "approximate",
+              "unknown"
+            ],
+            "title": "Accuracy"
+          },
+          "uncertainty_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 120.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertainty Minutes"
+          },
+          "fold": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fold"
+          },
+          "latitude": {
+            "type": "number",
+            "exclusiveMaximum": 90.0,
+            "exclusiveMinimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Timezone"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "birth_date",
+          "accuracy",
+          "latitude",
+          "longitude",
+          "timezone"
+        ],
+        "title": "Birth",
+        "description": "Used for one calculation. It is not stored or logged."
+      },
+      "Chart": {
+        "properties": {
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "timezone_database_version": {
+            "type": "string",
+            "title": "Timezone Database Version"
+          },
+          "convention_version": {
+            "type": "string",
+            "title": "Convention Version"
+          },
+          "ayanamsa": {
+            "type": "string",
+            "title": "Ayanamsa"
+          },
+          "ayanamsa_degrees": {
+            "type": "number",
+            "title": "Ayanamsa Degrees"
+          },
+          "house_system": {
+            "type": "string",
+            "title": "House System"
+          },
+          "node_type": {
+            "type": "string",
+            "title": "Node Type"
+          },
+          "utc": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Utc"
+          },
+          "utc_offset_seconds": {
+            "type": "integer",
+            "title": "Utc Offset Seconds"
+          },
+          "has_birth_time": {
+            "type": "boolean",
+            "title": "Has Birth Time"
+          },
+          "ascendant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Position"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "planets": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Position"
+            },
+            "type": "object",
+            "title": "Planets"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "engine_version",
+          "ephemeris_version",
+          "timezone_database_version",
+          "convention_version",
+          "ayanamsa",
+          "ayanamsa_degrees",
+          "house_system",
+          "node_type",
+          "utc",
+          "utc_offset_seconds",
+          "has_birth_time",
+          "ascendant",
+          "planets",
+          "warnings"
+        ],
+        "title": "Chart"
+      },
       "ConsentRecord": {
         "properties": {
           "purpose": {
@@ -524,6 +787,229 @@
           "notice_language"
         ],
         "title": "NewConsents"
+      },
+      "Place": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "name_hi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Hi"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "region_hi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region Hi"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "name_hi",
+          "region",
+          "region_hi",
+          "country",
+          "latitude",
+          "longitude",
+          "timezone"
+        ],
+        "title": "Place"
+      },
+      "PlaceQuery": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Query"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "PlaceQuery"
+      },
+      "Position": {
+        "properties": {
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "degree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degree"
+          },
+          "sign": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sign"
+          },
+          "nakshatra": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nakshatra"
+          },
+          "pada": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pada"
+          },
+          "d9": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D9"
+          },
+          "d10": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D10"
+          },
+          "house": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "House"
+          },
+          "retrograde": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrograde"
+          },
+          "near_boundary": {
+            "type": "boolean",
+            "title": "Near Boundary"
+          },
+          "varies": {
+            "additionalProperties": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Varies"
+          }
+        },
+        "type": "object",
+        "required": [
+          "longitude",
+          "degree",
+          "sign",
+          "nakshatra",
+          "pada",
+          "d9",
+          "d10",
+          "house",
+          "retrograde",
+          "near_boundary",
+          "varies"
+        ],
+        "title": "Position",
+        "description": "A None in sign, nakshatra, pada, d9 or d10 means the birth time does not settle it; see varies."
       },
       "ValidationError": {
         "properties": {

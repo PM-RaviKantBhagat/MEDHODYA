@@ -25,9 +25,12 @@ def test_health_is_public(client):
     assert r.status_code == 200 and r.json()["database"] == "reachable"
 
 
+PUBLIC = {("get", "/api/v1/health"), ("post", "/api/v1/places/search"), ("post", "/api/v1/charts/calculate")}
+
+
 def endpoints(client) -> list[tuple[str, str]]:
     found = {(m, p) for p, ops in client.app.openapi()["paths"].items() for m in ops}
-    return sorted(found - {("get", "/api/v1/health")})
+    return sorted(found - PUBLIC)
 
 
 def test_every_other_endpoint_needs_a_token(client):

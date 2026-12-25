@@ -1,0 +1,89 @@
+from datetime import UTC, date, datetime, time, timedelta
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends
+from medhodya_engine import BirthInput, InvalidBirth, calculate
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+
+from medhodya.errors import ApiError, ErrorCode
+from medhodya.limits import Limit
+
+router = APIRouter(tags=["charts"])
+
+
+def _wall_clock(value: time) -> time:
+    if value.tzinfo is not None:
+        raise ValueError("local time without an offset")
+    return value
+
+
+class Birth(BaseModel):
+    """Used for one calculation. It is not stored or logged."""
+
+    model_config = ConfigDict(extra="forbid")
+    birth_date: date
+    local_time: Annotated[time, AfterValidator(_wall_clock)] | None = None
+    accuracy: Literal["exact", "approximate", "unknown"]
+    uncertainty_minutes: Annotated[int, Field(ge=1, le=120)] | None = None
+    fold: Literal[0, 1] | None = None
+    latitude: Annotated[float, Field(gt=-90, lt=90)]
+    longitude: Annotated[float, Field(ge=-180, le=180)]
+    timezone: Annotated[str, Field(max_length=64)]
+
+
+def _utc(value: datetime) -> datetime:
+    return value.replace(tzinfo=UTC)
+
+
+class Position(BaseModel):
+    """A None in sign, nakshatra, pada, d9 or d10 means the birth time does not settle it; see varies."""
+
+    model_config = ConfigDict(from_attributes=True)
+    longitude: float | None
+    degree: float | None
+    sign: int | None
+    nakshatra: int | None
+    pada: int | None
+    d9: int | None
+    d10: int | None
+    house: int | None
+    retrograde: bool | None
+    near_boundary: bool
+    varies: dict[str, list[int]]
+
+
+class Chart(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    engine_version: str
+    ephemeris_version: str
+    timezone_database_version: str
+    convention_version: str
+    ayanamsa: str
+    ayanamsa_degrees: float
+    house_system: str
+    node_type: str
+    utc: Annotated[datetime, AfterValidator(_utc)]
+    utc_offset_seconds: int
+    has_birth_time: bool
+    ascendant: Position | None
+    planets: dict[str, Position]
+    warnings: list[str]
+
+
+def _tomorrow_somewhere() -> date:
+    """The latest calendar date anywhere on Earth right now."""
+    return (datetime.now(UTC) + timedelta(hours=14)).date()
+
+
+# Open to people without an account, as approved in the blueprint. Nothing about the birth is kept.
+@router.post("/charts/calculate", dependencies=[Depends(Limit(60))])
+def calculate_chart(birth: Birth) -> Chart:
+    if birth.birth_date > _tomorrow_somewhere():
+        raise ApiError(422, ErrorCode.birth_in_future)
+    try:
+        return Chart.model_validate(calculate(BirthInput(**birth.model_dump())))
+    except InvalidBirth as problem:
+        known = problem.code in ("date_out_of_range", "time_skipped", "polar_latitude")
+        code = ErrorCode(problem.code) if known else ErrorCode.birth_invalid
+        # "from None": the original message must not reach a log with details of the birth.
+        raise ApiError(422, code, {"reason": problem.code}) from None

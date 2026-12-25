@@ -19,7 +19,7 @@ A phase ends when its acceptance criteria pass and the founder has seen it. Crit
 **Suggested change:** begin the Phase 8 review desk and the first three books alongside Phase 4. Phases 4 to 6 cannot show cited rules without them.
 
 ## Engine progress
-At the founder's request on 25 December 2026 the calculation parts of Phases 2 and 3 were built first: birth time, planet positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10. Not yet built from those phases: birth profiles, place search, saving charts, chart drawings and the pages that show them.
+At the founder's request on 25 December 2026 the calculation parts of Phases 2 and 3 were built first: birth time, planet positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10. Birthplace search, the birth details form, the chart drawings and the Kundli page followed the same day. Not yet built from those phases: saved birth profiles and saved charts.
 
 ## Phase 1 scope
 Approved by the founder on 25 December 2026. Built; waiting for the founder's review.

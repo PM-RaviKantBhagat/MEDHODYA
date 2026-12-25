@@ -4,12 +4,12 @@ import { notFound } from "next/navigation";
 import { NarrowPage } from "@/components/narrow-page";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { FEATURES, type Feature } from "@/lib/features";
+import { PLANNED, type Feature } from "@/lib/features";
 
 type Props = PageProps<"/[locale]/features/[feature]">;
 
-export const generateStaticParams = () => FEATURES.map((feature) => ({ feature }));
-const known = (name: string): name is Feature => (FEATURES as readonly string[]).includes(name);
+export const generateStaticParams = () => PLANNED.map((feature) => ({ feature }));
+const known = (name: string): name is Feature => (PLANNED as readonly string[]).includes(name);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, feature } = await params;

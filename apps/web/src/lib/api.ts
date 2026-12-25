@@ -16,15 +16,65 @@ export type Consents = {
   history: { purpose: Purpose; granted: boolean; notice_version: string; created_at: string }[];
 };
 
+export type Place = {
+  id: number;
+  name: string;
+  name_hi: string | null;
+  region: string | null;
+  region_hi: string | null;
+  country: string;
+  latitude: number;
+  longitude: number;
+  timezone: string;
+};
+export type Birth = {
+  birth_date: string;
+  local_time: string | null;
+  accuracy: "exact" | "approximate" | "unknown";
+  uncertainty_minutes: number | null;
+  fold: 0 | 1 | null;
+  latitude: number;
+  longitude: number;
+  timezone: string;
+};
+export type Division = "sign" | "d9" | "d10";
+type Settled = Division | "nakshatra" | "pada" | "house";
+/** A null means the birth time does not settle it. `varies` then lists every value it can take. */
+export type Position = Record<Settled, number | null> & {
+  degree: number | null;
+  retrograde: boolean | null;
+  near_boundary: boolean;
+  varies: Partial<Record<Settled, number[]>>;
+};
+export const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"] as const;
+export type Planet = (typeof PLANETS)[number];
+export type Chart = {
+  engine_version: string;
+  ephemeris_version: string;
+  timezone_database_version: string;
+  convention_version: string;
+  ayanamsa_degrees: number;
+  utc: string;
+  utc_offset_seconds: number;
+  has_birth_time: boolean;
+  ascendant: Position | null;
+  planets: Record<Planet, Position>;
+  warnings: string[];
+};
+
 async function call(method: string, path: string, body?: unknown): Promise<Response> {
   const { data } = await supabase.auth.getSession();
   if (!data.session) throw new AppError("not_signed_in");
+  return send(method, path, body, data.session.access_token);
+}
+
+async function send(method: string, path: string, body?: unknown, token?: string): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1${path}`, {
       method,
       headers: {
-        Authorization: `Bearer ${data.session.access_token}`,
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(body === undefined ? {} : { "Content-Type": "application/json" }),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -34,11 +84,14 @@ async function call(method: string, path: string, body?: unknown): Promise<Respo
   }
   if (response.ok) return response;
   const problem = (await response.json().catch(() => null)) as { error?: { code?: ErrorKey } } | null;
-  if (response.status === 401) await supabase.auth.signOut({ scope: "local" });
+  if (token && response.status === 401) await supabase.auth.signOut({ scope: "local" });
   throw new AppError(problem?.error?.code ?? "service_unavailable");
 }
 
 export const api = {
+  // These two work without an account, and never say who is asking.
+  places: async (query: string): Promise<Place[]> => (await send("POST", "/places/search", { query })).json(),
+  chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>
     (await call("PATCH", "/me", changes)).json(),
