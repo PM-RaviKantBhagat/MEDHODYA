@@ -116,6 +116,28 @@ export function CareerAnalysis() {
           <p className="mt-2">{hi ? "विशेषज्ञ समीक्षा लंबित" : "Expert review pending"}</p>
           <p className="mt-2 text-sm text-muted-foreground">{report.interpretation_message}</p>
         </div>
+        <div className="rounded-2xl border border-line bg-raised p-5">
+          <h2 className="text-lg font-semibold">{hi ? "इस चार्ट को कैसे पढ़ें" : "How to read this chart"}</h2>
+          <p className="mt-2 text-sm text-muted-foreground">{hi
+            ? "यह तालिका ग्रहों की गणना की गई स्थिति दिखाती है। यह अपने आप में नौकरी, तरक्की या कमाई की भविष्यवाणी नहीं है। नीचे हर कॉलम का आसान अर्थ दिया है।"
+            : "This table shows where the planets were placed according to the selected calculation method. It does not, by itself, predict a job, promotion or income. Here is what each column means."}</p>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[
+              [hi ? "ग्रह" : "Planet", hi ? "सूर्य, चंद्रमा, मंगल जैसे खगोलीय पिंड। ज्योतिष में हर ग्रह को अलग प्रतीकात्मक अर्थ दिया जाता है।" : "The celestial bodies being mapped. Traditional Jyotish assigns each planet symbolic themes."],
+              ["D1 — राशि कुंडली", hi ? "मुख्य जन्म कुंडली। इसमें ग्रहों की राशि और भाव में स्थिति दिखाई जाती है।" : "The main birth chart. It shows each planet's zodiac sign and house."],
+              [hi ? "भाव (House)" : "House (Bhava)", hi ? "कुंडली के 12 हिस्सों में से एक। हर भाव जीवन के अलग क्षेत्र से जुड़ा माना जाता है।" : "One of the 12 sections of a chart. Each house is traditionally associated with an area of life."],
+              ["D9 — नवांश", hi ? "D1 को और बारीकी से देखने वाला विभाजित चार्ट। इसकी व्याख्या के लिए अलग नियम चाहिए।" : "A divisional chart used to examine the birth chart in more detail. It requires its own interpretation rules."],
+              ["D10 — दशांश", hi ? "कर्म और पेशे से जुड़े विषयों के पारंपरिक अध्ययन में इस्तेमाल होने वाला विभाजित चार्ट।" : "A divisional chart traditionally used when examining work and profession."],
+              [hi ? "वक्री (Retrograde)" : "Retrograde", hi ? "पृथ्वी से देखने पर ग्रह पीछे चलता हुआ दिखाई देता है। ग्रह सचमुच उल्टी दिशा में नहीं घूमता।" : "The planet appears to move backward when viewed from Earth. It is an apparent motion, not a literal reversal."]
+            ].map(([term, meaning]) => <div key={term}>
+              <dt className="font-semibold">{term}</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">{meaning}</dd>
+            </div>)}
+          </dl>
+          <p className="mt-4 border-t border-line pt-3 text-sm text-muted-foreground">{hi
+            ? "ध्यान दें: ग्रहों के करियर-संबंधी अर्थ तभी दिखाए जाएँगे जब उनके नियमों की प्रामाणिक पुस्तकीय स्रोतों से पुष्टि और ज्योतिष विशेषज्ञ की समीक्षा हो जाएगी।"
+            : "Please note: career-specific meanings will appear only after the underlying rules are supported by classical sources and reviewed by a Jyotish expert."}</p>
+        </div>
         <div>
           <h2 className="mb-3 text-xl font-semibold">{hi ? "ग्रहों के गणितीय संकेत" : "Calculated planetary factors"}</h2>
           <div className="overflow-x-auto rounded-2xl border border-line">
@@ -135,9 +157,12 @@ export function CareerAnalysis() {
           </div>
         </div>
         <div>
-          <h2 className="mb-3 text-xl font-semibold">{hi ? "विंशोत्तरी दशा" : "Vimshottari Dasha"}</h2>
+          <h2 className="mb-2 text-xl font-semibold">{hi ? "विंशोत्तरी दशा" : "Vimshottari Dasha"}</h2>
+          <p className="mb-3 text-sm text-muted-foreground">{hi
+            ? "दशा वैदिक ज्योतिष की समय-चक्र पद्धति है। हर अवधि का नाम एक ग्रह पर होता है। तारीखें गणना से आती हैं; वे अपने आप में यह नहीं बतातीं कि उस समय करियर में क्या होगा।"
+            : "Dasha is a traditional Jyotish timeline. Each period is named after a planet. These dates are calculated from the chart; they do not, on their own, tell you what will happen in your career."}</p>
           {report.chart.dasha ? <ul className="flex flex-col gap-2">{report.chart.dasha.periods.map((period, i) => <li key={i} className="rounded-xl border border-line p-3">
-            <strong>{period.lord}</strong> · {new Date(period.start).toLocaleDateString(hi ? "hi-IN" : "en-IN")} – {new Date(period.end).toLocaleDateString(hi ? "hi-IN" : "en-IN")}
+            <strong className="capitalize">{period.lord}</strong> · {new Date(period.start).toLocaleDateString(hi ? "hi-IN" : "en-IN")} – {new Date(period.end).toLocaleDateString(hi ? "hi-IN" : "en-IN")}<p className="mt-1 text-sm text-muted-foreground">{hi ? "इस ग्रह की दशा-अवधि। इसका करियर पर क्या अर्थ निकलेगा, यह सत्यापित नियमों और पूरी कुंडली पर निर्भर करेगा।" : "A period associated with this planet in the Dasha system. Any career interpretation depends on verified rules and the full chart."}</p>
           </li>)}</ul> : <p className="text-sm text-muted-foreground">{hi ? "जन्म समय उपलब्ध न होने के कारण सटीक दशा नहीं दिखाई जा सकती।" : "Exact Dasha is unavailable because a birth time was not provided."}</p>}
         </div>
         <div>
