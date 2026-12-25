@@ -3,6 +3,7 @@
 import { useTranslations, type Messages } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { BirthForm } from "@/components/kundli/birth-form";
+import { ResultExplainer } from "@/components/explanation/result-explainer";
 import type { Entered } from "@/components/kundli/kundli";
 import { Scene } from "@/components/sky/scene";
 import { api, type Koota, type Match, type Planet } from "@/lib/api";
@@ -172,6 +173,8 @@ function Points({ match, onChange }: { match: Match; onChange: (person: Person) 
             <p className="mt-2">{t("exceptionsNote")}</p>
           </section>
         )}
+
+        <ResultExplainer topic="marriage" />
 
         <section className="max-w-[44rem]">
           <h2>{t("method")}</h2>

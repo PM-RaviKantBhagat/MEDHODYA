@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Form, text } from "@/components/form";
+import { ResultExplainer } from "@/components/explanation/result-explainer";
 import { PlaceField, usePlaceName } from "@/components/kundli/place-field";
 import { Graha } from "@/components/sky/graha";
 import { Scene } from "@/components/sky/scene";
@@ -167,6 +168,7 @@ function Day({ date, place, day }: Shown) {
           </section>
         </div>
       </div>
+      <ResultExplainer topic="panchang" />
       <section className="max-w-[44rem]">
         <h3 className="text-2xl font-bold [font-stretch:112%]">{t("method")}</h3>
         <p className="mt-2">{t("methodBody", { version: day.convention_version })}</p>

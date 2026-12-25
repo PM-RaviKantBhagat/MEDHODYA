@@ -156,6 +156,25 @@ async function send(method: string, path: string, body?: unknown, token?: string
   throw new AppError(problem?.error?.code ?? "service_unavailable");
 }
 
+export type LifeJourney = {
+  timelines: { years: number; direction: "past" | "future"; periods: ReportPeriod[] }[];
+};
+export type ReportPeriod = { level: "Mahadasha" | "Antardasha"; lord: Planet; start: string; end: string };
+type Seven = Exclude<Planet, "rahu" | "ketu">;
+export type WorkSource = {
+  kind: "tenth" | "navamsa";
+  counted_from: "lagna" | "moon" | "sun";
+  planet: Seven;
+  standing: "own" | "friend" | "enemy" | "neutral";
+  sun_exalted: boolean;
+  certain: boolean;
+};
+export type Career = {
+  chart: Chart;
+  work: { rules_version: string; sources: WorkSource[]; many_ways: boolean } | null;
+  forecasts: { years: number; periods: ReportPeriod[] }[];
+};
+
 export const api = {
   // These work without an account, and never say who is asking.
   places: async (query: string): Promise<Place[]> => (await send("POST", "/places/search", { query })).json(),
@@ -164,6 +183,8 @@ export const api = {
   muhurat: async (occasion: Occasion, date: string, days: number, { latitude, longitude, timezone }: Place): Promise<Muhurat> =>
     (await send("POST", "/muhurat", { occasion, date, days, latitude, longitude, timezone })).json(),
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
+  career: async (birth: Birth): Promise<Career> => (await send("POST", "/career-analysis", birth)).json(),
+  lifeJourney: async (birth: Birth): Promise<LifeJourney> => (await send("POST", "/life-journey", birth)).json(),
   match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>

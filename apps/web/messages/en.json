@@ -1,6 +1,9 @@
 {
   "brand": "MEDHODYA",
-  "meta": { "title": "MEDHODYA: Vedic Jyotish in Hindi and English", "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features." },
+  "meta": {
+    "title": "MEDHODYA: Vedic Jyotish in Hindi and English",
+    "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features."
+  },
   "nav": {
     "skip": "Skip to content",
     "menu": "Menu",
@@ -15,15 +18,43 @@
     "terms": "Terms of use",
     "legal": "Legal information"
   },
-  "languages": { "hi": "हिन्दी", "en": "English" },
+  "languages": {
+    "hi": "हिन्दी",
+    "en": "English"
+  },
   "features": {
-    "kundli": { "name": "Kundli", "about": "A birth chart calculated from date, time and place, with the method and settings shown beside the result." },
-    "marriage": { "name": "Marriage matching", "about": "Ashtakoota matching of two charts, showing how each of the 36 points was reached." },
-    "career": { "name": "Career", "about": "What traditional texts associate with your chart on work, each point with its source." },
-    "panchang": { "name": "Panchang", "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date." },
-    "muhurat": { "name": "Muhurat", "about": "Traditional timings for an occasion, with the rules used to find them." },
-    "library": { "name": "Library", "about": "Passages from texts we have the right to use, checked by a reviewer before they appear." },
-    "companion": { "name": "Companion", "about": "Ask questions about Jyotish or your own chart. It explains results and cites sources. It never calculates." }
+    "kundli": {
+      "name": "Kundli",
+      "about": "A birth chart calculated from date, time and place, with the method and settings shown beside the result."
+    },
+    "marriage": {
+      "name": "Marriage matching",
+      "about": "Ashtakoota matching of two charts, showing how each of the 36 points was reached."
+    },
+    "career": {
+      "name": "Career",
+      "about": "What traditional texts associate with your chart on work, each point with its source."
+    },
+    "panchang": {
+      "name": "Panchang",
+      "about": "Tithi, Vara, Nakshatra, Yoga and Karana for your city and date."
+    },
+    "muhurat": {
+      "name": "Muhurat",
+      "about": "Traditional timings for an occasion, with the rules used to find them."
+    },
+    "library": {
+      "name": "Library",
+      "about": "Passages from texts we have the right to use, checked by a reviewer before they appear."
+    },
+    "companion": {
+      "name": "Companion",
+      "about": "Ask questions about Jyotish or your own chart. It explains results and cites sources. It never calculates."
+    },
+    "life-journey": {
+      "name": "Life Journey",
+      "about": "The planetary periods of your past 15 years and of the next one, five and ten years."
+    }
   },
   "unavailable": {
     "status": "Not available yet",
@@ -110,7 +141,11 @@
     "maybe": "or {others}, within the time given",
     "nearBoundary": "very near a boundary",
     "chartKind": "Chart",
-    "divisions": { "sign": "Birth chart (D1)", "d9": "Navamsa (D9)", "d10": "Dashamsha (D10)" },
+    "divisions": {
+      "sign": "Birth chart (D1)",
+      "d9": "Navamsa (D9)",
+      "d10": "Dashamsha (D10)"
+    },
     "style": "Drawing style",
     "north": "North Indian",
     "south": "South Indian",
@@ -160,14 +195,80 @@
       "now": "Running now",
       "dates": "{start} to {end}",
       "atBirth": "Birth to {end}",
-      "levels": ["Mahadasha", "Antardasha", "Pratyantardasha"],
+      "levels": [
+        "Mahadasha",
+        "Antardasha",
+        "Pratyantardasha"
+      ],
       "review": "The order and years are from Brihat Parashara Hora Shastra and Laghu Parashari. A year is taken as 365.25 days, so another program may show dates some days or months apart. A Jyotish reviewer has not confirmed this yet."
     },
     "credit": "Towns: GeoNames, CC BY 4.0",
-    "planets": { "sun": "Sun", "moon": "Moon", "mars": "Mars", "mercury": "Mercury", "jupiter": "Jupiter", "venus": "Venus", "saturn": "Saturn", "rahu": "Rahu", "ketu": "Ketu" },
-    "short": { "lagna": "La", "sun": "Su", "moon": "Mo", "mars": "Ma", "mercury": "Me", "jupiter": "Ju", "venus": "Ve", "saturn": "Sa", "rahu": "Ra", "ketu": "Ke" },
-    "signs": ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
-    "nakshatras": ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"]
+    "planets": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "mars": "Mars",
+      "mercury": "Mercury",
+      "jupiter": "Jupiter",
+      "venus": "Venus",
+      "saturn": "Saturn",
+      "rahu": "Rahu",
+      "ketu": "Ketu"
+    },
+    "short": {
+      "lagna": "La",
+      "sun": "Su",
+      "moon": "Mo",
+      "mars": "Ma",
+      "mercury": "Me",
+      "jupiter": "Ju",
+      "venus": "Ve",
+      "saturn": "Sa",
+      "rahu": "Ra",
+      "ketu": "Ke"
+    },
+    "signs": [
+      "Aries",
+      "Taurus",
+      "Gemini",
+      "Cancer",
+      "Leo",
+      "Virgo",
+      "Libra",
+      "Scorpio",
+      "Sagittarius",
+      "Capricorn",
+      "Aquarius",
+      "Pisces"
+    ],
+    "nakshatras": [
+      "Ashwini",
+      "Bharani",
+      "Krittika",
+      "Rohini",
+      "Mrigashira",
+      "Ardra",
+      "Punarvasu",
+      "Pushya",
+      "Ashlesha",
+      "Magha",
+      "Purva Phalguni",
+      "Uttara Phalguni",
+      "Hasta",
+      "Chitra",
+      "Swati",
+      "Vishakha",
+      "Anuradha",
+      "Jyeshtha",
+      "Mula",
+      "Purva Ashadha",
+      "Uttara Ashadha",
+      "Shravana",
+      "Dhanishta",
+      "Shatabhisha",
+      "Purva Bhadrapada",
+      "Uttara Bhadrapada",
+      "Revati"
+    ]
   },
   "form": {
     "email": "Email",
@@ -255,25 +356,63 @@
     "ai_processing": "Processing by an AI service",
     "saved_preferences": "Remembering preferences"
   },
-  "deleted": { "title": "Your account is deleted", "body": "Your account and its data have been removed.", "home": "Go to the home page" },
-  "notFound": { "title": "Page not found", "body": "There is no page at this address.", "home": "Go to the home page" },
+  "deleted": {
+    "title": "Your account is deleted",
+    "body": "Your account and its data have been removed.",
+    "home": "Go to the home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address.",
+    "home": "Go to the home page"
+  },
   "legal": {
     "draft": "Draft, version {version}. A lawyer has not reviewed this text yet. It will be reviewed before public launch.",
     "privacyTitle": "Privacy notice",
     "termsTitle": "Terms of use",
     "privacy": {
-      "hold": { "title": "What we hold", "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. While you are signed in, we also hold the network address and browser type of that sign-in. Birth details entered on the Kundli page are used once to calculate the chart, then dropped. We do not save them, link them to your account or send them to another company. We will ask for your agreement before we store any." },
-      "use": { "title": "How we use it", "body": "To sign you in, send account emails and show the site in your language. We do not sell your data, show ads or track you across other sites." },
-      "logs": { "title": "Technical records", "body": "Our server records which page of the service was called, when, and whether it worked. These records do not contain your name, email, password or birth details. To limit misuse of the Kundli page, the server also counts requests from each network address in its memory. It does not write those counts down. Supabase, which runs our sign-in service, keeps its own technical records, and those can include your email and network address. When you download your data or delete your account we keep a coded note that it happened, for up to 12 months. It does not contain your name or email." },
-      "rights": { "title": "Your choices", "body": "In Settings you can correct your details, download your data and delete your account." },
-      "contact": { "title": "Contact", "body": "MEDHODYA is not open to the public yet. A contact address will be added here before launch." }
+      "hold": {
+        "title": "What we hold",
+        "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. While you are signed in, we also hold the network address and browser type of that sign-in. Birth details entered on the Kundli page are used once to calculate the chart, then dropped. We do not save them, link them to your account or send them to another company. We will ask for your agreement before we store any."
+      },
+      "use": {
+        "title": "How we use it",
+        "body": "To sign you in, send account emails and show the site in your language. We do not sell your data, show ads or track you across other sites."
+      },
+      "logs": {
+        "title": "Technical records",
+        "body": "Our server records which page of the service was called, when, and whether it worked. These records do not contain your name, email, password or birth details. To limit misuse of the Kundli page, the server also counts requests from each network address in its memory. It does not write those counts down. Supabase, which runs our sign-in service, keeps its own technical records, and those can include your email and network address. When you download your data or delete your account we keep a coded note that it happened, for up to 12 months. It does not contain your name or email."
+      },
+      "rights": {
+        "title": "Your choices",
+        "body": "In Settings you can correct your details, download your data and delete your account."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "MEDHODYA is not open to the public yet. A contact address will be added here before launch."
+      }
     },
     "terms": {
-      "what": { "title": "What this service is", "body": "MEDHODYA is a free service about Vedic Jyotish. It is under construction, and parts marked “Not available yet” do not work." },
-      "belief": { "title": "No guarantee", "body": "Jyotish is a traditional belief system. Nothing here is scientific, medical, legal or financial advice, and no prediction is guaranteed." },
-      "adults": { "title": "Who can use an account", "body": "You must be 18 or over to hold an account." },
-      "conduct": { "title": "Fair use", "body": "Do not try to read other people's data, disrupt the service or use someone else's account." },
-      "end": { "title": "Leaving", "body": "You can delete your account at any time in Settings." }
+      "what": {
+        "title": "What this service is",
+        "body": "MEDHODYA is a free service about Vedic Jyotish. It is under construction, and parts marked “Not available yet” do not work."
+      },
+      "belief": {
+        "title": "No guarantee",
+        "body": "Jyotish is a traditional belief system. Nothing here is scientific, medical, legal or financial advice, and no prediction is guaranteed."
+      },
+      "adults": {
+        "title": "Who can use an account",
+        "body": "You must be 18 or over to hold an account."
+      },
+      "conduct": {
+        "title": "Fair use",
+        "body": "Do not try to read other people's data, disrupt the service or use someone else's account."
+      },
+      "end": {
+        "title": "Leaving",
+        "body": "You can delete your account at any time in Settings."
+      }
     }
   },
   "panchang": {
@@ -282,7 +421,15 @@
     "submit": "Show the Panchang",
     "intro": "The day runs from sunrise to the next sunrise at the place you choose. Nothing you enter is saved.",
     "title": "{date}, {place}",
-    "weekdays": ["Sunday (Ravivar)", "Monday (Somvar)", "Tuesday (Mangalvar)", "Wednesday (Budhvar)", "Thursday (Guruvar)", "Friday (Shukravar)", "Saturday (Shanivar)"],
+    "weekdays": [
+      "Sunday (Ravivar)",
+      "Monday (Somvar)",
+      "Tuesday (Mangalvar)",
+      "Wednesday (Budhvar)",
+      "Thursday (Guruvar)",
+      "Friday (Shukravar)",
+      "Saturday (Shanivar)"
+    ],
     "limbs": "The five limbs",
     "weekday": "Vara",
     "tithi": "Tithi",
@@ -317,10 +464,80 @@
     "method": "How this was calculated",
     "methodBody": "Lahiri ayanamsa. Sunrise is when the Sun's upper edge appears on a sea-level horizon; hills and weather can shift it. Times are clock times at the place chosen. Settings {version}.",
     "review": "Definitions follow Sewell and Dikshit, The Indian Calendar (1896). Rahu Kaal hours follow C. Venkata Rao (1899). A Jyotish reviewer has not confirmed this yet. Festivals and fasts are not shown, because their rules differ by region.",
-    "tithis": ["Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima", "Amavasya"],
-    "yogas": ["Vishkambha", "Priti", "Ayushman", "Saubhagya", "Shobhana", "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda", "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra", "Siddhi", "Vyatipata", "Variyan", "Parigha", "Shiva", "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma", "Indra", "Vaidhriti"],
-    "karanas": ["Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti (Bhadra)", "Shakuni", "Chatushpada", "Naga", "Kimstughna"],
-    "months": ["Chaitra", "Vaishakha", "Jyeshtha", "Ashadha", "Shravana", "Bhadrapada", "Ashwin", "Kartika", "Margashirsha", "Pausha", "Magha", "Phalguna"]
+    "tithis": [
+      "Pratipada",
+      "Dwitiya",
+      "Tritiya",
+      "Chaturthi",
+      "Panchami",
+      "Shashthi",
+      "Saptami",
+      "Ashtami",
+      "Navami",
+      "Dashami",
+      "Ekadashi",
+      "Dwadashi",
+      "Trayodashi",
+      "Chaturdashi",
+      "Purnima",
+      "Amavasya"
+    ],
+    "yogas": [
+      "Vishkambha",
+      "Priti",
+      "Ayushman",
+      "Saubhagya",
+      "Shobhana",
+      "Atiganda",
+      "Sukarma",
+      "Dhriti",
+      "Shula",
+      "Ganda",
+      "Vriddhi",
+      "Dhruva",
+      "Vyaghata",
+      "Harshana",
+      "Vajra",
+      "Siddhi",
+      "Vyatipata",
+      "Variyan",
+      "Parigha",
+      "Shiva",
+      "Siddha",
+      "Sadhya",
+      "Shubha",
+      "Shukla",
+      "Brahma",
+      "Indra",
+      "Vaidhriti"
+    ],
+    "karanas": [
+      "Bava",
+      "Balava",
+      "Kaulava",
+      "Taitila",
+      "Gara",
+      "Vanija",
+      "Vishti (Bhadra)",
+      "Shakuni",
+      "Chatushpada",
+      "Naga",
+      "Kimstughna"
+    ],
+    "months": [
+      "Chaitra",
+      "Vaishakha",
+      "Jyeshtha",
+      "Ashadha",
+      "Shravana",
+      "Bhadrapada",
+      "Ashwin",
+      "Kartika",
+      "Margashirsha",
+      "Pausha",
+      "Magha",
+      "Phalguna"
+    ]
   },
   "matching": {
     "intro": "Ashtakoota compares the Moon of the bride and the groom in eight ways, for 36 points in all. No account is needed, and the details are not saved.",
@@ -342,7 +559,16 @@
     "of": "{points} of {most}",
     "elsewhere": "The book prints {points} in another place. We use the lower number.",
     "place": "Number {count}",
-    "names": { "varna": "Varna", "vashya": "Vashya", "tara": "Tara", "yoni": "Yoni", "graha_maitri": "Graha Maitri", "gana": "Gana", "bhakoot": "Bhakoot", "nadi": "Nadi" },
+    "names": {
+      "varna": "Varna",
+      "vashya": "Vashya",
+      "tara": "Tara",
+      "yoni": "Yoni",
+      "graha_maitri": "Graha Maitri",
+      "gana": "Gana",
+      "bhakoot": "Bhakoot",
+      "nadi": "Nadi"
+    },
     "about": {
       "varna": "The old class given to each Moon sign. It says nothing about anyone's family or caste.",
       "vashya": "The kind of creature each Moon sign stands for.",
@@ -353,7 +579,37 @@
       "bhakoot": "Each Moon sign counted from the other. Pairs 2 and 12, 5 and 9, and 6 and 8 give no points.",
       "nadi": "One of three groups of Nakshatras. The same group gives no points."
     },
-    "values": { "brahmin": "Brahmin", "kshatriya": "Kshatriya", "vaishya": "Vaishya", "shudra": "Shudra", "quadruped": "Four-footed", "human": "Human", "water": "Water creature", "wild": "Forest creature", "insect": "Insect", "horse": "Horse", "elephant": "Elephant", "ram": "Ram", "serpent": "Serpent", "dog": "Dog", "cat": "Cat", "rat": "Rat", "cow": "Cow", "buffalo": "Buffalo", "tiger": "Tiger", "deer": "Deer", "monkey": "Monkey", "mongoose": "Mongoose", "lion": "Lion", "deva": "Deva", "manushya": "Manushya", "rakshasa": "Rakshasa", "adya": "Adya", "madhya": "Madhya", "antya": "Antya" },
+    "values": {
+      "brahmin": "Brahmin",
+      "kshatriya": "Kshatriya",
+      "vaishya": "Vaishya",
+      "shudra": "Shudra",
+      "quadruped": "Four-footed",
+      "human": "Human",
+      "water": "Water creature",
+      "wild": "Forest creature",
+      "insect": "Insect",
+      "horse": "Horse",
+      "elephant": "Elephant",
+      "ram": "Ram",
+      "serpent": "Serpent",
+      "dog": "Dog",
+      "cat": "Cat",
+      "rat": "Rat",
+      "cow": "Cow",
+      "buffalo": "Buffalo",
+      "tiger": "Tiger",
+      "deer": "Deer",
+      "monkey": "Monkey",
+      "mongoose": "Mongoose",
+      "lion": "Lion",
+      "deva": "Deva",
+      "manushya": "Manushya",
+      "rakshasa": "Rakshasa",
+      "adya": "Adya",
+      "madhya": "Madhya",
+      "antya": "Antya"
+    },
     "exceptionsTitle": "Exceptions the book allows",
     "exceptionsNote": "These do not change the points above.",
     "exceptions": {
@@ -374,63 +630,320 @@
     "all": "All seven planets",
     "bookSays": "The book says: {says}",
     "maybe": "Only for part of the time you gave",
-    "exceptions": { "moon_in_kendra": "The Moon is in a kendra from the Lagna. The book records that some teachers then do not count this Yoga.", "moon_joined": "Another planet is with the Moon. The book records that some teachers then do not count this Yoga.", "rules_8_or_11": "One of the two also rules house 8 or 11. The book says the connection alone then gives no Yoga.", "saturn": "Saturn is in house 1, 4, 7, 8 or 12. The book says there is then no Mangal Dosha." },
+    "exceptions": {
+      "moon_in_kendra": "The Moon is in a kendra from the Lagna. The book records that some teachers then do not count this Yoga.",
+      "moon_joined": "Another planet is with the Moon. The book records that some teachers then do not count this Yoga.",
+      "rules_8_or_11": "One of the two also rules house 8 or 11. The book says the connection alone then gives no Yoga.",
+      "saturn": "Saturn is in house 1, 4, 7, 8 or 12. The book says there is then no Mangal Dosha."
+    },
     "mangalNone": "Mars is not in house 1, 4, 7, 8 or 12 from the Lagna, so by this book there is no Mangal Dosha.",
     "mangalCare": "Books differ on this rule and its exceptions. Please do not refuse a marriage because of it alone.",
     "missing": "Kaal Sarp Dosha and Sade Sati are not shown. We found no passage on either in the old books we have.",
     "review": "A Jyotish reviewer has not confirmed these rules yet. The strength of the planets is not weighed, and strong or weak planets change the result in most books.",
     "list": {
-      "ruchaka": { "name": "Ruchaka", "rule": "Mars is in its own or exaltation sign, in house 1, 4, 7 or 10.", "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", "source": "Brihat Samhita 69.1–2" },
-      "bhadra": { "name": "Bhadra", "rule": "Mercury is in its own or exaltation sign, in house 1, 4, 7 or 10.", "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", "source": "Brihat Samhita 69.1–2" },
-      "hamsa": { "name": "Hamsa", "rule": "Jupiter is in its own or exaltation sign, in house 1, 4, 7 or 10.", "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", "source": "Brihat Samhita 69.1–2" },
-      "malavya": { "name": "Malavya", "rule": "Venus is in its own or exaltation sign, in house 1, 4, 7 or 10.", "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", "source": "Brihat Samhita 69.1–2" },
-      "shasha": { "name": "Shasha", "rule": "Saturn is in its own or exaltation sign, in house 1, 4, 7 or 10.", "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", "source": "Brihat Samhita 69.1–2" },
-      "yogakaraka": { "name": "Yogakaraka", "rule": "One planet rules both a kendra (4, 7 or 10) and a trikona (5 or 9).", "says": "The planet gives especially good results in its own periods.", "source": "Laghu Parashari p. 51" },
-      "dharma_karma": { "name": "Dharma-Karma lords", "rule": "The lord of house 9 is in house 10, or the lord of house 10 is in house 9, or both.", "says": "The two lords together give good results.", "source": "Laghu Parashari pp. 48, 53" },
-      "khadga": { "name": "Khadga", "rule": "The lords of houses 2 and 9 are in each other's houses, and the lord of the Lagna is in house 1, 4, 5, 7, 9 or 10.", "says": "Learning, courage, comfort, skill and gratitude.", "source": "Brihat Parashara Hora Shastra 22.30–31" },
-      "sunapha": { "name": "Sunapha", "rule": "A planet other than the Sun is in the sign after the Moon.", "says": "Wealth earned by oneself, intelligence and a good name.", "source": "Brihat Jataka 13.3, 13.5" },
-      "anapha": { "name": "Anapha", "rule": "A planet other than the Sun is in the sign before the Moon.", "says": "Influence, good health, self-control and a good name.", "source": "Brihat Jataka 13.3, 13.5" },
-      "durudhura": { "name": "Durudhura", "rule": "Planets other than the Sun are in the signs on both sides of the Moon.", "says": "Comfort, wealth, vehicles and generosity.", "source": "Brihat Jataka 13.3, 13.6" },
-      "kemadruma": { "name": "Kemadruma", "rule": "No planet other than the Sun is in the signs on either side of the Moon.", "says": "The book links it with hardship and with working under others.", "source": "Brihat Jataka 13.3, 13.6" },
-      "gajakesari": { "name": "Gajakesari", "rule": "Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon.", "says": "Wealth, intelligence, good qualities and favour from those in power.", "source": "Brihat Parashara Hora Shastra 22.1–2" },
-      "adhi": { "name": "Adhi", "rule": "Mercury, Jupiter and Venus are all in the 6th, 7th or 8th sign from the Moon.", "says": "A position of command, comfort, and long and healthy life.", "source": "Brihat Jataka 13.2" },
-      "veshi": { "name": "Veshi", "rule": "A planet other than the Moon is in the sign after the Sun.", "source": "Brihat Parashara Hora Shastra 22.60" },
-      "voshi": { "name": "Voshi", "rule": "A planet other than the Moon is in the sign before the Sun.", "source": "Brihat Parashara Hora Shastra 22.60" },
-      "ubhayachari": { "name": "Ubhayachari", "rule": "Planets other than the Moon are in the signs on both sides of the Sun.", "source": "Brihat Parashara Hora Shastra 22.60" },
-      "amala": { "name": "Amala", "rule": "Mercury, Jupiter or Venus is in the tenth from the Lagna or from the Moon.", "says": "A lasting good name, generosity and helpfulness.", "source": "Brihat Parashara Hora Shastra 22.3–5" },
-      "vasumat_lagna": { "name": "Benefics in growing houses, from the Lagna", "rule": "Mercury, Jupiter and Venus are all in houses 3, 6, 10 or 11.", "says": "Great wealth. The book says this outweighs a Kemadruma.", "source": "Brihat Jataka 13.9" },
-      "vasumat_moon": { "name": "Benefics in growing places, from the Moon", "rule": "Mercury, Jupiter and Venus are all in the 3rd, 6th, 10th or 11th sign from the Moon.", "says": "Wealth. The book says this outweighs a Kemadruma.", "source": "Brihat Jataka 13.9" },
-      "mangal_dosha": { "name": "Mangal Dosha", "rule": "Mars is in house 1, 4, 7, 8 or 12.", "says": "The book treats it as a fault for marriage. It also allows the marriage when both people have it, or when many Gunas match.", "source": "Muhurta Prakash 87–89" },
-      "gada": { "name": "Gada", "rule": "All seven planets fill two kendras that are next to each other.", "says": "Religious rites, and steady effort for wealth.", "source": "Brihat Jataka 12.4, 12.13" },
-      "shakata": { "name": "Shakata", "rule": "All seven planets fill houses 1 and 7.", "says": "A living from vehicles, with some illness.", "source": "Brihat Jataka 12.4, 12.13" },
-      "vihaga": { "name": "Vihaga", "rule": "All seven planets fill houses 4 and 10.", "says": "Travel and carrying messages.", "source": "Brihat Jataka 12.4, 12.13" },
-      "shringataka": { "name": "Shringataka", "rule": "All seven planets fill houses 1, 5 and 9.", "says": "Happiness later in life.", "source": "Brihat Jataka 12.4, 12.13" },
-      "hala": { "name": "Hala", "rule": "All seven planets fill three houses that form a triangle without the Lagna.", "says": "A living from the land.", "source": "Brihat Jataka 12.4, 12.13" },
-      "kamala": { "name": "Kamala", "rule": "All seven planets fill all four kendras.", "says": "Fame, happiness and many abilities.", "source": "Brihat Jataka 12.5, 12.14" },
-      "vapi": { "name": "Vapi", "rule": "All seven planets fill houses 2, 5, 8 and 11, or houses 3, 6, 9 and 12.", "says": "Modest comfort for a long time, and saving.", "source": "Brihat Jataka 12.5, 12.14" },
-      "yupa": { "name": "Yupa", "rule": "All seven planets fill houses 1 to 4.", "says": "Generosity and great religious rites.", "source": "Brihat Jataka 12.7, 12.15" },
-      "ishu": { "name": "Ishu", "rule": "All seven planets fill houses 4 to 7.", "says": "Work with weapons or as a guard.", "source": "Brihat Jataka 12.7, 12.15" },
-      "shakti": { "name": "Shakti", "rule": "All seven planets fill houses 7 to 10.", "says": "The book links it with little money and comfort.", "source": "Brihat Jataka 12.7, 12.15" },
-      "danda": { "name": "Danda", "rule": "All seven planets fill houses 10 to 1.", "says": "Work in service, and distance from loved ones.", "source": "Brihat Jataka 12.7, 12.15" },
-      "nau": { "name": "Nau", "rule": "All seven planets fill houses 1 to 7.", "says": "Wide fame, happiness at times, and thrift.", "source": "Brihat Jataka 12.8, 12.16" },
-      "kuta": { "name": "Kuta", "rule": "All seven planets fill houses 4 to 10.", "says": "Work as a guard, and untruthfulness.", "source": "Brihat Jataka 12.8, 12.16" },
-      "chhatra": { "name": "Chhatra", "rule": "All seven planets fill houses 7 to 1.", "says": "Makes one's people happy; comfort later in life.", "source": "Brihat Jataka 12.8, 12.16" },
-      "chapa": { "name": "Chapa", "rule": "All seven planets fill houses 10 to 4.", "says": "Courage, and comfort early and late in life.", "source": "Brihat Jataka 12.8, 12.16" },
-      "ardha_chandra": { "name": "Ardha Chandra", "rule": "All seven planets fill seven houses in a row that do not start from a kendra.", "says": "Liked and respected by all, with a pleasing appearance.", "source": "Brihat Jataka 12.8, 12.17" },
-      "samudra": { "name": "Samudra", "rule": "All seven planets fill the six even houses.", "says": "Prosperity and comfort.", "source": "Brihat Jataka 12.9, 12.17" },
-      "chakra": { "name": "Chakra", "rule": "All seven planets fill the six odd houses.", "says": "Very high rank.", "source": "Brihat Jataka 12.9, 12.17" },
-      "srak": { "name": "Srak (Mala)", "rule": "All seven planets are placed so that Mercury, Jupiter and Venus fill three kendras, and the Sun, Mars and Saturn are in none.", "says": "Comfort and enjoyment.", "source": "Brihat Jataka 12.2, 12.11" },
-      "sarpa": { "name": "Sarpa", "rule": "All seven planets are placed so that the Sun, Mars and Saturn fill three kendras, and Mercury, Jupiter and Venus are in none.", "says": "The book links it with many troubles.", "source": "Brihat Jataka 12.2, 12.11" },
-      "rajju": { "name": "Rajju", "rule": "All seven planets are in movable signs.", "says": "Fond of travel and of living abroad.", "source": "Brihat Jataka 12.2, 12.11" },
-      "musala": { "name": "Musala", "rule": "All seven planets are in fixed signs.", "says": "Self-respect, wealth and many undertakings.", "source": "Brihat Jataka 12.2, 12.11" },
-      "nala": { "name": "Nala", "rule": "All seven planets are in common signs.", "says": "Settled views, wealth and skill.", "source": "Brihat Jataka 12.2, 12.11" },
-      "gola": { "name": "Gola", "rule": "All seven planets are in one sign.", "says": "The book links it with little money and much wandering.", "source": "Brihat Jataka 12.10, 12.19" },
-      "yuga": { "name": "Yuga", "rule": "All seven planets are in two signs.", "says": "The book links it with little money and breaking with tradition.", "source": "Brihat Jataka 12.10, 12.19" },
-      "shula": { "name": "Shula", "rule": "All seven planets are in three signs.", "says": "Courage, and a wish for money that is not met.", "source": "Brihat Jataka 12.10, 12.18" },
-      "kedara": { "name": "Kedara", "rule": "All seven planets are in four signs.", "says": "A living from the land, and usefulness to others.", "source": "Brihat Jataka 12.10, 12.18" },
-      "pasha": { "name": "Pasha", "rule": "All seven planets are in five signs.", "says": "Wealth earned by fair means, with family and helpers.", "source": "Brihat Jataka 12.10, 12.18" },
-      "damini": { "name": "Damini", "rule": "All seven planets are in six signs.", "says": "Generosity, helping others, and cattle.", "source": "Brihat Jataka 12.10, 12.18" },
-      "vallaki": { "name": "Vallaki", "rule": "All seven planets are in seven signs.", "says": "Skill in work, and love of music and dance.", "source": "Brihat Jataka 12.10, 12.17" }
+      "ruchaka": {
+        "name": "Ruchaka",
+        "rule": "Mars is in its own or exaltation sign, in house 1, 4, 7 or 10.",
+        "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.",
+        "source": "Brihat Samhita 69.1–2"
+      },
+      "bhadra": {
+        "name": "Bhadra",
+        "rule": "Mercury is in its own or exaltation sign, in house 1, 4, 7 or 10.",
+        "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.",
+        "source": "Brihat Samhita 69.1–2"
+      },
+      "hamsa": {
+        "name": "Hamsa",
+        "rule": "Jupiter is in its own or exaltation sign, in house 1, 4, 7 or 10.",
+        "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.",
+        "source": "Brihat Samhita 69.1–2"
+      },
+      "malavya": {
+        "name": "Malavya",
+        "rule": "Venus is in its own or exaltation sign, in house 1, 4, 7 or 10.",
+        "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.",
+        "source": "Brihat Samhita 69.1–2"
+      },
+      "shasha": {
+        "name": "Shasha",
+        "rule": "Saturn is in its own or exaltation sign, in house 1, 4, 7 or 10.",
+        "says": "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.",
+        "source": "Brihat Samhita 69.1–2"
+      },
+      "yogakaraka": {
+        "name": "Yogakaraka",
+        "rule": "One planet rules both a kendra (4, 7 or 10) and a trikona (5 or 9).",
+        "says": "The planet gives especially good results in its own periods.",
+        "source": "Laghu Parashari p. 51"
+      },
+      "dharma_karma": {
+        "name": "Dharma-Karma lords",
+        "rule": "The lord of house 9 is in house 10, or the lord of house 10 is in house 9, or both.",
+        "says": "The two lords together give good results.",
+        "source": "Laghu Parashari pp. 48, 53"
+      },
+      "khadga": {
+        "name": "Khadga",
+        "rule": "The lords of houses 2 and 9 are in each other's houses, and the lord of the Lagna is in house 1, 4, 5, 7, 9 or 10.",
+        "says": "Learning, courage, comfort, skill and gratitude.",
+        "source": "Brihat Parashara Hora Shastra 22.30–31"
+      },
+      "sunapha": {
+        "name": "Sunapha",
+        "rule": "A planet other than the Sun is in the sign after the Moon.",
+        "says": "Wealth earned by oneself, intelligence and a good name.",
+        "source": "Brihat Jataka 13.3, 13.5"
+      },
+      "anapha": {
+        "name": "Anapha",
+        "rule": "A planet other than the Sun is in the sign before the Moon.",
+        "says": "Influence, good health, self-control and a good name.",
+        "source": "Brihat Jataka 13.3, 13.5"
+      },
+      "durudhura": {
+        "name": "Durudhura",
+        "rule": "Planets other than the Sun are in the signs on both sides of the Moon.",
+        "says": "Comfort, wealth, vehicles and generosity.",
+        "source": "Brihat Jataka 13.3, 13.6"
+      },
+      "kemadruma": {
+        "name": "Kemadruma",
+        "rule": "No planet other than the Sun is in the signs on either side of the Moon.",
+        "says": "The book links it with hardship and with working under others.",
+        "source": "Brihat Jataka 13.3, 13.6"
+      },
+      "gajakesari": {
+        "name": "Gajakesari",
+        "rule": "Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon.",
+        "says": "Wealth, intelligence, good qualities and favour from those in power.",
+        "source": "Brihat Parashara Hora Shastra 22.1–2"
+      },
+      "adhi": {
+        "name": "Adhi",
+        "rule": "Mercury, Jupiter and Venus are all in the 6th, 7th or 8th sign from the Moon.",
+        "says": "A position of command, comfort, and long and healthy life.",
+        "source": "Brihat Jataka 13.2"
+      },
+      "veshi": {
+        "name": "Veshi",
+        "rule": "A planet other than the Moon is in the sign after the Sun.",
+        "source": "Brihat Parashara Hora Shastra 22.60"
+      },
+      "voshi": {
+        "name": "Voshi",
+        "rule": "A planet other than the Moon is in the sign before the Sun.",
+        "source": "Brihat Parashara Hora Shastra 22.60"
+      },
+      "ubhayachari": {
+        "name": "Ubhayachari",
+        "rule": "Planets other than the Moon are in the signs on both sides of the Sun.",
+        "source": "Brihat Parashara Hora Shastra 22.60"
+      },
+      "amala": {
+        "name": "Amala",
+        "rule": "Mercury, Jupiter or Venus is in the tenth from the Lagna or from the Moon.",
+        "says": "A lasting good name, generosity and helpfulness.",
+        "source": "Brihat Parashara Hora Shastra 22.3–5"
+      },
+      "vasumat_lagna": {
+        "name": "Benefics in growing houses, from the Lagna",
+        "rule": "Mercury, Jupiter and Venus are all in houses 3, 6, 10 or 11.",
+        "says": "Great wealth. The book says this outweighs a Kemadruma.",
+        "source": "Brihat Jataka 13.9"
+      },
+      "vasumat_moon": {
+        "name": "Benefics in growing places, from the Moon",
+        "rule": "Mercury, Jupiter and Venus are all in the 3rd, 6th, 10th or 11th sign from the Moon.",
+        "says": "Wealth. The book says this outweighs a Kemadruma.",
+        "source": "Brihat Jataka 13.9"
+      },
+      "mangal_dosha": {
+        "name": "Mangal Dosha",
+        "rule": "Mars is in house 1, 4, 7, 8 or 12.",
+        "says": "The book treats it as a fault for marriage. It also allows the marriage when both people have it, or when many Gunas match.",
+        "source": "Muhurta Prakash 87–89"
+      },
+      "gada": {
+        "name": "Gada",
+        "rule": "All seven planets fill two kendras that are next to each other.",
+        "says": "Religious rites, and steady effort for wealth.",
+        "source": "Brihat Jataka 12.4, 12.13"
+      },
+      "shakata": {
+        "name": "Shakata",
+        "rule": "All seven planets fill houses 1 and 7.",
+        "says": "A living from vehicles, with some illness.",
+        "source": "Brihat Jataka 12.4, 12.13"
+      },
+      "vihaga": {
+        "name": "Vihaga",
+        "rule": "All seven planets fill houses 4 and 10.",
+        "says": "Travel and carrying messages.",
+        "source": "Brihat Jataka 12.4, 12.13"
+      },
+      "shringataka": {
+        "name": "Shringataka",
+        "rule": "All seven planets fill houses 1, 5 and 9.",
+        "says": "Happiness later in life.",
+        "source": "Brihat Jataka 12.4, 12.13"
+      },
+      "hala": {
+        "name": "Hala",
+        "rule": "All seven planets fill three houses that form a triangle without the Lagna.",
+        "says": "A living from the land.",
+        "source": "Brihat Jataka 12.4, 12.13"
+      },
+      "kamala": {
+        "name": "Kamala",
+        "rule": "All seven planets fill all four kendras.",
+        "says": "Fame, happiness and many abilities.",
+        "source": "Brihat Jataka 12.5, 12.14"
+      },
+      "vapi": {
+        "name": "Vapi",
+        "rule": "All seven planets fill houses 2, 5, 8 and 11, or houses 3, 6, 9 and 12.",
+        "says": "Modest comfort for a long time, and saving.",
+        "source": "Brihat Jataka 12.5, 12.14"
+      },
+      "yupa": {
+        "name": "Yupa",
+        "rule": "All seven planets fill houses 1 to 4.",
+        "says": "Generosity and great religious rites.",
+        "source": "Brihat Jataka 12.7, 12.15"
+      },
+      "ishu": {
+        "name": "Ishu",
+        "rule": "All seven planets fill houses 4 to 7.",
+        "says": "Work with weapons or as a guard.",
+        "source": "Brihat Jataka 12.7, 12.15"
+      },
+      "shakti": {
+        "name": "Shakti",
+        "rule": "All seven planets fill houses 7 to 10.",
+        "says": "The book links it with little money and comfort.",
+        "source": "Brihat Jataka 12.7, 12.15"
+      },
+      "danda": {
+        "name": "Danda",
+        "rule": "All seven planets fill houses 10 to 1.",
+        "says": "Work in service, and distance from loved ones.",
+        "source": "Brihat Jataka 12.7, 12.15"
+      },
+      "nau": {
+        "name": "Nau",
+        "rule": "All seven planets fill houses 1 to 7.",
+        "says": "Wide fame, happiness at times, and thrift.",
+        "source": "Brihat Jataka 12.8, 12.16"
+      },
+      "kuta": {
+        "name": "Kuta",
+        "rule": "All seven planets fill houses 4 to 10.",
+        "says": "Work as a guard, and untruthfulness.",
+        "source": "Brihat Jataka 12.8, 12.16"
+      },
+      "chhatra": {
+        "name": "Chhatra",
+        "rule": "All seven planets fill houses 7 to 1.",
+        "says": "Makes one's people happy; comfort later in life.",
+        "source": "Brihat Jataka 12.8, 12.16"
+      },
+      "chapa": {
+        "name": "Chapa",
+        "rule": "All seven planets fill houses 10 to 4.",
+        "says": "Courage, and comfort early and late in life.",
+        "source": "Brihat Jataka 12.8, 12.16"
+      },
+      "ardha_chandra": {
+        "name": "Ardha Chandra",
+        "rule": "All seven planets fill seven houses in a row that do not start from a kendra.",
+        "says": "Liked and respected by all, with a pleasing appearance.",
+        "source": "Brihat Jataka 12.8, 12.17"
+      },
+      "samudra": {
+        "name": "Samudra",
+        "rule": "All seven planets fill the six even houses.",
+        "says": "Prosperity and comfort.",
+        "source": "Brihat Jataka 12.9, 12.17"
+      },
+      "chakra": {
+        "name": "Chakra",
+        "rule": "All seven planets fill the six odd houses.",
+        "says": "Very high rank.",
+        "source": "Brihat Jataka 12.9, 12.17"
+      },
+      "srak": {
+        "name": "Srak (Mala)",
+        "rule": "All seven planets are placed so that Mercury, Jupiter and Venus fill three kendras, and the Sun, Mars and Saturn are in none.",
+        "says": "Comfort and enjoyment.",
+        "source": "Brihat Jataka 12.2, 12.11"
+      },
+      "sarpa": {
+        "name": "Sarpa",
+        "rule": "All seven planets are placed so that the Sun, Mars and Saturn fill three kendras, and Mercury, Jupiter and Venus are in none.",
+        "says": "The book links it with many troubles.",
+        "source": "Brihat Jataka 12.2, 12.11"
+      },
+      "rajju": {
+        "name": "Rajju",
+        "rule": "All seven planets are in movable signs.",
+        "says": "Fond of travel and of living abroad.",
+        "source": "Brihat Jataka 12.2, 12.11"
+      },
+      "musala": {
+        "name": "Musala",
+        "rule": "All seven planets are in fixed signs.",
+        "says": "Self-respect, wealth and many undertakings.",
+        "source": "Brihat Jataka 12.2, 12.11"
+      },
+      "nala": {
+        "name": "Nala",
+        "rule": "All seven planets are in common signs.",
+        "says": "Settled views, wealth and skill.",
+        "source": "Brihat Jataka 12.2, 12.11"
+      },
+      "gola": {
+        "name": "Gola",
+        "rule": "All seven planets are in one sign.",
+        "says": "The book links it with little money and much wandering.",
+        "source": "Brihat Jataka 12.10, 12.19"
+      },
+      "yuga": {
+        "name": "Yuga",
+        "rule": "All seven planets are in two signs.",
+        "says": "The book links it with little money and breaking with tradition.",
+        "source": "Brihat Jataka 12.10, 12.19"
+      },
+      "shula": {
+        "name": "Shula",
+        "rule": "All seven planets are in three signs.",
+        "says": "Courage, and a wish for money that is not met.",
+        "source": "Brihat Jataka 12.10, 12.18"
+      },
+      "kedara": {
+        "name": "Kedara",
+        "rule": "All seven planets are in four signs.",
+        "says": "A living from the land, and usefulness to others.",
+        "source": "Brihat Jataka 12.10, 12.18"
+      },
+      "pasha": {
+        "name": "Pasha",
+        "rule": "All seven planets are in five signs.",
+        "says": "Wealth earned by fair means, with family and helpers.",
+        "source": "Brihat Jataka 12.10, 12.18"
+      },
+      "damini": {
+        "name": "Damini",
+        "rule": "All seven planets are in six signs.",
+        "says": "Generosity, helping others, and cattle.",
+        "source": "Brihat Jataka 12.10, 12.18"
+      },
+      "vallaki": {
+        "name": "Vallaki",
+        "rule": "All seven planets are in seven signs.",
+        "says": "Skill in work, and love of music and dance.",
+        "source": "Brihat Jataka 12.10, 12.17"
+      }
     }
   },
   "muhurat": {
@@ -512,5 +1025,73 @@
     "email_address_invalid": "Check the email address.",
     "link_expired": "This link has expired or was already used. Ask for a new one.",
     "too_many_requests": "Too many tries. Wait a few minutes and try again."
+  },
+  "reports": {
+    "change": "Change the details",
+    "for": "{date}, {place}",
+    "needsTime": "These dates need a birth time that is known closely enough. Without one, none are shown.",
+    "none": "No period falls in this window.",
+    "lifeJourney": {
+      "intro": "See which planetary periods ran over the past 15 years, and which come next.",
+      "submit": "Show my Life Journey",
+      "past": "The past {years} years",
+      "future": "{years, plural, one {The next year} other {The next # years}}",
+      "note": "These are calculated Vimshottari Mahadasha periods from MEDHODYA's own engine. They do not show that an event happened or will happen. A reading for personal life, family and career will be added only after its rules have a checked source and a reviewer.",
+      "privacy": "Your birth details are used once for this calculation. They are not saved or sent to another service."
+    },
+    "career": {
+      "intro": "See what an old book says about your chart and work, with its source.",
+      "submit": "Show my career chart",
+      "positions": "Positions",
+      "d1": "Birth chart (D1)",
+      "house": "House",
+      "d10": "Dashamsha (D10)",
+      "planet": "Planet",
+      "unsettled": "Not settled",
+      "periods": "The next {years} years",
+      "note": "These are calculated positions and dates. The dates do not say what will happen.",
+      "book": {
+        "title": "What the book says about work",
+        "intro": "Brihat Jataka, chapter 10, first looks for a planet in the 10th sign from the Lagna or the Moon. Only if there is none does it turn to the Navamsas of the lords of the 10th.",
+        "from": {
+          "lagna": "the Lagna",
+          "moon": "the Moon",
+          "sun": "the Sun"
+        },
+        "tenth": "In the 10th from {from}",
+        "navamsa": "Lord of the Navamsa where the lord of the 10th from {from} stands",
+        "bookSays": "The book says: {says}",
+        "maybe": "Only for part of the time range you gave",
+        "person": {
+          "sun": "wealth comes through the father.",
+          "moon": "wealth comes through the mother.",
+          "mars": "wealth comes from an enemy.",
+          "mercury": "wealth comes through a friend.",
+          "jupiter": "wealth comes through a brother.",
+          "venus": "wealth comes through the wife, or women.",
+          "saturn": "wealth comes through a servant."
+        },
+        "trade": {
+          "sun": "perfumes, gold, wool, medicine and the like.",
+          "moon": "farming, things from water such as pearls, or support from women.",
+          "mars": "metals and minerals, fire, weapons, and acts of courage.",
+          "mercury": "writing, accounts, poetry and crafts.",
+          "jupiter": "priests, the learned and the gods, mines, and good deeds.",
+          "venus": "gems, silver, cows and buffaloes.",
+          "saturn": "hard labour, work that causes hurt, carrying loads, and humble crafts."
+        },
+        "standing": {
+          "friend": "It stands in a friend's sign: the wealth comes through a friend.",
+          "enemy": "It stands in an enemy's sign: the wealth comes through an enemy.",
+          "own": "It stands in its own sign: the wealth comes through one's own house."
+        },
+        "sunExalted": "The Sun is in its exaltation sign: if it is also strong, the wealth comes by one's own power.",
+        "manyWays": "Mercury, Jupiter and Venus are all in the 11th, the Lagna or the 2nd: if they are strong, the book says wealth comes in many ways.",
+        "source": "Brihat Jataka 10.1 to 10.4, translated by N. Chidambaram Iyer, pp. 110 to 112",
+        "care": "The book is about 1,500 years old and speaks of the work of its time. Do not choose or leave a job because of this page.",
+        "review": "A Jyotish reviewer has not confirmed these rules yet. Planet strength is not weighed.",
+        "unsettled": "This rule needs a birth time, so nothing is shown."
+      }
+    }
   }
 }
