@@ -101,7 +101,7 @@ export function TopicReportView({ report, full = false }: { report: TopicReport;
                   <li key={r.id + i} className="py-3">
                     <p className="font-semibold">{name.rule(r)}</p>
                     <p className="text-sm text-soft">
-                      {[t("ruleSource", { source: r.source, verse: r.verse }), name.status(r), !r.certain && t("maybe")].filter(Boolean).join(" · ")}
+                      {[t("ruleSource", { source: r.source, verse: r.verse }), name.status(r), !r.certain && t("maybe")].filter(Boolean).join(", ")}
                     </p>
                     {r.approved && r.exceptions.map((e) => <p key={e} className="text-sm">{t("exception", { text: e })}</p>)}
                     {r.page_url && (
@@ -239,7 +239,7 @@ function Said({ title, said, report }: { title: string; said: Statement[]; repor
               <span className="block first-letter:uppercase">{s.text}</span>
               {rule && (
                 <span className="block text-sm text-soft">
-                  {[name.rule(rule), rule.source, rule.verse].join(" · ")}
+                  {[name.rule(rule), rule.source, rule.verse].join(", ")}
                 </span>
               )}
             </li>

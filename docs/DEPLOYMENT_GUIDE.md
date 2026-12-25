@@ -59,5 +59,8 @@ A copy of the Kundli page for trying it on a phone. It has no accounts and no da
 | `MEDHODYA_TEST_SITE` | `true` | The API starts without a database and leaves out the account endpoints |
 | `PORT` | `8000` | The port the container listens on |
 | `FORWARDED_ALLOW_IPS` | `*` | The container can only be reached through Vercel, which overwrites `X-Forwarded-For` |
+| `GEMINI_API_KEY` | Optional, Sensitive | Lets Gemini word general answers for people who allow it. Without it everything else works |
+
+Never set `MEDHODYA_SHOW_CANDIDATE_READINGS` there. The API refuses to start with both.
 
 Rate limits are counted in each container's memory, so they are looser when Vercel runs more than one.

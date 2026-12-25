@@ -7,12 +7,13 @@ Twenty old printed books can be searched at `/features/library`, on two shelves 
 
 - **Rights:** only prints from 1860 to 1930. Each printing year and translator is recorded, but no lawyer has cleared them. GRETIL's typed Sanskrit is left out until there is written permission.
 - **Text:** `scripts/build_library.py` reads page text made afresh with Tesseract from the page images, because Archive.org's own machine text was too rough. Words that the machine misread on pages quoted by the Companion were corrected against the image and are listed as `fixes`. Other pages are not proofread, so every passage links to its scan.
-- **Search:** SQLite FTS5 files inside the API, one for each shelf. [`glossary.txt`](../apps/api/medhodya/data/glossary.txt) joins the spellings of one idea, so "शनि", "shani" and "Saturn" find the same pages. Passages in which the words stand close together come first. No embeddings, no AI, no outside service and no running cost.
+- **Search:** SQLite FTS5 files inside the API, one for each shelf. [`glossary.txt`](../apps/api/medhodya/data/glossary.txt) joins the spellings of one idea, so "शनि", "shani" and "Saturn" find the same pages. Passages in which the words stand close together come first. No outside service and no running cost.
+- **Search by meaning:** the Companion and the reports also use word vectors that `scripts/build_vectors.py` makes from the books themselves (TF-IDF, then a singular value decomposition). They know which words keep the same company in these 20 books, and nothing beyond. A stronger multilingual model could not be downloaded here and may not fit the free hosting. Both result lists are joined, then ranked again by how many of the question's rarer words a passage holds. Figures: [EVALUATION.md](EVALUATION.md).
 - **Review:** no Jyotishi has reviewed any passage, and the page says so. A passage is a quotation from an old book, never a rule of the engine.
 
-The review desk, rule extraction and database tables below are not built.
+The upload of books, the jobs and the database tables below are not built. Rules and their review work from files: see [RULE_SOURCES.md](RULE_SOURCES.md).
 
-To add a book: put it in `library_books.toml`, make one text file for each scanned page (`0001.txt` and so on), and run `python -I scripts/build_library.py FOLDER`.
+To add a book: put it in `library_books.toml`, make one text file for each scanned page (`0001.txt` and so on), and run `python -I scripts/build_library.py FOLDER`, then `uv run python scripts/build_vectors.py`. The API refuses vectors that are older than their library.
 
 ## What we hold
 | Set | Contents | State |

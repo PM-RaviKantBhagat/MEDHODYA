@@ -117,7 +117,7 @@ export function Desk() {
                     <button type="button" className={`w-full px-3 py-2.5 text-left hover:bg-raised ${r.id === picked ? "bg-raised" : ""}`} aria-pressed={r.id === picked} onClick={() => setPicked(r.id)}>
                       <span className="block font-semibold">{label(r)}</span>
                       <span className="block text-sm text-soft">
-                        {[r.edition.title, r.passages[0]?.verse !== r.edition.title && r.passages[0]?.verse, t(`status.${r.status}`)].filter(Boolean).join(" · ")}
+                        {[r.edition.title, r.passages[0]?.verse !== r.edition.title && r.passages[0]?.verse, t(`status.${r.status}`)].filter(Boolean).join(", ")}
                       </span>
                     </button>
                   </li>

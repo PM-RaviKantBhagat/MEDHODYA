@@ -2,6 +2,27 @@
 
 Where each table and rule in the engine comes from. The texts were read from scans turned into text by a computer, so a person must compare each passage with the page image. **No Jyotish reviewer has approved anything here yet**, and the site says so beside each result.
 
+## How a rule gets approved
+No rule is approved yet.
+
+```mermaid
+stateDiagram-v2
+  candidate --> evidence_verified: its quote is found on the page (a test)
+  evidence_verified --> expert_review
+  candidate --> expert_review
+  expert_review --> approved: the reviewer
+  expert_review --> rejected: the reviewer, with a reason
+  approved --> active: the reviewer
+  active --> revoked: the reviewer, with a reason
+```
+
+- **Where rules are:** [`rules.toml`](../apps/api/medhodya/data/rules/rules.toml) and the readings' own files. [`rules/`](../apps/api/medhodya/rules/__init__.py) puts them in one list.
+- **Who may decide:** only people the founder names in [`reviewers.toml`](../apps/api/medhodya/data/rules/reviewers.toml). An AI is never one.
+- **The desk:** `/review` shows each rule beside its page, its words in both languages, open questions and history, and which rules a birth meets. The reviewer's decisions are downloaded as a file. Nothing on the desk changes the site.
+- **Applying them:** `uv run python scripts/apply_review.py FILE` checks the file; `--write` adds it to `reviews.jsonl` and takes it out again if the rule tests fail. The change then goes through a pull request, under a person's name. The script checks that a named person is given. It cannot prove who made the file, so whoever merges it confirms that with the reviewer.
+- **What an approval covers:** exactly the words, condition and passages at that moment. If any of them changes, the approval ends by itself.
+- **What users see:** a rule speaks only when it is active, the rules it depends on are active, and its school is switched on in `reviewers.toml`. Only `parashari` is on. Almost all rules on people's lives are Varahamihira's, so approving them is not enough to show them.
+
 ## Vimshottari Dasha
 
 Built in [`dasha.py`](../packages/engine/medhodya_engine/dasha.py).
@@ -138,9 +159,9 @@ Built in [`career.py`](../packages/engine/medhodya_engine/career.py) as `career-
 
 Rules are in [`readings.py`](../packages/engine/medhodya_engine/readings.py) as `readings-2026.1`. The words are in [`readings.toml`](../apps/api/medhodya/data/readings.toml): 195 entries in Hindi and English, each with scan, verse and usually a short quote. Built for Kundli, Career, Life Journey, Marriage matching and the Companion. No AI runs in the app for this. The wording was drafted with Claude from the pages and is **not reviewed**.
 
-**Every rule is a candidate, so users do not see any reading yet.** They see which places in their chart the book speaks of, and the pages. The API leaves the words out unless `MEDHODYA_SHOW_CANDIDATE_READINGS=true`, which is for local work and the reviewer only. `candidates()` in [`knowledge/readings.py`](../apps/api/medhodya/knowledge/readings.py) gives each rule as a record for the review: id, tradition, condition, what it needs, interpretation in both languages, passages, edition, textual support, contradictions, status and reviewer fields.
+**Every rule is a candidate, so users do not see any reading yet.** They see which places in their chart the book speaks of, and the pages. The API leaves the words out unless `MEDHODYA_SHOW_CANDIDATE_READINGS=true`, which is for local work only; the test site refuses to start with it. `candidates()` in [`knowledge/readings.py`](../apps/api/medhodya/knowledge/readings.py) gives each rule as a record for the review: id, tradition, condition, what it needs, interpretation in both languages, passages, edition, textual support, contradictions, status and reviewer fields.
 
-The rules for the kind of Dasha, the shares of verse 20.11, house lords, Rahu and Ketu, and planets lost in the Sun's light are code in the engine. They have no record in `candidates()` and also need approval. They are withheld with the rest.
+The rules for the kind of Dasha, the shares of verse 20.11, house lords, Rahu and Ketu, and planets lost in the Sun's light are code in the engine. Their records are in `rules.toml`, and they need approval like the rest.
 
 Pages of Brihat Jataka (Iyer, 1885) and Jataka Chandrika (Suryanarain Row, 1900) were compared with their page images. The image of Iyer p. 144 (verse 14.5) is blurred, so that verse rests on the computer text.
 

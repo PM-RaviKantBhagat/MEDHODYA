@@ -23,7 +23,7 @@ flowchart TB
   J --> F[(Private file storage: book scans)]
 ```
 
-The Library and the Companion do not use the database, the worker or an AI provider yet. The API reads two SQLite files and a list of written answers that ship inside it (`apps/api/medhodya/data/`).
+The Library, reports and Companion do not use the database or the worker. The API reads files that ship inside it (`apps/api/medhodya/data/`): the books with their word vectors, written answers, rules and the record of reviews. An AI provider is optional. How an answer is made today: [AI_ENGINE_IMPLEMENTATION_AUDIT.md](AI_ENGINE_IMPLEMENTATION_AUDIT.md).
 
 ## Rules the code must obey
 1. `engine/` imports nothing from the API, database or AI packages. A CI import check fails the build otherwise.
@@ -37,9 +37,8 @@ The Library and the Companion do not use the database, the worker or an AI provi
 ## Repository layout
 ```
 apps/web/            Next.js app; messages/hi.json, messages/en.json
-apps/api/medhodya/   routes/ services/ knowledge/ assistant/ db/
+apps/api/medhodya/   routes/ services/ knowledge/ rules/ predict/ ai/ data/
 packages/engine/     birth, astronomy, zodiac, chart, dasha, panchang, matching, muhurat, yogas, career, ashtakavarga, shadbala, readings, vargas, transits; conventions/ holds versioned settings. Later: rules
-data/rules/          exported approved rule sets, for review in Git
 supabase/migrations/ numbered SQL
 tests/               golden/ engine/ api/ security/ assistant/ e2e/
 docs/
@@ -64,3 +63,4 @@ docs/
 | 6 | Provider-neutral AI adapter | One vendor's SDK everywhere | Yes |
 | 7 | Guests are not stored | Anonymous accounts: personal data with no owner to ask | Yes |
 | 8 | Sign-in session kept in browser storage; pages with personal data load it from the API | Session cookies: the site renders no personal data on the server, so they would add code without a benefit yet | Yes |
+| 9 | Books, vectors and reviews as files in the API; chats on the device | Hosted Postgres with pgvector: no MEDHODYA database exists, and the free plan is full | Yes |

@@ -1,18 +1,27 @@
 # AI Jyotish Companion
 
-## Built so far: a Companion without AI
-The founder asked for no running cost, so the Companion at `/features/companion` uses no AI model and no outside service. It is open to guests.
+## Built so far
+The Companion at `/features/companion` is a conversation, open to guests. It works in full without an AI service. Google's Gemini can word some answers if a key is set and the person allows it.
 
-1. The question is read with the Library's glossary, in Hindi, English or Hindi typed in English letters.
-2. If it fits one of the answers in [`answers.toml`](../apps/api/medhodya/data/answers.toml), that answer is shown. The answers were written ahead of time in both languages, each from quoted pages that were compared with the page image.
-3. Otherwise the closest passages of the Library are shown as printed, with a note that there is no ready answer.
-4. Questions about the asker's own chart, future, marriage or work are answered with what cannot be known, and a birth form is offered below. It shows which places in that chart Brihat Jataka speaks of, matched by the engine (`POST /readings`). What the book says stays hidden until a Jyotishi approves the rules. Questions about health, death, children and money get no such form, and signs of distress bring the Tele-MANAS helpline, 14416.
+1. **Danger first.** Signs of distress bring the Tele-MANAS helpline, 14416. Death, illness, pregnancy, children and gambling are never read from a chart.
+2. **Questions about one's own chart** go to the engine and the approved rules ([`predict/report.py`](../apps/api/medhodya/predict/report.py)). Without a connected chart, the Companion asks for one. The person must agree first. This path never uses an AI.
+3. **Written answers.** A question that fits one of the answers in [`answers.toml`](../apps/api/medhodya/data/answers.toml) gets it. They were written ahead of time in both languages, from quoted pages that were compared with the page image.
+4. **The Library**, by word and by meaning ([`retrieve.py`](../apps/api/medhodya/knowledge/retrieve.py)). The passages are shown as printed.
+5. **Gemini, only after a yes.** It gets the general question and the passages from step 4, and nothing else. [`guard.py`](../apps/api/medhodya/ai/guard.py) holds back questions with names, dates, numbers, contact details or words such as "my". Each paragraph is checked before it is shown: it must name a passage, its quotations, planets, signs and houses must be in that passage, and it may not promise, frighten or give percentages. If a paragraph fails, it is dropped. If all fail, or the limit is reached, the passages are shown.
 
-The Companion itself never states a planetary position, Dasha, score or time. They come from the engine. Questions are not stored or logged. The answers are marked as not reviewed until a Jyotishi approves them. [`companion_questions.py`](../tests/api/companion_questions.py) holds about 250 test questions with the answer each must get. They were used to tune the matching, so real questions will be missed more often than these.
+Answers from Gemini are kept in the API's memory, so that the same question does not use the limit twice. Written answers and book searches need no such memory.
 
-To add an answer: add it to `answers.toml` with its quotes and to the test questions. The tests check that each quote stands on the page named.
+**What the check cannot do:** it compares words, not meaning. A sentence can pass and still misread its passage. The page says that an AI worded it, and gives the sources.
 
-Everything below is the design for an AI service, if one is added later. It would take the place of step 3 and keep the same page.
+**Memory.** A follow-up such as "and the next five years?" keeps the subject; the page sends the last few questions with it. Conversations and the chart live in the page. Two separate boxes keep them in the browser's storage. The person can rename, download, clear and delete conversations, and disconnect the chart. "What I know about you" lists what the person said apart from what the Companion took the talk to be about.
+
+**Not stored or logged:** questions, answers and birth details. A rating logs the kind of answer and the choice.
+
+Settings: `GEMINI_API_KEY`, `MEDHODYA_GEMINI_MODELS` (tried in order) and `MEDHODYA_AI_DAILY_LIMIT` (200 requests a day in each running copy). On the free tier Google may keep, read and use what it is sent, which is why nothing personal may go there.
+
+The written answers are marked as not reviewed until a Jyotishi approves them. [`companion_questions.py`](../tests/api/companion_questions.py) holds about 250 test questions with the answer each must get. They were used to tune the matching, so real questions will be missed more often. To add an answer: add it to `answers.toml` with its quotes and to the test questions.
+
+Everything below is the older design, for a paid AI service that also answers about a person's chart, with accounts and a database. None of it is built.
 
 ## One answer, step by step
 1. Check sign-in, daily limit and consent for AI processing.
