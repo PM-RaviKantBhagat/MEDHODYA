@@ -95,7 +95,7 @@ def _request(path: str, payload: dict[str, Any]) -> dict[str, Any]:
         if data.get("statusCode", 200) >= 400 or not isinstance(data.get("output"), dict):
             raise ValueError("Unexpected provider response")
         return data["output"]
-    except (httpx.HTTPError, ValueError, KeyError):
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
         # Never include request bodies or provider response text: they may contain birth data.
         raise ApiError(503, ErrorCode.service_unavailable) from None
 
