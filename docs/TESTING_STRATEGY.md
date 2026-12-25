@@ -4,7 +4,7 @@ A passing build proves the code runs, not that a chart is right.
 
 | Layer | Compared with | Pass mark |
 |---|---|---|
-| Astronomy | Full Swiss Ephemeris files and JPL Horizons | Planets within 1", Moon and ascendant within 3", 1900 to 2050 |
+| Astronomy | Full Swiss Ephemeris files; JPL Horizons still to do | Planets within 1", Moon and ascendant within 3", 1900 to 2050 |
 | Time | Hand-worked Indian cases: 1890s, 1941 to 1945, 1947, pre-1956, births abroad in clock changes | Exact |
 | Nakshatra, Pada, divisions | Calculated boundaries at exact edges and one arcsecond either side | Exact |
 | Dasha | Independent second implementation | Within 1 minute; periods join with no gap and total 120 years |
@@ -26,4 +26,17 @@ The 200 chart profiles use synthetic or published birth data, never real users'.
   - API: every endpoint without a token, with forged tokens and with two users; deletion, checked by searching every table in the database for the deleted user; logs free of personal data.
   - Browser: the full journey from sign-up to deletion in Hindi and in English at 360 pixels wide, with automated accessibility checks.
 
-Not done: a manual accessibility pass, a check of the Hindi by an independent reader, real phones, load tests. No astronomy or Jyotish code exists yet to test.
+- Engine: 200 invented births from 1801 to 2025 against Swiss Ephemeris 2.10 with its full planet files.
+
+| | Largest difference | Pass mark |
+|---|---|---|
+| Sun, Mars, Mercury, Jupiter, Venus, Saturn, Rahu | under 0.4" | 1" |
+| Moon | 0.3" | 3" |
+| Lagna | 2.7" | 3" |
+| Sign, Nakshatra, Pada, house, D9, D10, retrograde | no mismatch in 200 charts | exact |
+
+  The set has 120 births in India, 40 worldwide, 25 before 1900 and 15 between 60 and 66 degrees north. Swiss Ephemeris runs only on a developer's machine through `tests/golden/make_reference.py`; the repository keeps the numbers. Both programs use planet data that goes back to JPL, so this checks our calculation, not JPL's data.
+
+  This shows the arithmetic agrees with a second program. It does not show that the chosen conventions suit a given tradition: a Jyotish reviewer must confirm those. For dates in the future, Moon and Lagna are less certain because the Earth's rotation can only be predicted; Lagna differed by up to 32" by 2050.
+
+Not done: JPL Horizons, a manual accessibility pass, a check of the Hindi by an independent reader, real phones, load tests. 

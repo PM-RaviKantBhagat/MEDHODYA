@@ -2,7 +2,7 @@
 
 A free Vedic Jyotish platform for India, in Hindi and English: reproducible chart calculations, traditional interpretations with sources, and an AI companion that explains but never calculates.
 
-**Status: Phase 1, the foundation.** Accounts work in Hindi and English. Charts, Panchang, matching and the companion are not built yet, and the site says so. Nothing is hosted.
+**Status: Phase 1, the foundation.** Accounts work in Hindi and English. The calculation engine works and is tested, but no page uses it yet. Panchang, matching and the companion are not built, and the site says so. Nothing is hosted.
 
 Astrology is a traditional interpretive system. Its predictions are not scientifically established.
 

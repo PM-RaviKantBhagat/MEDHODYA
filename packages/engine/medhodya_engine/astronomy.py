@@ -1,0 +1,147 @@
+"""Where the planets are, from JPL DE440 through Skyfield. Reads local files only.
+
+Longitudes are apparent, geocentric and measured on the ecliptic of date. Sidereal longitude is
+(true tropical longitude - nutation) - mean ayanamsa, so nutation cancels out of the zodiac.
+"""
+
+from dataclasses import dataclass
+from datetime import datetime
+from functools import lru_cache
+from importlib.metadata import version
+from importlib.resources import files
+from typing import Any
+
+import numpy as np
+from numpy.typing import NDArray
+from skyfield.api import load, load_file
+from skyfield.framelib import ecliptic_frame
+
+from medhodya_engine.conventions import Conventions
+
+Array = NDArray[np.float64]
+EPHEMERIS_VERSION = f"DE440 (naif-de440 {version('naif-de440')}, skyfield {version('skyfield')})"
+PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
+# DE440 gives Mars, Jupiter and Saturn as the centre of planet plus moons; the difference is far below 0.1".
+_TARGETS = {
+    "sun": "sun", "moon": "moon", "mars": "mars barycenter", "mercury": "mercury",
+    "jupiter": "jupiter barycenter", "venus": "venus", "saturn": "saturn barycenter",
+}  # fmt: skip
+_J2000 = 2451545.0
+_SPEED_STEP = 0.005  # days either side
+_UTC_BEGAN = datetime(1972, 1, 1)
+
+
+@lru_cache
+def _ephemeris() -> Any:
+    return load_file(str(files("naif_de440") / "de440.bsp"))
+
+
+@lru_cache
+def _timescale() -> Any:
+    return load.timescale(builtin=True)  # tables shipped inside Skyfield; nothing is downloaded
+
+
+def _julian_day(moment: datetime) -> float:
+    midnight = moment.replace(hour=0, minute=0, second=0, microsecond=0)
+    return moment.toordinal() + 1721424.5 + (moment - midnight).total_seconds() / 86400
+
+
+def times(moments: list[datetime]) -> Any:
+    """Skyfield times for naive UTC datetimes.
+
+    Clocks followed the Earth's rotation (UT1) before leap seconds began in 1972. Skyfield's own UTC runs
+    leap seconds backwards from there, which would put births around 1900 off by 45 seconds.
+    """
+    ts = _timescale()
+    days = np.array([_julian_day(m) for m in moments])
+    old = ts.ut1_jd(days).tt
+    whole = [m.replace(hour=0, minute=0, second=0, microsecond=0) for m in moments]
+    seconds = [(m - w).total_seconds() for m, w in zip(moments, whole, strict=True)]
+    new = ts.utc([w.year for w in whole], [w.month for w in whole], [w.day for w in whole], 0, 0, seconds).tt
+    return ts.tt_jd(np.where([m < _UTC_BEGAN for m in moments], old, new))
+
+
+def _precession(tt: Array) -> Array:
+    """General precession in longitude since J2000, IAU 2006, in degrees."""
+    t = (tt - _J2000) / 36525
+    return np.asarray((5028.796195 * t + 1.1054348 * t**2 + 0.00007964 * t**3) / 3600)
+
+
+def ayanamsa(tt: Array, conventions: Conventions) -> Array:
+    anchor = np.array(conventions.ayanamsa_anchor_tt)
+    return np.asarray(conventions.ayanamsa_anchor_degrees + _precession(tt) - _precession(anchor))
+
+
+def _nutation_and_obliquity(t: Any) -> tuple[Array, Array]:
+    """Nutation in longitude, and true obliquity, in degrees."""
+    d_psi, d_eps = t._nutation_angles_radians
+    c = (t.tdb - _J2000) / 36525
+    mean = 84381.406 - 46.836769 * c - 0.0001831 * c**2 + 0.00200340 * c**3  # IAU 2006, arcseconds
+    return np.degrees(d_psi), mean / 3600 + np.degrees(d_eps)
+
+
+def _node(t: Any, node_type: str) -> Array:
+    """Rahu on the mean equinox of date, in degrees."""
+    if node_type == "mean":
+        c = (t.tt - _J2000) / 36525
+        return np.asarray(125.0445479 - 1934.1362891 * c + 0.0020754 * c**2 + c**3 / 467441 - c**4 / 60616000)
+    # True node: where the plane of the Moon's motion at this instant crosses the ecliptic of date.
+    # The plane is taken from positions a minute apart, both seen in the frame of the middle instant.
+    ts = _timescale()
+    rotation = ecliptic_frame.rotation_at(t)
+    moon, earth = _ephemeris()["moon"], _ephemeris()["earth"]
+    step = 1 / 1440
+    before, after = (
+        np.einsum("ij...,j...->i...", rotation, (moon - earth).at(ts.tt_jd(t.tt + d)).position.km)
+        for d in (-step, step)
+    )
+    x, y, _ = np.cross(before, after, axis=0)
+    return np.asarray(np.degrees(np.arctan2(x, -y)) - _nutation_and_obliquity(t)[0])
+
+
+@dataclass(frozen=True)
+class Sky:
+    """Sidereal longitudes in degrees, one value per moment."""
+
+    longitudes: dict[str, Array]
+    speeds: dict[str, Array]  # degrees a day along the sidereal zodiac
+    ascendant: Array
+    ayanamsa: Array
+
+
+def _longitudes(t: Any, conventions: Conventions) -> dict[str, Array]:
+    correction = _nutation_and_obliquity(t)[0] + ayanamsa(t.tt, conventions)
+    observer = _ephemeris()["earth"].at(t)
+    found = {
+        name: observer.observe(_ephemeris()[target]).apparent().frame_latlon(ecliptic_frame)[1].degrees
+        - correction
+        for name, target in _TARGETS.items()
+    }
+    found["rahu"] = _node(t, conventions.node_type) - ayanamsa(t.tt, conventions)
+    found["ketu"] = found["rahu"] + 180
+    return {name: np.asarray(found[name]) % 360 for name in PLANETS}
+
+
+def _ascendant(t: Any, latitude: float, longitude: float, conventions: Conventions) -> Array:
+    """The point of the ecliptic rising on the eastern horizon."""
+    nutation, obliquity = _nutation_and_obliquity(t)
+    sidereal_time, tilt = np.radians(t.gast * 15 + longitude), np.radians(obliquity)
+    rising = np.arctan2(
+        np.cos(sidereal_time),
+        -(np.sin(sidereal_time) * np.cos(tilt) + np.tan(np.radians(latitude)) * np.sin(tilt)),
+    )
+    return np.asarray((np.degrees(rising) - nutation - ayanamsa(t.tt, conventions)) % 360)
+
+
+def observe(moments: list[datetime], latitude: float, longitude: float, conventions: Conventions) -> Sky:
+    t = times(moments)
+    ts = _timescale()
+    before = _longitudes(ts.tt_jd(t.tt - _SPEED_STEP), conventions)
+    after = _longitudes(ts.tt_jd(t.tt + _SPEED_STEP), conventions)
+    speeds = {p: ((after[p] - before[p] + 180) % 360 - 180) / (2 * _SPEED_STEP) for p in PLANETS}
+    return Sky(
+        longitudes=_longitudes(t, conventions),
+        speeds=speeds,
+        ascendant=_ascendant(t, latitude, longitude, conventions),
+        ayanamsa=ayanamsa(t.tt, conventions),
+    )

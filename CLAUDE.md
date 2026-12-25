@@ -12,7 +12,7 @@ Free Vedic Jyotish platform, Hindi and English. Read `docs/SYSTEM_ARCHITECTURE.m
 - Edit an approved rule or a finished chart run. Create a new version.
 
 ## Always
-- Change a convention only in `data/conventions/`, with a new version number.
+- Change a convention only by adding a new file in `packages/engine/medhodya_engine/conventions/`, never by editing a released one.
 - Add every interface string to both `hi.json` and `en.json`.
 - Add a two-user access test with each new table or endpoint.
 - Mark unfinished features as unavailable.
@@ -20,7 +20,7 @@ Free Vedic Jyotish platform, Hindi and English. Read `docs/SYSTEM_ARCHITECTURE.m
 - Report failing tests plainly.
 
 ## Status
-Phase 1 (foundation) is built. Phase 2 needs Phase 1 merged and accepted by the founder.
+Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, Nakshatra, Pada, D1, D9 and D10; no page or endpoint uses it yet. The founder reviews before anything further.
 
 ## Commands
 | Command | Does |
@@ -29,6 +29,8 @@ Phase 1 (foundation) is built. Phase 2 needs Phase 1 merged and accepted by the 
 | `npm run check:web` | Hindi and English strings, lint, types |
 | `npm run check:python` | Lint, format, types, engine import rule |
 | `npm run test:api` | Database and API tests. Needs the local stack: `npm run db:start` |
+| `npm run test:engine` | Engine tests with 200 reference charts. No database needed |
+| `npm run chart -- 1990-05-17 06:30 18.52 73.86` | Prints one chart, for comparing with another program |
 | `npm run test:e2e` | Browser journeys with accessibility checks. Uses a running site if there is one, so restart it after changes |
 | `npm run db:reset` | Rebuilds the local database from the migrations |
 | `npm run openapi` | Rewrites `docs/openapi.json` after an API change |

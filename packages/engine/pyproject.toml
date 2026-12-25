@@ -1,9 +1,15 @@
 [project]
 name = "medhodya-engine"
-version = "0.0.0"
+version = "0.2.0"
 description = "Deterministic Jyotish calculations. No network, database or AI code."
 requires-python = "==3.13.*"
-dependencies = []
+dependencies = [
+  # Exact pins: the same input must give the same chart. Changing one is a new engine version.
+  "naif-de440==2020.12.21.1", # JPL DE440 planetary ephemeris
+  "numpy==2.5.5",
+  "skyfield==1.55",
+  "tzdata==2026.6",
+]
 
 [build-system]
 requires = ["hatchling"]

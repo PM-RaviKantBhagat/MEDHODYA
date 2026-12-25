@@ -17,7 +17,9 @@
     "check:web": "node scripts/check-messages.mjs && npm run lint -w apps/web && npm run typecheck -w apps/web",
     "check:python": "uv run ruff check . && uv run ruff format --check . --exclude docs && uv run mypy && uv run lint-imports",
     "test:api": "uv run pytest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "chart": "uv run python scripts/show_chart.py",
+    "test:engine": "uv run pytest tests/engine"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

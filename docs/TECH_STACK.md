@@ -37,7 +37,7 @@ Yes, on a first check. 300 random moments from 1920 to 2026 at Indian latitudes,
 | Ascendant | 0.17 |
 | Mean node (Rahu) | 0.13 |
 
-None of 2,100 planet positions landed in a different sign or Navamsa/Pada. For scale, one Pada is 12,000 arcseconds. **Limits:** Swiss Ephemeris ran in its built-in lower-precision mode, and this is one comparison, not validation. Phase 2 repeats it with the full files and with JPL Horizons. Swiss Ephemeris is used only as a developer-side comparison and is not shipped; Phase 2 records that boundary in CI.
+None of 2,100 planet positions landed in a different sign or Navamsa/Pada. For scale, one Pada is 12,000 arcseconds. **Limits:** Swiss Ephemeris ran in its built-in lower-precision mode, and this is one comparison, not validation. The engine has since been compared with the full files; see TESTING_STRATEGY.md. Swiss Ephemeris is used only as a developer-side comparison and is not shipped; the CI import rule blocks it.
 
 ## Accounts today
 - Supabase: free plan, already at its limit of [two active projects](https://supabase.com/pricing.md) (`splitsquad`, `plateup`). A third needs Pro or pausing one.

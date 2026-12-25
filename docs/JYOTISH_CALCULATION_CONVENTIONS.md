@@ -1,6 +1,6 @@
 # Jyotish calculation conventions, version 2026.1 (proposed)
 
-Each value is configuration, stored with every chart run. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
+The first five rows, Nakshatra, D9, D10 and birth time are built, in `packages/engine`. The values live in [`2026.1.toml`](../packages/engine/medhodya_engine/conventions/2026.1.toml), and each chart records the version used. Everything else on this page is still a plan. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
 
 | Topic | Proposed default | Alternatives kept open | Reviewer |
 |---|---|---|---|
@@ -36,9 +36,13 @@ Mean and true Rahu differed by up to 1.8°. In 300 random dates the sign differe
 | Situation | Handling |
 |---|---|
 | Exact | Calculated as entered |
-| Approximate | Recalculated at both ends of the range; results that change are marked |
-| Unknown | No ascendant, houses or exact Dasha |
-| Near a sign, Nakshatra or Pada boundary | Flagged |
+| Approximate | Recalculated for every minute of the range; each result that changes lists all its possible values |
+| Unknown | No ascendant, houses or exact Dasha. Planets are checked through the whole local day. Anything that changes is left blank with its possible values listed |
+| Near a sign, Nakshatra or Pada boundary | Flagged when within 1 arcminute |
+| A time the clock skipped | Refused |
+| A time the clock showed twice | The first is used and flagged, unless the user says which |
+| Before 1972 | Clock time is taken as Earth-rotation time (UT1). Leap seconds did not exist, and ignoring this would move the Lagna of a birth in 1900 by about 11 arcminutes |
+| Birthplace beyond 66° north or south | Refused for now. Programs disagree by half a circle on the Lagna there |
 
 Effect of a small error on the ascendant (1,500 random charts each):
 
@@ -51,4 +55,4 @@ Effect of a small error on the ascendant (1,500 random charts each):
 At the Moon's average speed, one minute moves Dasha dates by 1.5 days (Sun period) to 5 days (Venus period).
 
 ## Historical time in India
-The IANA database gives +5:21:10 for 1890 and handles wartime time (+6:30 in January 1942 and January 1943). Some Indian cities, Bombay and Calcutta among them, are reported to have kept their own local time after the 1906 standard, and `Asia/Kolkata` cannot represent every such case. Births before 1956 therefore show the offset used and allow a documented override. The exact city rules need a cited source in Phase 2.
+The IANA database gives +5:21:10 for 1890 and handles wartime time (+6:30 in January 1942 and January 1943). Some Indian cities, Bombay and Calcutta among them, are reported to have kept their own local time after the 1906 standard, and `Asia/Kolkata` cannot represent every such case. Births before 1956 therefore show the offset used and allow a documented override. The exact city rules still need a cited source; until then every Indian birth before 1956 is flagged for a check.
