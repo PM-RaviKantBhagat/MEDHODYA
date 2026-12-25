@@ -100,6 +100,15 @@ for (const lang of ["hi", "en"] as const) {
     await main.nth(1).locator("details > summary").first().click();
     await expect(main.nth(1).locator("details").first().locator("li")).toHaveCount(9);
     await expect(dasha).toContainText(t.dasha.review);
+
+    // Every Yoga the engine found is named, with its source, and Mangal Dosha is answered either way.
+    const words = messages[lang].yogas;
+    const yogas = page.locator("section").filter({ has: page.getByRole("heading", { name: words.title, exact: true }) });
+    const names: string[] = chart.yogas.found.map((y: { name: string }) => y.name);
+    for (const name of new Set([...names, "mangal_dosha"]))
+      await expect(yogas.getByRole("heading", { name: words.list[name].name, exact: true })).toBeVisible();
+    await expect(yogas.getByRole("listitem")).toHaveCount(new Set([...names, "mangal_dosha"]).size);
+    await expect(yogas).toContainText(words.review);
     await accessible(page);
 
     // Nothing about the birth is kept in the address or the browser, and the details can be changed.
@@ -147,6 +156,7 @@ for (const lang of ["hi", "en"] as const) {
     await expect(page.getByText(t.warnings.birth_time_unknown)).toBeVisible();
     await expect(page.getByText(t.notSettled)).toBeVisible();
     await expect(page.getByText(t.dasha.unsettled, { exact: true })).toBeVisible();
+    await expect(page.getByText(messages[lang].yogas.unsettled)).toBeVisible();
     await expect(radio(page, t.north)).toHaveCount(0);
     await expect(page.locator("svg.kundli .kundli-lagna")).toHaveCount(0);
     await accessible(page);

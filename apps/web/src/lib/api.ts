@@ -1,3 +1,4 @@
+import type { Messages } from "next-intl";
 import { AppError, type ErrorKey } from "./errors";
 import { supabase } from "./supabase";
 import type { Locale } from "@/i18n/routing";
@@ -64,6 +65,13 @@ export const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "s
 export type Planet = (typeof PLANETS)[number];
 export type Period = { lord: Planet; start: string; end: string; periods: Period[] };
 export type Dasha = { year_days: number; shift_days: number; periods: Period[] };
+/** `planets` is empty when all seven form it. `certain` is false when a rough birth time leaves it open. */
+export type Yoga = {
+  name: keyof Messages["yogas"]["list"];
+  planets: Planet[];
+  exceptions: (keyof Messages["yogas"]["exceptions"])[];
+  certain: boolean;
+};
 export type Chart = {
   engine_version: string;
   ephemeris_version: string;
@@ -76,6 +84,7 @@ export type Chart = {
   ascendant: Position | null;
   planets: Record<Planet, Position>;
   dasha: Dasha | null;
+  yogas: { rules_version: string; found: Yoga[] } | null;
   warnings: string[];
 };
 

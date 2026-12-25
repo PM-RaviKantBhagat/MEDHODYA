@@ -76,6 +76,43 @@ Built in [`muhurat.py`](../packages/engine/medhodya_engine/muhurat.py) as `muhur
 8. **Tithis 6, 8 and 12** are used after their first ghatis, which 1.36 allows only when needed.
 9. **Rahu Kaal** is not in this book and is not cut out. Holashtaka (1.40) is kept only in some regions and is not marked.
 
+## Yogas and Mangal Dosha
+
+Built in [`yogas.py`](../packages/engine/medhodya_engine/yogas.py) as `yogas-2026.1`. Houses are whole signs from the Lagna. Rahu and Ketu take no part.
+
+- "Iyer" is Brihat Jataka, translated by N. Chidambaram Iyer, 1885. Every rule used was also compared with the Sanskrit text in GRETIL (`sa_varAhamihira-bRhajjAtaka`).
+- "BPHS" is Brihat Parashara Hora Shastra, Shridhar Jatashankar edition, 1899, first part, chapter 22 ([scan](https://archive.org/details/xpnh_brihat-parashara-hora-shastra-purva-uttara-khanda-subodhini-shridhar-jatash)). Read from the scan's computer text only; the page images could not be reached.
+- "Laghu Parashari" is Sitaram Jha's edition ([scan](https://archive.org/details/LaghuParashariSRJha)). Pages 50 to 53 were read from the page images.
+
+| Yoga | Rule used | Passage |
+|---|---|---|
+| Ruchaka, Bhadra, Hamsa, Malavya, Shasha | Mars, Mercury, Jupiter, Venus, Saturn in own or exaltation sign and in a kendra from the Lagna | Brihat Samhita, GRETIL 68.1 to 68.2 (chapter 69 in Iyer's translation). Exaltation signs: Brihat Jataka 1.13 |
+| Nabhasa (32, one per chart) | The shape, kind and number of signs filled by the seven planets | Brihat Jataka 12.2 to 12.19, Iyer pp. 121 to 135 |
+| Sunapha, Anapha, Durudhura, Kemadruma | Mars to Saturn in the 2nd, the 12th, both or neither from the Moon | Brihat Jataka 13.3 to 13.6, Iyer pp. 137 to 140 |
+| Adhi | Mercury, Jupiter and Venus all in the 6th, 7th or 8th from the Moon | Brihat Jataka 13.2, Iyer p. 136 |
+| Benefics in growing houses | All three in 3, 6, 10 or 11 from the Lagna or the Moon | Brihat Jataka 13.9, Iyer p. 141 |
+| Gajakesari | Jupiter in a kendra from the Moon | BPHS 22.1 to 22.2, p. 146 |
+| Amala | Mercury, Jupiter or Venus in the 10th from the Lagna or the Moon | BPHS 22.3 to 22.5, p. 146 |
+| Khadga | Lords of 2 and 9 in each other's houses, Lagna lord in a kendra or trikona | BPHS 22.30 to 22.31, p. 149 |
+| Veshi, Voshi, Ubhayachari | Mars to Saturn in the 2nd, the 12th or both from the Sun | BPHS 22.60, pp. 152 to 153 |
+| Yogakaraka | One planet rules a kendra (4, 7, 10) and a trikona (5, 9) | Laghu Parashari, yoga chapter, verse 7, p. 51 |
+| Dharma-Karma lords | Lord of 9 in 10, lord of 10 in 9, or both | Laghu Parashari, yoga chapter, verse 3, p. 48. Set aside when one also rules 8 or 11: verse 9, p. 53 |
+| Mangal Dosha | Mars in 1, 4, 7, 8 or 12 from the Lagna; none if Saturn is in one of those | Muhurta Prakash, Chaturthilal, 1900, Samskara chapter, verses 87 to 89, pp. 61 to 62 ([scan](https://archive.org/details/in.ernet.dli.2015.322509)). Computer text only; its Sanskrit and Hindi agree |
+
+**For the reviewer to settle**
+
+1. **Strength.** Brihat Samhita and several BPHS verses ask for strong planets. Strength is not weighed yet, and the page says so. BPHS yogas that turn on strength alone (Kahala, Chamara, Shankha, Bheri, Mridanga, Lakshmi and others) are left out.
+2. **Nabhasa.** Each house of a shape must hold a planet. Vajra and Yava are left out: they need Mercury and Venus three signs from the Sun, which cannot happen, as verse 12.6 says. Order when two fit: shape, Dala, Gola, Asraya, then the count of signs (verses 10 and 12, and the note after 19).
+3. **Dala.** Benefics must stand in three different kendras. The Moon is not counted on either side.
+4. **Kemadruma.** The exceptions for the Moon in a kendra, or with a planet, are shown and not applied, because verse 13.3 gives them as the view of some teachers. The Sun does not count as the planet with the Moon.
+5. **Gajakesari.** The verse has a second form, by the glance of Venus or Mercury on the Moon. It is not used.
+6. **Amala.** The waxing Moon is not counted as a benefic.
+7. **Dharma-Karma.** The commentary extends verse 3 to every kendra and trikona lord. Only the lords of 9 and 10, which the verse names, are used.
+8. **Mangal Dosha.** Other traditions add house 2, count from the Moon or Venus too, and have many more exceptions.
+9. **Veshi, Voshi and Ubhayachari** have no meaning on the page, because the scanned text of the verses is unclear.
+
+Kaal Sarp Dosha and Sade Sati: no passage was found in the texts we hold, so neither is shown.
+
 ## Marriage matching (Ashtakoota)
 
 Built in [`matching.py`](../packages/engine/medhodya_engine/matching.py) as `ashtakoota-2026.1`. All tables were read from the page images, not from the computer's text.
