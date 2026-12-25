@@ -28,6 +28,8 @@ The 200 chart profiles use synthetic or published birth data, never real users'.
 
 - Kundli page: ten of the 200 reference charts through the API; births that cannot be right; nothing about a birth in logs, error replies, the web address or browser storage; the request limit. In the browser, in both languages at 360 pixels wide, every planet in all six drawings (D1, D9, D10; North and South Indian) is compared with the calculated sign.
 
+- Vimshottari Dasha: main periods for the Moon of all 200 reference charts against a second calculation written differently, within 1 minute; no gap or overlap at any of the three levels, and 120 years in all. Both were written for this project, so a Jyotishi or another program must still confirm the dates.
+
 - Engine: 200 invented births from 1801 to 2025 against Swiss Ephemeris 2.10 with its full planet files.
 
 | | Largest difference | Pass mark |

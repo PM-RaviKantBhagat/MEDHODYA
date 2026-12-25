@@ -10,7 +10,7 @@ Base path `/api/v1`. JSON, UTF-8. [`openapi.json`](openapi.json) is generated fr
 | GET, POST `/me/consents` | User | 1 | Append-only. The notice version must be the current one |
 | POST `/places/search` | Public, limited | 2 | Birthplace search, 8 results. **Built.** POST, so a birthplace never sits in a web address or a host's request log |
 | POST, GET `/profiles`; GET, PATCH, DELETE `/profiles/{id}` | User | 2 | |
-| POST `/charts/calculate` | User or guest | 2 | **Built for guests:** inline birth data, nothing saved. With `birth_profile_id`: later |
+| POST `/charts/calculate` | User or guest | 2 | **Built for guests:** inline birth data, nothing saved. Includes Vimshottari Dasha to the third level. With `birth_profile_id`: later |
 | GET `/charts/{id}` | User | 3 | |
 | GET `/charts/{id}/divisional?division=9` | User | 3 | |
 | GET `/charts/{id}/dashas?level=&parent=` | User | 4 | Deeper levels on request |

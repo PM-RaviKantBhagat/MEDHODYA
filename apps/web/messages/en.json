@@ -127,7 +127,20 @@
       "versions": "Versions",
       "versionsValue": "Engine {engine}, settings {convention}, planets {ephemeris}, time zones {tz}"
     },
-    "belief": "This page shows positions only. It makes no prediction. Jyotish is a traditional belief system and is not scientifically established.",
+    "belief": "This page shows positions and Dasha dates only. It makes no prediction. Jyotish is a traditional belief system and is not scientifically established.",
+    "dasha": {
+      "title": "Vimshottari Dasha",
+      "intro": "Life is divided into periods, each ruled by a planet. They start from the Moon's Nakshatra at birth. Open a period to see its parts.",
+      "unsettled": "Dasha dates need a birth time. Even one minute can move them by up to five days, so none are shown.",
+      "unsettledRough": "Within the time you gave, the Moon could be in two Nakshatras. The periods would be different in each, so none are shown.",
+      "shift": "{days, plural, one {With this rough birth time, every date could be up to # day earlier or later.} other {With this rough birth time, every date could be up to # days earlier or later.}}",
+      "minute": "One minute of birth time moves these dates by up to five days.",
+      "now": "Running now",
+      "dates": "{start} to {end}",
+      "atBirth": "Birth to {end}",
+      "levels": ["Mahadasha", "Antardasha", "Pratyantardasha"],
+      "review": "The order and years are from Brihat Parashara Hora Shastra and Laghu Parashari. A year is taken as 365.25 days, so another program may show dates some days or months apart. A Jyotish reviewer has not confirmed this yet."
+    },
     "credit": "Towns: GeoNames, CC BY 4.0",
     "planets": { "sun": "Sun", "moon": "Moon", "mars": "Mars", "mercury": "Mercury", "jupiter": "Jupiter", "venus": "Venus", "saturn": "Saturn", "rahu": "Rahu", "ketu": "Ketu" },
     "short": { "lagna": "La", "sun": "Su", "moon": "Mo", "mars": "Ma", "mercury": "Me", "jupiter": "Ju", "venus": "Ve", "saturn": "Sa", "rahu": "Ra", "ketu": "Ke" },

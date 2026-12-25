@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from medhodya import db, errors, logs
 from medhodya.config import get_settings
@@ -37,6 +38,7 @@ def create_app() -> FastAPI:
         app.include_router(router, prefix="/api/v1")
     errors.install(app)
     logs.install(app)
+    app.add_middleware(GZipMiddleware, minimum_size=2000)  # a chart holds hundreds of Dasha periods
     app.add_middleware(  # outermost, so error responses are readable by the web app too
         CORSMiddleware,
         allow_origins=get_settings().allowed_origins,
