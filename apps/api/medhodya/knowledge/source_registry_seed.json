@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "status": "research_seed_not_ingested",
+  "tradition": "Parashari-first",
+  "policy": "No source is eligible for commercial retrieval until edition-level rights are verified; no candidate rule is active until expert approval.",
+  "sources": [
+    {
+      "id": "bphs-sa-wikisource",
+      "title": "Brihat Parashara Hora Shastra",
+      "language": [
+        "Sanskrit"
+      ],
+      "format": [
+        "HTML",
+        "wiki markup",
+        "export formats"
+      ],
+      "url": "https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्",
+      "rights_status": "candidate_cc_by_sa_verify_revision_and_source_edition",
+      "commercial_processing_allowed": false,
+      "ingestion_status": "not_downloaded",
+      "priority": 1,
+      "domains": [
+        "grahas",
+        "bhavas",
+        "vargas",
+        "yogas",
+        "dashas",
+        "ashtakavarga"
+      ]
+    },
+    {
+      "id": "gretil-corpus",
+      "title": "GRETIL Sanskrit corpus",
+      "language": [
+        "Sanskrit"
+      ],
+      "format": [
+        "UTF-8",
+        "TEI",
+        "legacy"
+      ],
+      "url": "https://gretil.sub.uni-goettingen.de/",
+      "rights_status": "noncommercial_or_scholarly_reference_restrictions_per_file",
+      "commercial_processing_allowed": false,
+      "ingestion_status": "excluded_pending_written_permission",
+      "priority": 0
+    },
+    {
+      "id": "muktabodha-library",
+      "title": "Muktabodha Digital Library",
+      "language": [
+        "Sanskrit"
+      ],
+      "format": [
+        "searchable e-text",
+        "PDF manuscript images"
+      ],
+      "url": "https://muktabodha.org/digital-library/",
+      "rights_status": "cc_by_nc_4_0_unless_otherwise_noted",
+      "commercial_processing_allowed": false,
+      "ingestion_status": "excluded_pending_permission",
+      "priority": 0
+    },
+    {
+      "id": "jyotish-rahasya-downloads",
+      "title": "Jyotish Rahasya download catalogue",
+      "language": [
+        "Sanskrit",
+        "Hindi",
+        "English"
+      ],
+      "format": [
+        "PDF"
+      ],
+      "url": "https://jyotishrahasya.org/download/",
+      "rights_status": "unknown_per_edition",
+      "commercial_processing_allowed": false,
+      "ingestion_status": "catalogue_only_not_downloaded",
+      "priority": 2
+    },
+    {
+      "id": "archive-org-editions",
+      "title": "Internet Archive historical scans",
+      "language": [
+        "varies"
+      ],
+      "format": [
+        "PDF",
+        "DjVu",
+        "text"
+      ],
+      "url": "https://archive.org/",
+      "rights_status": "item_and_edition_specific_unverified",
+      "commercial_processing_allowed": false,
+      "ingestion_status": "discovery_only",
+      "priority": 2
+    },
+    {
+      "id": "dcs",
+      "title": "Digital Corpus of Sanskrit",
+      "language": [
+        "Sanskrit"
+      ],
+      "format": [
+        "searchable corpus"
+      ],
+      "url": "https://www.sanskrit-lexicon.uni-koeln.de/",
+      "rights_status": "dataset_specific_terms",
+      "commercial_processing_allowed": false,
+      "ingestion_status": "linguistic_reference_only",
+      "priority": 3
+    },
+    {
+      "id": "sanskrit-wikisource",
+      "title": "Sanskrit Wikisource",
+      "language": [
+        "Sanskrit"
+      ],
+      "format": [
+        "HTML",
+        "wiki markup",
+        "export"
+      ],
+      "url": "https://sa.wikisource.org/",
+      "rights_status": "cc_by_sa_page_markup_verify_each_revision",
+      "commercial_processing_allowed": false,
+      "ingestion_status": "candidate_sources_only",
+      "priority": 3
+    }
+  ],
+  "required_metadata": [
+    "edition_title",
+    "author",
+    "translator",
+    "editor",
+    "publisher",
+    "publication_year",
+    "language",
+    "script",
+    "source_url",
+    "file_sha256",
+    "rights_status",
+    "rights_evidence",
+    "commercial_processing_allowed",
+    "may_retrieve",
+    "may_display_quote",
+    "may_redistribute",
+    "required_credit",
+    "chapter",
+    "verse",
+    "page_start",
+    "page_end",
+    "ocr_confidence",
+    "verification_status"
+  ],
+  "rule_states": [
+    "candidate",
+    "proofread",
+    "review_pending",
+    "approved",
+    "rejected",
+    "deprecated"
+  ]
+}
