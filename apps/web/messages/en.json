@@ -52,7 +52,7 @@
       "name": "Companion",
       "about": "Ask questions about Jyotish or your own chart. It explains results and cites sources. It never calculates."
     },
-    "lifeJourney": {
+    "life-journey": {
       "name": "Life Journey",
       "about": "A retrospective 15-year timeline and one-, five- and ten-year Jyotish outlook, with calculation provenance and expert-review gates."
     }
