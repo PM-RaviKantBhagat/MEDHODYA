@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { accessible, messages } from "./pages";
+import { accessible, BUILT, messages } from "./pages";
 
 const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"];
 const DIVISIONS = ["sign", "d9", "d10"];
@@ -102,7 +102,7 @@ for (const lang of ["hi", "en"] as const) {
     const menu = page.getByRole("navigation", { name: messages[lang].nav.main });
     const waiting = messages[lang].unavailable.status;
     await expect(menu.getByRole("link").filter({ hasText: messages[lang].features.kundli.name })).not.toContainText(waiting);
-    await expect(menu.getByText(waiting)).toHaveCount(6);
+    await expect(menu.getByText(waiting)).toHaveCount(Object.keys(messages[lang].features).length - BUILT.length);
   });
 
   test(`${lang}: rough and unknown birth times say what is not settled`, async ({ page }) => {

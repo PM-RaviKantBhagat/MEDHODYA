@@ -36,7 +36,7 @@ flowchart TB
 ```
 apps/web/            Next.js app; messages/hi.json, messages/en.json
 apps/api/medhodya/   routes/ services/ knowledge/ assistant/ db/
-packages/engine/     birth, astronomy, zodiac, chart, dasha; conventions/ holds versioned settings. Later: rules, koota, panchang, muhurta
+packages/engine/     birth, astronomy, zodiac, chart, dasha, panchang; conventions/ holds versioned settings. Later: rules, koota, muhurta
 data/rules/          exported approved rule sets, for review in Git
 supabase/migrations/ numbered SQL
 tests/               golden/ engine/ api/ security/ assistant/ e2e/
