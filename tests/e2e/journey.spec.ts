@@ -160,7 +160,10 @@ test("the first page follows the browser's language, and the switch keeps the pa
 });
 
 test("a link that was altered or already used gives a clear message", async ({ page }) => {
-  await page.goto("/en/auth/confirm?token_hash=not-a-real-code&type=email");
+  const response = await page.goto("/en/auth/confirm?token_hash=not-a-real-code&type=email");
+  const headers = response!.headers();
+  expect(headers["referrer-policy"]).toBe("no-referrer"); // the code in the address must not leak to other sites
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   await page.getByRole("button", { name: messages.en.confirm.emailSubmit }).click();
   await expect(page.getByText(messages.en.errors.link_expired)).toBeVisible();
 });

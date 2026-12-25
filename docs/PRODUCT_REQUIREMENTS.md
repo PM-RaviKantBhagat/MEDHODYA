@@ -1,6 +1,6 @@
 # Product requirements
 
-Status: draft for founder approval, 25 December 2026. Condenses the founder's master specification and records where this blueprint adds to or narrows it.
+Status: approved by the founder with the Phase 1 scope, 25 December 2026. Condenses the founder's master specification and records where this blueprint adds to or narrows it.
 
 ## Product
 MEDHODYA is a free, India-first Vedic Jyotish platform in Hindi and English. It has no ads, donations or paid features (founder, 25 December 2026). It keeps three things visibly separate:
@@ -27,7 +27,7 @@ MEDHODYA is a free, India-first Vedic Jyotish platform in Hindi and English. It 
 3. **Guests are not stored.** A guest can calculate a chart and see Panchang; the server saves nothing. Saving and the AI Companion need an account.
 4. **Adults only for accounts in V1.** See SECURITY_AND_PRIVACY.md. Whether an adult may save a child's birth details is a founder and lawyer decision.
 5. **Someone else's birth details.** Compatibility involves a second person. The user confirms they have that person's permission.
-6. **Unavailable means labelled.** Features not yet built are hidden or marked "not available yet", controlled by feature flags.
+6. **Unavailable means labelled.** Features not yet built are hidden or marked "not available yet", so nothing looks finished before it is.
 
 ## Content rules
 No fear-based wording, no certainty, no paid remedies, no advice to make medical, legal, financial or marriage decisions on a chart alone. No prediction of death or illness. Dosha results always show the rule applied and known exceptions.

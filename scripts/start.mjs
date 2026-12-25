@@ -51,10 +51,21 @@ const env = {
 if (production) run("npm", ["run", "build", "-w", "apps/web"], { env });
 
 console.log("3/4 Starting the API and the web app");
+const reload = production ? [] : ["--reload", "--reload-dir", "apps/api"];
+// Next.js is started without npm in between, so that stopping this script stops it too.
+const next = resolve(root, "node_modules/next/dist/bin/next");
 const children = [
-  ["uv", ["run", "uvicorn", "medhodya.main:create_app", "--factory", "--port", "8000", ...(production ? [] : ["--reload", "--reload-dir", "apps/api"])]],
-  ["npm", ["run", production ? "start" : "dev", "-w", "apps/web"]],
-].map(([command, args]) => spawn(command, args, { cwd: root, shell, env, stdio: "inherit" }));
+  spawn("uv", ["run", "uvicorn", "medhodya.main:create_app", "--factory", "--port", "8000", ...reload], {
+    cwd: root,
+    env,
+    stdio: "inherit",
+  }),
+  spawn(process.execPath, [next, production ? "start" : "dev", "--hostname", "127.0.0.1", "--port", "3000"], {
+    cwd: resolve(root, "apps/web"),
+    env,
+    stdio: "inherit",
+  }),
+];
 
 let stopping = false;
 function shutdown(code) {

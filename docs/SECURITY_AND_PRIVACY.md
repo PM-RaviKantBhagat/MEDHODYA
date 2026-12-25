@@ -24,7 +24,9 @@ The 2025 rules were notified in November 2025, and most duties start [eighteen m
 | Login bypass | Checks sit in the API, never in Next.js middleware | Direct API calls without a token |
 | Admin takeover | Staff roles in a private table, set by hand; two-step sign-in | Role tests |
 | Bots | Per-address limits, challenge after unusual use | Rate tests |
-| Vulnerable packages | Automatic update checks | CI |
+| Vulnerable packages | Weekly update pull requests | CI |
+| Injected scripts | Content security policy limits where scripts load from and where data can go. It still allows inline scripts, which Next.js needs on static pages; tighten in Phase 10 | Header check |
+| Stolen open browser | Deleting an account needs the password again | API and browser tests |
 
 ## Retention (proposed)
 | Data | Kept |
@@ -35,4 +37,9 @@ The 2025 rules were notified in November 2025, and most duties start [eighteen m
 | Audit events | 12 months, no birth data, hashed user id |
 | AI usage | 12 months, then totals only |
 
-Logs never contain birth details, message text or tokens.
+Our logs never contain birth details, message text, tokens, ids or email addresses; a test checks this. Supabase Auth keeps its own service logs, which can hold email and network addresses. The privacy notice says so.
+
+## Known limits
+- A sign-in token stays valid for up to an hour after sign-out or account deletion. After deletion it reads nothing, because the account is gone.
+- The terms and privacy notice are drafts written by the developer. **Lawyer:** review before launch.
+- The API has no rate limit of its own yet. Supabase limits sign-in attempts. Ours arrives with the first public endpoints in Phase 2.

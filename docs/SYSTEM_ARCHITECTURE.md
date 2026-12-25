@@ -28,8 +28,9 @@ flowchart TB
 2. The AI never supplies a chart fact. It receives results from tools, and the validator compares every planet, sign, house, Nakshatra, date and score in its answer with those results.
 3. The web app talks to Supabase only for sign-in. All data goes through the API, so there is one place for rules.
 4. The API verifies the user's token against Supabase's published public keys, then runs user reads inside a transaction as the `authenticated` database role, so row-level security still applies if API code has a bug.
-5. Results are written by a separate server role, after an explicit ownership check.
-6. Every calculation is a function of input, engine version, convention version, ephemeris file and timezone version. Same inputs give the same `input_hash` and the same result.
+5. Account deletion runs as a database function that acts only on the signed-in user. The API holds no Supabase secret key.
+6. Results are written by a separate server role, after an explicit ownership check.
+7. Every calculation is a function of input, engine version, convention version, ephemeris file and timezone version. Same inputs give the same `input_hash` and the same result.
 
 ## Repository layout
 ```
@@ -61,3 +62,4 @@ docs/
 | 5 | Supabase for Postgres and sign-in | Own auth: avoidable security risk | Medium |
 | 6 | Provider-neutral AI adapter | One vendor's SDK everywhere | Yes |
 | 7 | Guests are not stored | Anonymous accounts: personal data with no owner to ask | Yes |
+| 8 | Sign-in session kept in browser storage; pages with personal data load it from the API | Session cookies: the site renders no personal data on the server, so they would add code without a benefit yet | Yes |

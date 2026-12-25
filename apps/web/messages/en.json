@@ -140,9 +140,9 @@
     "privacyTitle": "Privacy notice",
     "termsTitle": "Terms of use",
     "privacy": {
-      "hold": { "title": "What we hold", "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. We do not ask for birth details yet. We will ask for your agreement before we store any." },
+      "hold": { "title": "What we hold", "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. While you are signed in, we also hold the network address and browser type of that sign-in. We do not ask for birth details yet. We will ask for your agreement before we store any." },
       "use": { "title": "How we use it", "body": "To sign you in, send account emails and show the site in your language. We do not sell your data, show ads or track you across other sites." },
-      "logs": { "title": "Technical records", "body": "Our server records which page of the service was called, when, and whether it worked. These records do not contain your name, email or password. When you download your data or delete your account we keep a coded note that it happened, for up to 12 months. It does not contain your name or email." },
+      "logs": { "title": "Technical records", "body": "Our server records which page of the service was called, when, and whether it worked. These records do not contain your name, email or password. Supabase, which runs our sign-in service, keeps its own technical records, and those can include your email and network address. When you download your data or delete your account we keep a coded note that it happened, for up to 12 months. It does not contain your name or email." },
       "rights": { "title": "Your choices", "body": "In Settings you can correct your details, download your data and delete your account." },
       "contact": { "title": "Contact", "body": "MEDHODYA is not open to the public yet. A contact address will be added here before launch." }
     },

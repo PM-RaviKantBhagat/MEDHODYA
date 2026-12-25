@@ -21,5 +21,9 @@ The 200 chart profiles use synthetic or published birth data, never real users'.
 
 ## Done so far
 - Ephemeris check: 300 moments, one comparison engine, no sign or Pada mismatch in 2,100 positions.
-- Schema check: 20 of 20 access, integrity and deletion checks on local PostgreSQL 16.
-Nothing else has been built or tested.
+- Phase 1, on a real local Supabase stack:
+  - Database: two users against all 21 public tables, by two routes, plus forging, cross-linking, immutability and closed-table checks.
+  - API: every endpoint without a token, with forged tokens and with two users; deletion, checked by searching every table in the database for the deleted user; logs free of personal data.
+  - Browser: the full journey from sign-up to deletion in Hindi and in English at 360 pixels wide, with automated accessibility checks.
+
+Not done: a manual accessibility pass, a check of the Hindi by an independent reader, real phones, load tests. No astronomy or Jyotish code exists yet to test.

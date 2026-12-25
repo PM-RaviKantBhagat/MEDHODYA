@@ -1,6 +1,16 @@
 # Database schema
 
-Full draft: [`design/schema_draft.sql`](design/schema_draft.sql): 21 tables for user data and content, 6 server-only tables, 29 foreign keys. It ran cleanly on PostgreSQL 16 with a stand-in for the vector type and for Supabase's sign-in tables. All 20 access, integrity and deletion checks passed (`evidence/schema_access_tests.sql`). Phase 1 reruns them on real Supabase.
+The tables are created by [`supabase/migrations`](../supabase/migrations): 21 tables for user data and content, 6 server-only tables. `tests/security` checks them on a real Supabase stack with two users, both through the API's database login and through Supabase's own data API.
+
+## Roles
+| Role | Can do |
+|---|---|
+| `anon` (signed out) | Nothing |
+| `authenticated` (signed in) | Read own rows. Write only: consents (add), profile name and language, birth profiles, conversations |
+| `medhodya_api` (the API's login) | No table rights. Switches to `authenticated` for each request, and may call two functions that act only on the signed-in user: record an audit event, delete the account |
+| Result writer | Added in Phase 2 with the first calculation |
+
+New tables start closed: the default grants to browsers are removed, so forgetting a rule hides data instead of exposing it.
 
 ```mermaid
 erDiagram
@@ -56,7 +66,7 @@ Row-level security is on for every exposed table. Staff roles live in a private 
 ## Deletion
 | Action | Effect |
 |---|---|
-| Delete account | Profile, birth profiles, charts, reports, chats and citations are removed at once. Usage rows keep cost figures with no user |
+| Delete account | Profile, birth profiles, charts, reports, chats and citations are removed at once. Usage rows keep cost figures with no user. Supabase's own sign-in log entries for the user are removed too. One audit event stays, with a one-way hash of the old id |
 | Delete birth profile | Its charts, reports and any chats about it are removed |
 | Delete conversation | Messages and citations are removed |
 | Retire a book or rule | Blocked while cited. Retrieval is switched off instead, so old answers keep their references |

@@ -1,13 +1,13 @@
 # API specification
 
-Base path `/api/v1`. JSON, UTF-8. The machine-readable OpenAPI file is generated from code in Phase 1; this page is the contract it must meet.
+Base path `/api/v1`. JSON, UTF-8. [`openapi.json`](openapi.json) is generated from the code and covers what exists today; a test fails if it is out of date. This page is the plan for the rest.
 
 | Method and path | Access | Phase | Notes |
 |---|---|---|---|
 | GET `/health` | Public | 1 | Version, database reachable |
-| GET, PATCH `/me`; DELETE `/me` | User | 1 | DELETE needs a recent sign-in |
+| GET, PATCH `/me`; DELETE `/me` | User | 1 | DELETE needs a password sign-in within the last 10 minutes |
 | GET `/me/export` | User | 1 | All own data as JSON |
-| GET, POST `/me/consents` | User | 1 | Append-only |
+| GET, POST `/me/consents` | User | 1 | Append-only. The notice version must be the current one |
 | GET `/places?q=&lang=` | Public, limited | 2 | Birthplace search |
 | POST, GET `/profiles`; GET, PATCH, DELETE `/profiles/{id}` | User | 2 | |
 | POST `/charts/calculate` | User or guest | 2 | Guest: inline birth data, nothing saved |
@@ -29,6 +29,7 @@ Base path `/api/v1`. JSON, UTF-8. The machine-readable OpenAPI file is generated
 ## Conventions
 - **Errors:** `{"error": {"code": "birth_time_required", "message_key": "...", "details": {}}, "request_id": "..."}`. The web app translates `message_key`; the API sends no user-facing prose.
 - **Another user's record returns 404**, not 403, so ids cannot be probed.
+- **Not in Phase 1:** cursors, repeat keys and rate limits below arrive with the first endpoints that need them.
 - **Lists** use cursors: `?limit=&cursor=`.
 - **Repeats:** POST accepts `Idempotency-Key`. Recalculating identical input returns the existing chart run.
 - **Limits:** 429 with `Retry-After`.

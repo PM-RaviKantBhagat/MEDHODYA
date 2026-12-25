@@ -19,6 +19,8 @@ A phase ends when its acceptance criteria pass and the founder has seen it. Crit
 **Suggested change:** begin the Phase 8 review desk and the first three books alongside Phase 4. Phases 4 to 6 cannot show cited rules without them.
 
 ## Phase 1 scope
+Approved by the founder on 25 December 2026. Built; waiting for the founder's review.
+
 Included: repository and layout, documents, web shell in Hindi and English with navigation and design tokens, sign-up, sign-in, sign-out, password reset, language setting, consent records, data export, account deletion, the full schema as migrations, API skeleton with health and `/me`, structured logs, automated checks on each change, container file and deployment guide.
 
 Not included: any chart, prediction, AI answer or public launch. Those pages say "not available yet".

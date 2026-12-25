@@ -5,7 +5,7 @@ Checked 25 December 2026. Prices are list prices in US dollars before tax. Pages
 | Part | Choice | Why |
 |---|---|---|
 | Web | Next.js 16.5.2 or later, TypeScript, Tailwind | 16.x is the [active long-term line](https://nextjs.org/support-policy); 16.5.2 carries the [December security fixes](https://nextjs.org/blog/december-2026-security-release) |
-| Translation | Message dictionaries with ICU formatting | Plurals, dates and numerals per locale |
+| Translation | next-intl message dictionaries with ICU formatting | Plurals, dates and numerals per locale |
 | API | Python 3.13, FastAPI, Pydantic | Typed requests; the API schema is generated from code |
 | Database and sign-in | Supabase in Mumbai (`ap-south-1`) | Same region as the founder's existing projects; Postgres 17, row-level security, pgvector |
 | Web hosting | Vercel | Fits Next.js; the founder already has an account |
@@ -42,7 +42,7 @@ None of 2,100 planet positions landed in a different sign or Navamsa/Pada. For s
 ## Accounts today
 - Supabase: free plan, already at its limit of [two active projects](https://supabase.com/pricing.md) (`splitsquad`, `plateup`). A third needs Pro or pausing one.
 - Vercel: Hobby. Users in Vercel's forum quote its rule as "non-commercial personal use". I could not find Vercel's own definition, so ask Vercel before a public launch on Hobby. Hobby projects [can be paused](https://vercel.com/docs/limits/fair-use-guidelines) when they pass the limits.
-- GitHub: `PM-RaviKantBhagat/MEDHODYA` exists, is empty, and is public with no licence.
+- GitHub: `PM-RaviKantBhagat/MEDHODYA` is public by the founder's decision, with no licence chosen yet. Until one is chosen, others may read the code but have no permission to reuse it.
 
 ## Running cost
 | Stage | Fixed cost a month | Notes |
