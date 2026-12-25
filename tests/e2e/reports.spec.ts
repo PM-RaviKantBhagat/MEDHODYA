@@ -38,9 +38,18 @@ for (const lang of ["hi", "en"] as const) {
   });
 
   test(`${lang}: Career shows positions and periods, and no reading yet`, async ({ page }) => {
+    const reply = page.waitForResponse(/career-analysis/);
     await enter(page, "career", t.reports.career.submit);
+    const { chart } = await (await reply).json();
     await expect(page.getByRole("heading", { level: 1, name: t.features.career.name })).toBeFocused();
     await expect(page.locator("table tbody tr")).toHaveCount(9);
+    const signs = t.kundli.signs;
+    const planets = Object.entries(chart.planets as Record<string, { sign: number; house: number; d10: number }>);
+    for (const [name, p] of planets) {
+      const row = page.locator("tbody tr").filter({ has: page.getByRole("rowheader", { name: t.kundli.planets[name], exact: true }) });
+      await expect(row.locator("td")).toHaveText([signs[p.sign - 1], String(p.house), signs[p.d10 - 1]]);
+    }
+    expect(signs[chart.planets.sun.sign - 1]).toBe(signs[1]); // 17 May: the Sun is in Taurus
     await expect(page.getByText(t.reports.career.note)).toBeVisible();
     await accessible(page);
     await page.getByRole("button", { name: t.reports.change }).click();

@@ -8,7 +8,7 @@ import { api, PLANETS } from "@/lib/api";
 export function CareerAnalysis() {
   const t = useTranslations();
   const signs = t.raw("kundli.signs") as string[];
-  const sign = (n: number | null) => (n === null ? t("reports.career.unsettled") : signs[n]);
+  const sign = (n: number | null) => (n === null ? t("reports.career.unsettled") : signs[n - 1]); // signs are numbered from 1
   return (
     <BirthReport
       title={t("features.career.name")}
