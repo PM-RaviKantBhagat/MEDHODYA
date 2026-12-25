@@ -21,4 +21,4 @@ Any unresolved rights, OCR, attribution, translation, or reviewer issue blocks p
 
 ## Manifest
 
-See `source_intake_manifest.json` for all 63 shortlisted titles and their source links. All entries begin as unverified and not ingested.
+See `source_intake_manifest.json` for the first 19 priority records transcribed from the workbook. The workbook contains 63 shortlisted titles overall; the remaining 44 still require staged classification. All manifest entries begin as unverified and not ingested.
