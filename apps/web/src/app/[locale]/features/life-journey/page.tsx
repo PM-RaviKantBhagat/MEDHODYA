@@ -7,7 +7,7 @@ type Props = PageProps<"/[locale]/features/life-journey">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale: (await params).locale as Locale });
-  return { title: t("features.lifeJourney.name"), description: t("features.lifeJourney.about") };
+  return { title: t("features.life-journey.name"), description: t("features.life-journey.about") };
 }
 
 export default async function LifeJourneyPage({ params }: Props) {
