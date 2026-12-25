@@ -14,7 +14,9 @@ const HOUSES = [
   { feature: "marriage", place: "left-1/4 top-1/2" },
 ] as const;
 
-const NOW = ["kundli", "panchang", "account", "language", "export", "delete"] as const;
+const NOW = (["kundli", "panchang", "account", "language", "export", "delete"] as const).filter(
+  (key) => !TEST_SITE || (key !== "account" && key !== "export" && key !== "delete"),
+);
 
 export default function Home({ params }: PageProps<"/[locale]">) {
   setRequestLocale(use(params).locale as Locale);
