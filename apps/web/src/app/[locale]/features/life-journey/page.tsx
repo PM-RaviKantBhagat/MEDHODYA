@@ -12,5 +12,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LifeJourneyPage({ params }: Props) {
   setRequestLocale((await params).locale as Locale);
-  return <main className="page py-10"><div className="narrow flex flex-col gap-6"><LifeJourneyView /></div></main>;
+  return <LifeJourneyView />;
 }

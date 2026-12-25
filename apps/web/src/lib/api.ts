@@ -3,20 +3,6 @@ import { AppError, type ErrorKey } from "./errors";
 import { supabase } from "./supabase";
 import type { Locale } from "@/i18n/routing";
 
-export type LifeJourney = {
-  report_version: string;
-  generated_at: string;
-  provider: string;
-  provider_engine: string | null;
-  provider_year_mode: string | null;
-  convention: Record<string, string>;
-  timelines: { years: number; direction: "past" | "future"; start: string; end: string; periods: { lord: string; start: string; end: string; level: string }[]; interpretation_status: string }[];
-  categories: { category: string; interpretation_status: string; message: string }[];
-  evidence: { type: string; source: string; reference: string; detail: string }[];
-  review_status: string;
-  limitations: string[];
-};
-
 export type Purpose = "terms" | "adult_declaration" | "birth_data_storage" | "ai_processing" | "saved_preferences";
 export type Me = {
   id: string;
@@ -170,6 +156,12 @@ async function send(method: string, path: string, body?: unknown, token?: string
   throw new AppError(problem?.error?.code ?? "service_unavailable");
 }
 
+export type LifeJourney = {
+  timelines: { years: number; direction: "past" | "future"; periods: ReportPeriod[] }[];
+};
+export type ReportPeriod = { level: "Mahadasha" | "Antardasha" | "Pratyantardasha"; lord: Planet; start: string; end: string };
+export type Career = { chart: Chart; forecasts: { years: number; periods: ReportPeriod[] }[] };
+
 export const api = {
   // These work without an account, and never say who is asking.
   places: async (query: string): Promise<Place[]> => (await send("POST", "/places/search", { query })).json(),
@@ -178,7 +170,7 @@ export const api = {
   muhurat: async (occasion: Occasion, date: string, days: number, { latitude, longitude, timezone }: Place): Promise<Muhurat> =>
     (await send("POST", "/muhurat", { occasion, date, days, latitude, longitude, timezone })).json(),
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
-  career: async (birth: Birth): Promise<unknown> => (await send("POST", "/career-analysis", birth)).json(),
+  career: async (birth: Birth): Promise<Career> => (await send("POST", "/career-analysis", birth)).json(),
   lifeJourney: async (birth: Birth): Promise<LifeJourney> => (await send("POST", "/life-journey", birth)).json(),
   match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),

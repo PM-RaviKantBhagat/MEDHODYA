@@ -5,7 +5,6 @@ description = "MEDHODYA API"
 requires-python = "==3.13.*"
 dependencies = [
   "fastapi>=0.168",
-  "httpx>=0.28",
   "medhodya-engine",
   "psycopg[binary,pool]>=3.3",
   "pydantic-settings>=2.16",

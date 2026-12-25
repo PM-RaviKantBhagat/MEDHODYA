@@ -51,39 +51,52 @@ def career_analysis(birth: Birth) -> CareerReport:
 
     observations: list[dict[str, Any]] = []
     if chart.ascendant is not None:
-        observations.append({
-            "key": "ascendant",
-            "label": "D1 ascendant",
-            "sign": chart.ascendant.sign,
-            "house": None,
-            "time_sensitive": bool(chart.ascendant.varies),
-            "varies": chart.ascendant.varies,
-        })
+        observations.append(
+            {
+                "key": "ascendant",
+                "label": "D1 ascendant",
+                "sign": chart.ascendant.sign,
+                "house": None,
+                "time_sensitive": bool(chart.ascendant.varies),
+                "varies": chart.ascendant.varies,
+            }
+        )
     for name, position in chart.planets.items():
-        observations.append({
-            "key": name,
-            "label": name.title(),
-            "d1_sign": position.sign,
-            "d1_house": position.house,
-            "d9_sign": position.d9,
-            "d10_sign": position.d10,
-            "retrograde": position.retrograde,
-            "time_sensitive": bool(position.varies),
-            "varies": position.varies,
-        })
+        observations.append(
+            {
+                "key": name,
+                "label": name.title(),
+                "d1_sign": position.sign,
+                "d1_house": position.house,
+                "d9_sign": position.d9,
+                "d10_sign": position.d10,
+                "retrograde": position.retrograde,
+                "time_sensitive": bool(position.varies),
+                "varies": position.varies,
+            }
+        )
 
     now = datetime.now(UTC)
     forecasts: list[CareerHorizon] = []
     if chart.dasha is not None:
+
         def collect(periods: Any, level: str, start: datetime, end: datetime) -> list[ForecastPeriod]:
             result: list[ForecastPeriod] = []
             for period in periods:
                 if period.end <= start or period.start >= end:
                     continue
-                result.append(ForecastPeriod(
-                    level=level, lord=period.lord, start=period.start, end=period.end,
-                    explanation="Calculated Vimshottari period dates only; this does not establish a career event or outcome.",
-                ))
+                result.append(
+                    ForecastPeriod(
+                        level=level,
+                        lord=period.lord,
+                        start=period.start,
+                        end=period.end,
+                        explanation=(
+                            "Calculated Vimshottari period dates only; this does "
+                            "not establish a career event or outcome."
+                        ),
+                    )
+                )
                 if period.periods:
                     child_level = "Antardasha" if level == "Mahadasha" else "Pratyantardasha"
                     result.extend(collect(period.periods, child_level, start, end))
@@ -91,27 +104,45 @@ def career_analysis(birth: Birth) -> CareerReport:
 
         for years in (5, 10):
             horizon_end = now + timedelta(days=365.2425 * years)
-            forecasts.append(CareerHorizon(
-                years=years, starts_at=now, ends_at=horizon_end,
-                periods=collect(chart.dasha.periods, "Mahadasha", now, horizon_end),
-                status="timing_only_pending_expert_review",
-                explanation="Calculated Vimshottari periods within this horizon. Personalized career meanings await sourced rules and Jyotish expert approval.",
-            ))
+            forecasts.append(
+                CareerHorizon(
+                    years=years,
+                    starts_at=now,
+                    ends_at=horizon_end,
+                    periods=collect(chart.dasha.periods, "Mahadasha", now, horizon_end),
+                    status="timing_only_pending_expert_review",
+                    explanation=(
+                        "Calculated Vimshottari periods within this horizon. Personalized career "
+                        "meanings await sourced rules and Jyotish expert approval."
+                    ),
+                )
+            )
 
     limitations = [
         "These are calculated chart observations, not career predictions.",
-        "Five- and ten-year views currently show calculated Dasha timing only, not personalized career predictions.",
-        "No career interpretation rule in the current source register has been approved by a Jyotish reviewer.",
-        "No career score, guaranteed outcome, job timing, salary estimate, or prescribed career choice is generated.",
+        (
+            "Five- and ten-year views currently show calculated Dasha "
+            "timing only, not personalized career predictions."
+        ),
+        (
+            "No career interpretation rule in the current source "
+            "register has been approved by a Jyotish reviewer."
+        ),
+        (
+            "No career score, guaranteed outcome, job timing, salary "
+            "estimate, or prescribed career choice is generated."
+        ),
         "Astrological predictive claims are not scientifically established.",
     ]
     if not chart.has_birth_time:
         limitations.append(
-            "Birth time is unknown: ascendant, houses, D10 ascendant and exact Vimshottari Dasha are unavailable."
+            "Birth time is unknown: ascendant, houses, D10 ascendant "
+            "and exact Vimshottari Dasha are unavailable."
         )
     elif birth.accuracy == "approximate":
         limitations.append(
-            "Birth time is approximate. Review the varies fields and chart warnings before relying on time-sensitive factors."
+            "Birth time is approximate. Review the varies fields and chart "
+            "warnings before relying on time-sensitive factors."
         )
 
     return CareerReport(

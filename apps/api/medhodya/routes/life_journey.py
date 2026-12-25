@@ -1,22 +1,18 @@
-"""Source-gated Life Journey report using Navamsha for deterministic Vedic timing.
+"""Life Journey: past and coming Vimshottari periods from MEDHODYA's own engine.
 
-No personalized event interpretation is generated until source-linked rules are approved.
+Nothing is sent to another service. No event is interpreted until source-linked rules are approved.
 """
-import os
-from datetime import UTC, datetime, timedelta
-from typing import Any
-from zoneinfo import ZoneInfo
 
-import httpx
+from datetime import UTC, datetime, timedelta
+
 from fastapi import APIRouter, Depends
+from medhodya_engine import InvalidBirth, calculate
 from pydantic import BaseModel, ConfigDict
 
-from medhodya.errors import ApiError, ErrorCode
 from medhodya.limits import Limit
-from medhodya.routes.charts import Birth, read
+from medhodya.routes.charts import Birth, Chart, Dasha, explain, read
 
 router = APIRouter(tags=["life-journey"])
-BASE_URL = "https://api.navamsha.in"
 
 
 class Period(BaseModel):
@@ -56,124 +52,72 @@ class LifeJourneyReport(BaseModel):
     limitations: list[str]
 
 
-def _provider_birth(birth: Birth) -> dict[str, Any]:
-    if birth.local_time is None:
-        raise ValueError("A known birth time is required for Navamsha Dasha timelines.")
-    local = datetime.combine(birth.birth_date, birth.local_time).replace(
-        tzinfo=ZoneInfo(birth.timezone), fold=birth.fold or 0
+PAST = 15
+YEAR = timedelta(days=365.25)
+
+
+def _timeline(dasha: Dasha, years: int, start: datetime, end: datetime) -> Timeline:
+    return Timeline(
+        years=years,
+        direction="past" if years == PAST else "future",
+        start=start,
+        end=end,
+        periods=[
+            Period(lord=p.lord, start=p.start, end=p.end)
+            for p in dasha.periods
+            if p.start < end and p.end > start
+        ],
     )
-    offset = local.utcoffset()
-    if offset is None:
-        raise ValueError("Birth timezone offset could not be resolved.")
-    return {
-        "year": birth.birth_date.year,
-        "month": birth.birth_date.month,
-        "date": birth.birth_date.day,
-        "hours": birth.local_time.hour,
-        "minutes": birth.local_time.minute,
-        "seconds": birth.local_time.second,
-        "latitude": birth.latitude,
-        "longitude": birth.longitude,
-        "timezone": offset.total_seconds() / 3600,
-        "settings": {"ayanamsha": "lahiri", "node_type": "mean", "observation_point": "topocentric"},
-    }
 
 
-def _request(path: str, payload: dict[str, Any]) -> dict[str, Any]:
-    key = os.environ.get("NAVAMSHA_API_KEY")
-    if not key:
-        raise ApiError(503, ErrorCode.service_unavailable)
-    try:
-        response = httpx.post(
-            f"{BASE_URL}{path}",
-            headers={"X-API-Key": key, "Content-Type": "application/json"},
-            json=payload,
-            timeout=httpx.Timeout(15.0, connect=5.0),
-        )
-        response.raise_for_status()
-        data = response.json()
-        if data.get("statusCode", 200) >= 400 or not isinstance(data.get("output"), dict):
-            raise ValueError("Unexpected provider response")
-        return data["output"]
-    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
-        # Never include request bodies or provider response text: they may contain birth data.
-        raise ApiError(503, ErrorCode.service_unavailable) from None
+def _timelines(dasha: Dasha, now: datetime) -> list[Timeline]:
+    past = _timeline(dasha, PAST, now - PAST * YEAR, now)
+    return [past, *(_timeline(dasha, years, now, now + years * YEAR) for years in (1, 5, 10))]
 
 
-def _periods(output: dict[str, Any], start: datetime, end: datetime) -> list[Period]:
-    rows = output.get("mahadashas", [])
-    result: list[Period] = []
-    for row in rows:
-        try:
-            begins = datetime.fromisoformat(row["start"].replace("Z", "+00:00"))
-            finishes = datetime.fromisoformat(row["end"].replace("Z", "+00:00"))
-            if finishes <= start or begins >= end:
-                continue
-            result.append(Period(lord=str(row["lord"]), start=begins, end=finishes))
-        except (KeyError, TypeError, ValueError):
-            continue
-    return result
-
-
-@router.post("/life-journey", dependencies=[Depends(Limit(10))])
+@router.post("/life-journey", dependencies=[Depends(Limit(30))])
 def life_journey(birth: Birth) -> LifeJourneyReport:
     try:
-        # Validate the same birth input and timezone rules as MEDHODYA's own engine.
-        read(birth)
-        payload = _provider_birth(birth)
-    except ValueError as problem:
-        raise ApiError(422, ErrorCode.birth_invalid, {"reason": str(problem)}) from None
-
-    kundali = _request("/api/v1/kundali/basic", payload)
-    dasha = _request("/api/v1/dasha/vimshottari", payload)
+        chart = Chart.model_validate(calculate(read(birth)))
+    except InvalidBirth as problem:
+        raise explain(problem) from None
     now = datetime.now(UTC)
-    past_start = now - timedelta(days=365.2425 * 15)
-    horizons = [
-        Timeline(years=15, direction="past", start=past_start, end=now,
-                 periods=_periods(dasha, past_start, now)),
-        *[
-            Timeline(years=years, direction="future", start=now,
-                     end=now + timedelta(days=365.2425 * years),
-                     periods=_periods(dasha, now, now + timedelta(days=365.2425 * years)))
-            for years in (1, 5, 10)
-        ],
-    ]
-    metadata = dasha.get("metadata", {}) if isinstance(dasha.get("metadata"), dict) else {}
-    categories = [
-        CategoryStatus(
-            category=category,
-            interpretation_status="pending_expert_review",
-            message="No personalized interpretation is published until relevant Parashari rules have verified source passages and reviewer approval.",
-        )
-        for category in ("personal", "family", "career")
-    ]
-    asc = kundali.get("ascendant", {})
-    evidence = [
-        {"type": "calculation", "source": "Navamsha API", "reference": "POST /api/v1/kundali/basic",
-         "detail": "Birth-chart calculation returned by the provider; this is calculation provenance, not a classical-text citation."},
-        {"type": "calculation", "source": "Navamsha API", "reference": "POST /api/v1/dasha/vimshottari",
-         "detail": "Vimshottari Mahadasha periods and year mode returned by the provider."},
-    ]
     limitations = [
-        "This release provides calculated Dasha timelines, not verified accounts of past events or personalized future predictions.",
-        "Personal, family and career interpretations remain withheld until source passages are verified and each rule is approved by the Jyotish reviewer.",
-        "The historical timeline is a retrospective view of calculated planetary periods; it does not establish that an event occurred.",
-        "Navamsha's Dasha year mode is reported explicitly because its sidereal-year convention may differ from MEDHODYA's local engine convention.",
+        "These are calculated planetary periods. They do not show that an event happened or will happen.",
+        (
+            "Personal, family and career readings are withheld until "
+            "each rule has a checked source and a reviewer."
+        ),
         "Astrological predictions are traditional interpretations and are not scientifically established.",
     ]
-    if birth.accuracy == "approximate":
-        limitations.append("Birth time is approximate; Navamsha calculations use the stated time and may shift when the true time differs.")
+    if birth.accuracy == "approximate" and chart.dasha is not None:
+        limitations.append(
+            f"The birth time is approximate, so dates can move by up to {chart.dasha.shift_days:.0f} days."
+        )
     return LifeJourneyReport(
-        report_version="life-journey-2026.1",
+        report_version="life-journey-2026.2",
         generated_at=now,
-        provider="Navamsha API",
-        provider_engine=metadata.get("engine_version") or dasha.get("engine_version"),
-        provider_year_mode=dasha.get("year_mode"),
-        convention={"ayanamsha": "Lahiri", "node_type": "mean", "observation_point": "topocentric",
-                    "provider_ascendant": str(asc.get("zodiac_sign_name", "unavailable"))},
-        timelines=horizons,
-        categories=categories,
-        evidence=evidence,
+        provider="MEDHODYA",
+        provider_engine=chart.engine_version,
+        provider_year_mode=str(chart.dasha.year_days) if chart.dasha else None,
+        convention={"version": chart.convention_version},
+        timelines=_timelines(chart.dasha, now) if chart.dasha else [],
+        categories=[
+            CategoryStatus(
+                category=category,
+                interpretation_status="pending_expert_review",
+                message="A personal reading appears only after its rules are sourced and reviewed.",
+            )
+            for category in ("personal", "family", "career")
+        ],
+        evidence=[
+            {
+                "type": "calculation",
+                "source": "MEDHODYA",
+                "reference": chart.engine_version,
+                "detail": "Vimshottari Mahadasha periods calculated from the Moon's position at birth.",
+            }
+        ],
         review_status="pending_expert_review",
         limitations=limitations,
     )

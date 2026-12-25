@@ -35,7 +35,7 @@ OWNED = {
     " on c.id = m.conversation_id where c.user_id = %(u)s)",
 }
 SHARED = {"source_texts", "source_passages", "jyotish_rules", "rule_sources"}
-SERVER_ONLY = {"passage_embeddings", "ingestion_jobs"}
+SERVER_ONLY = {"passage_embeddings", "ingestion_jobs", "source_intake_events"}
 WRITABLE = {"user_consents": "a", "profiles": "w", "birth_profiles": "awd", "ai_conversations": "awd"}
 
 

@@ -305,6 +305,88 @@
         }
       }
     },
+    "/api/v1/career-analysis": {
+      "post": {
+        "tags": [
+          "career"
+        ],
+        "summary": "Career Analysis",
+        "operationId": "career_analysis_api_v1_career_analysis_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Birth"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CareerReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/life-journey": {
+      "post": {
+        "tags": [
+          "life-journey"
+        ],
+        "summary": "Life Journey",
+        "operationId": "life_journey_api_v1_life_journey_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Birth"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifeJourneyReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/panchang": {
       "post": {
         "tags": [
@@ -516,6 +598,132 @@
         ],
         "title": "Birth",
         "description": "Used for one calculation. It is not stored or logged."
+      },
+      "CareerHorizon": {
+        "properties": {
+          "years": {
+            "type": "integer",
+            "title": "Years"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastPeriod"
+            },
+            "type": "array",
+            "title": "Periods"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "years",
+          "starts_at",
+          "ends_at",
+          "periods",
+          "status",
+          "explanation"
+        ],
+        "title": "CareerHorizon"
+      },
+      "CareerReport": {
+        "properties": {
+          "report_version": {
+            "type": "string",
+            "title": "Report Version"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "chart": {
+            "$ref": "#/components/schemas/Chart"
+          },
+          "chart_observations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Chart Observations"
+          },
+          "forecasts": {
+            "items": {
+              "$ref": "#/components/schemas/CareerHorizon"
+            },
+            "type": "array",
+            "title": "Forecasts"
+          },
+          "interpretation_status": {
+            "type": "string",
+            "title": "Interpretation Status"
+          },
+          "interpretation_message": {
+            "type": "string",
+            "title": "Interpretation Message"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "report_version",
+          "generated_at",
+          "chart",
+          "chart_observations",
+          "forecasts",
+          "interpretation_status",
+          "interpretation_message",
+          "limitations"
+        ],
+        "title": "CareerReport",
+        "description": "A chart-grounded career report. No unreviewed Jyotish interpretation is generated."
+      },
+      "CategoryStatus": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "interpretation_status": {
+            "type": "string",
+            "title": "Interpretation Status"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "interpretation_status",
+          "message"
+        ],
+        "title": "CategoryStatus"
       },
       "Chart": {
         "properties": {
@@ -762,7 +970,7 @@
           },
           "periods": {
             "items": {
-              "$ref": "#/components/schemas/Period"
+              "$ref": "#/components/schemas/medhodya__routes__charts__Period"
             },
             "type": "array",
             "title": "Periods"
@@ -905,6 +1113,41 @@
         ],
         "title": "Export"
       },
+      "ForecastPeriod": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "lord": {
+            "type": "string",
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "lord",
+          "start",
+          "end",
+          "explanation"
+        ],
+        "title": "ForecastPeriod"
+      },
       "Good": {
         "properties": {
           "start": {
@@ -1039,6 +1282,103 @@
         ],
         "title": "Koota",
         "description": "printed_elsewhere: the higher number, where the two halves of the book's table disagree."
+      },
+      "LifeJourneyReport": {
+        "properties": {
+          "report_version": {
+            "type": "string",
+            "title": "Report Version"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "provider_engine": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Engine"
+          },
+          "provider_year_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Year Mode"
+          },
+          "convention": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Convention"
+          },
+          "timelines": {
+            "items": {
+              "$ref": "#/components/schemas/Timeline"
+            },
+            "type": "array",
+            "title": "Timelines"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryStatus"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "review_status": {
+            "type": "string",
+            "title": "Review Status"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "report_version",
+          "generated_at",
+          "provider",
+          "provider_engine",
+          "provider_year_mode",
+          "convention",
+          "timelines",
+          "categories",
+          "evidence",
+          "review_status",
+          "limitations"
+        ],
+        "title": "LifeJourneyReport"
       },
       "LunarMonth": {
         "properties": {
@@ -1476,39 +1816,6 @@
         "title": "Panchang",
         "description": "One day, from sunrise to the next sunrise. What each number means: medhodya_engine/panchang.py."
       },
-      "Period": {
-        "properties": {
-          "lord": {
-            "type": "string",
-            "title": "Lord"
-          },
-          "start": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Start"
-          },
-          "end": {
-            "type": "string",
-            "format": "date-time",
-            "title": "End"
-          },
-          "periods": {
-            "items": {
-              "$ref": "#/components/schemas/Period"
-            },
-            "type": "array",
-            "title": "Periods"
-          }
-        },
-        "type": "object",
-        "required": [
-          "lord",
-          "start",
-          "end",
-          "periods"
-        ],
-        "title": "Period"
-      },
       "Place": {
         "properties": {
           "id": {
@@ -1814,6 +2121,49 @@
         ],
         "title": "Span"
       },
+      "Timeline": {
+        "properties": {
+          "years": {
+            "type": "integer",
+            "title": "Years"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Direction"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__life_journey__Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          },
+          "interpretation_status": {
+            "type": "string",
+            "title": "Interpretation Status",
+            "default": "pending_expert_review"
+          }
+        },
+        "type": "object",
+        "required": [
+          "years",
+          "direction",
+          "start",
+          "end",
+          "periods"
+        ],
+        "title": "Timeline"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -1929,6 +2279,69 @@
           "found"
         ],
         "title": "Yogas"
+      },
+      "medhodya__routes__charts__Period": {
+        "properties": {
+          "lord": {
+            "type": "string",
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__charts__Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lord",
+          "start",
+          "end",
+          "periods"
+        ],
+        "title": "Period"
+      },
+      "medhodya__routes__life_journey__Period": {
+        "properties": {
+          "lord": {
+            "type": "string",
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level",
+            "default": "Mahadasha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lord",
+          "start",
+          "end"
+        ],
+        "title": "Period"
       }
     },
     "securitySchemes": {
