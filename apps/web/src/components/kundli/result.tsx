@@ -13,6 +13,7 @@ import { DashaPeriods } from "./dasha";
 import { Drawing, type Style } from "./drawing";
 import type { Entered } from "./kundli";
 import { usePlaceName } from "./place-field";
+import { YogaList } from "./yogas";
 
 const DIVISIONS = ["sign", "d9", "d10"] as const;
 const STYLES = ["north", "south"] as const;
@@ -261,6 +262,8 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
         </section>
 
         <DashaPeriods chart={chart} timezone={birth.timezone} />
+
+        <YogaList chart={chart} />
 
         <section>
           <h2>{t("settingsTitle")}</h2>
