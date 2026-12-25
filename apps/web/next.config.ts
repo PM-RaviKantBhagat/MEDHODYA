@@ -18,7 +18,12 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+const testSite = process.env.NEXT_PUBLIC_TEST_SITE === "1";
+const accountPages = "sign-up|sign-in|forgot-password|reset-password|welcome|settings|account-deleted|auth/confirm";
+
 const config: NextConfig = {
+  redirects: async () =>
+    testSite ? [{ source: `/:locale(hi|en)/:page(${accountPages})`, destination: "/:locale", permanent: false }] : [],
   poweredByHeader: false,
   headers: async () => [
     {

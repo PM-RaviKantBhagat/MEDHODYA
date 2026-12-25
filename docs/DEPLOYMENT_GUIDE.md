@@ -44,3 +44,20 @@ Kept in each host's secret store. The browser receives only the Supabase URL and
 
 ## Before launch
 Restore a backup into a scratch project and time it. Set budget alerts. Write the incident contact list.
+
+## Private test link
+
+A copy of the Kundli page for trying it on a phone. It has no accounts and no database, and is not the public launch.
+
+- `vercel.json` puts the web app and the API container in one Vercel project, in Mumbai (`bom1`). `/api/` goes to the container. Vercel Services and containers are both in beta.
+- Vercel Authentication covers every deployment. People without a Vercel login get in with one shareable link, which can be revoked.
+- Only the branch `private-test-link` is built.
+
+| Setting | Value | Why |
+|---|---|---|
+| `NEXT_PUBLIC_TEST_SITE` | `1` | Hides sign-up, sign-in and settings, and shows the test notice |
+| `MEDHODYA_TEST_SITE` | `true` | The API starts without a database and leaves out the account endpoints |
+| `PORT` | `8000` | The port the container listens on |
+| `FORWARDED_ALLOW_IPS` | `*` | The container can only be reached through Vercel, which overwrites `X-Forwarded-For` |
+
+Rate limits are counted in each container's memory, so they are looser when Vercel runs more than one.

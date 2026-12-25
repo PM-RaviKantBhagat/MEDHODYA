@@ -6,6 +6,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { FEATURES, PLANNED } from "@/lib/features";
 import { useSession } from "@/lib/session";
+import { TEST_SITE } from "@/lib/site";
 import { supabase } from "@/lib/supabase";
 
 export function Header() {
@@ -26,6 +27,7 @@ export function Header() {
 
   return (
     <header className="border-b-2 border-ink bg-haldi">
+      {TEST_SITE && <p className="max-w-none bg-ink px-5 py-2 text-center text-sm text-white">{t("testSite")}</p>}
       <div className="page flex flex-wrap items-center gap-x-1 py-2 sm:gap-x-5">
         <Link href="/" className="mr-auto font-display text-xl sm:text-2xl">
           {t("brand")}
@@ -62,27 +64,29 @@ export function Header() {
                   ))}
                 </ul>
               </nav>
-              <nav aria-label={t("nav.account")} className="flex flex-col items-start gap-3">
-                {session.status === "signedIn" ? (
-                  <>
-                    <Link href="/settings" className="link">
-                      {t("nav.settings")}
-                    </Link>
-                    <button type="button" className="link" onClick={signOut}>
-                      {t("nav.signOut")}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link href="/sign-in" className="link">
-                      {t("nav.signIn")}
-                    </Link>
-                    <Link href="/sign-up" className="link">
-                      {t("nav.signUp")}
-                    </Link>
-                  </>
-                )}
-              </nav>
+              {!TEST_SITE && (
+                <nav aria-label={t("nav.account")} className="flex flex-col items-start gap-3">
+                  {session.status === "signedIn" ? (
+                    <>
+                      <Link href="/settings" className="link">
+                        {t("nav.settings")}
+                      </Link>
+                      <button type="button" className="link" onClick={signOut}>
+                        {t("nav.signOut")}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <Link href="/sign-in" className="link">
+                        {t("nav.signIn")}
+                      </Link>
+                      <Link href="/sign-up" className="link">
+                        {t("nav.signUp")}
+                      </Link>
+                    </>
+                  )}
+                </nav>
+              )}
             </div>
           </div>
         </details>

@@ -4,6 +4,7 @@ import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { PLANNED } from "@/lib/features";
+import { TEST_SITE } from "@/lib/site";
 
 const HOUSES = [
   { feature: "kundli", place: "left-1/4 top-0" },
@@ -12,7 +13,9 @@ const HOUSES = [
   { feature: "marriage", place: "left-1/4 top-1/2" },
 ] as const;
 
-const NOW = ["kundli", "account", "language", "export", "delete"] as const;
+const NOW = (["kundli", "account", "language", "export", "delete"] as const).filter(
+  (key) => !TEST_SITE || key === "kundli" || key === "language",
+);
 
 export default function Home({ params }: PageProps<"/[locale]">) {
   setRequestLocale(use(params).locale as Locale);
@@ -29,9 +32,11 @@ export default function Home({ params }: PageProps<"/[locale]">) {
               <Link href="/features/kundli" className="button">
                 {t("home.start")}
               </Link>
-              <Link href="/sign-up" className="button button-quiet">
-                {t("nav.signUp")}
-              </Link>
+              {!TEST_SITE && (
+                <Link href="/sign-up" className="button button-quiet">
+                  {t("nav.signUp")}
+                </Link>
+              )}
             </div>
           </div>
           <div className="flex flex-col items-center gap-4">

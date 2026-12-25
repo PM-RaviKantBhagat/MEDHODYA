@@ -1,6 +1,7 @@
 {
   "brand": "MEDHODYA",
   "meta": { "title": "MEDHODYA: Vedic Jyotish in Hindi and English", "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features." },
+  "testSite": "Private test version. Accounts are switched off. Birth details are processed on servers run by Vercel, our hosting company, and are not saved.",
   "nav": {
     "skip": "Skip to content",
     "menu": "Menu",

@@ -71,7 +71,7 @@ async function call(method: string, path: string, body?: unknown): Promise<Respo
 async function send(method: string, path: string, body?: unknown, token?: string): Promise<Response> {
   let response: Response;
   try {
-    response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1${path}`, {
+    response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/v1${path}`, {
       method,
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),

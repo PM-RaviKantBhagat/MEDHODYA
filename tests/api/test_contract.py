@@ -31,3 +31,24 @@ def test_notice_version_matches_the_pages_people_read():
 
     page = (ROOT / "apps/web/src/components/legal-page.tsx").read_text("utf-8")
     assert f'"{NOTICE_VERSION}"' in page
+
+
+def test_a_test_site_needs_no_database_and_has_no_accounts(monkeypatch):
+    from fastapi.testclient import TestClient
+    from medhodya.config import Settings, get_settings
+    from medhodya.main import create_app
+
+    for name in ("MEDHODYA_DATABASE_URL", "MEDHODYA_SUPABASE_URL"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(ValueError, match="required"):
+        Settings()
+    monkeypatch.setenv("MEDHODYA_TEST_SITE", "true")
+    get_settings.cache_clear()
+    try:
+        with TestClient(create_app()) as client:
+            assert client.get("/api/v1/health").json()["database"] == "not_used"
+            assert client.get("/api/v1/me").status_code == 404
+            assert client.post("/api/v1/places/search", json={"query": "Pune"}).json()[0]["name"] == "Pune"
+    finally:
+        monkeypatch.undo()
+        get_settings.cache_clear()

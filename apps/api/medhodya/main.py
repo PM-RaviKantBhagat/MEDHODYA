@@ -13,6 +13,9 @@ from medhodya.version import VERSION
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     logs.configure()
+    if get_settings().test_site:
+        yield
+        return
     db.pool().open(wait=False)  # the API starts, and reports "degraded", even if the database is down
     yield
     db.pool().close()
@@ -29,6 +32,8 @@ def create_app() -> FastAPI:
         openapi_url=None,
     )
     for router in (health.router, me.router, places.router, charts.router):
+        if router is me.router and get_settings().test_site:
+            continue
         app.include_router(router, prefix="/api/v1")
     errors.install(app)
     logs.install(app)

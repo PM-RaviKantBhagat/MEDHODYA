@@ -639,7 +639,8 @@
             "type": "string",
             "enum": [
               "reachable",
-              "unreachable"
+              "unreachable",
+              "not_used"
             ],
             "title": "Database"
           }

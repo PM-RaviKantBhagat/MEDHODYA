@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -8,13 +9,21 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="MEDHODYA_")
 
-    database_url: str
+    # A private test copy with no database and no accounts: only the endpoints that need neither are served.
+    test_site: bool = False
+    database_url: str = ""
     # Where this process fetches the public signing keys.
-    supabase_url: str
+    supabase_url: str = ""
     # The "iss" value inside tokens, when it differs from supabase_url (for example inside a container).
     token_issuer: str | None = None
     # Comma-separated web origins allowed to call the API.
     web_origins: str = ""
+
+    @model_validator(mode="after")
+    def _complete(self) -> "Settings":
+        if not self.test_site and not (self.database_url and self.supabase_url):
+            raise ValueError("MEDHODYA_DATABASE_URL and MEDHODYA_SUPABASE_URL are required")
+        return self
 
     @property
     def issuer(self) -> str:
@@ -31,4 +40,4 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()  # type: ignore[call-arg]  # values come from the environment
+    return Settings()  # values come from the environment
