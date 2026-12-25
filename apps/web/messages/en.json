@@ -1093,5 +1093,16 @@
         "unsettled": "This rule needs a birth time, so nothing is shown."
       }
     }
+  },
+  "ashtakavarga": {
+    "title": "Ashtakavarga",
+    "intro": "Each planet gets a point in a sign from each of eight references: the seven planets and the Lagna. The most is 8. When a planet later passes through a sign, the book expects good results if it has more than 4 points there, and poor results if it has fewer than 4.",
+    "sign": "Sign",
+    "total": "Total",
+    "short": "Points are for the time you entered. Another time within your range gives different points.",
+    "source": "Brihat Jataka 9.1 to 9.8. The points before any reduction.",
+    "review": "A Jyotish reviewer has not confirmed this yet. It is a table from a book, not a prediction.",
+    "unsettled": "Ashtakavarga needs a birth time, so nothing is shown.",
+    "totals": "The total adds the seven planets. By the translator's notes, over 30 is good for planets passing through, 25 to 30 is neither good nor bad, and under 25 is poor."
   }
 }

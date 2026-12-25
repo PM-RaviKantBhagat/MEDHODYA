@@ -134,6 +134,19 @@ Built in [`career.py`](../packages/engine/medhodya_engine/career.py) as `career-
 5. **When.** Iyer adds that the wealth comes in that planet's Dasha. The verse does not say it, so the page does not either.
 6. **The 10th house and D10.** Other books read work from the lord of the 10th and from D10. No passage for those has been checked, so the page gives no reading of them.
 
+## Ashtakavarga
+
+Built in [`ashtakavarga.py`](../packages/engine/medhodya_engine/ashtakavarga.py) as `ashtakavarga-2026.1`.
+
+- **Tables:** Brihat Jataka 9.1 to 9.7, read from the Sanskrit in GRETIL and compared with Iyer pp. 92 to 94 (computer text). The seven totals, 48, 49, 39, 54, 56, 52 and 39, and their sum of 337 are the ones in Iyer's notes. All 56 rows also equal the table in [jyotishganit](https://github.com/northtara/jyotishganit) (MIT). No code was copied.
+- **Meaning of a planet's points:** 9.8, more good places than bad.
+- **Meaning of the total:** over 30, 25 to 30, under 25: Iyer's notes to chapter 9, not a verse.
+
+**For the reviewer to settle**
+
+1. The Trikona and Ekadhipatya reductions in Iyer's notes are not applied, so nothing that needs them (such as length of life) is given.
+2. Verse 9.8 also weighs whether the sign is an Upachaya, own, friendly or exalted sign for the passing planet. The page gives the count only.
+
 ## Marriage matching (Ashtakoota)
 
 Built in [`matching.py`](../packages/engine/medhodya_engine/matching.py) as `ashtakoota-2026.1`. All tables were read from the page images, not from the computer's text.
