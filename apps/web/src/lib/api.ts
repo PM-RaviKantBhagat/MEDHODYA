@@ -146,18 +146,6 @@ export type Shelf = (typeof SHELVES)[number];
 export type Book = { slug: string; shelf: Shelf; title: string; author: string; translator: string | null; year: number; url: string };
 export type Passage = { book: Book; page: number | null; page_url: string; parts: { text: string; found: boolean }[] };
 export type Found = { passages: Passage[]; total: number; all_words: boolean };
-export type Reply = {
-  kind: "answer" | "boundary" | "help" | "passages" | "nothing";
-  title: string | null;
-  text: string | null;
-  sources: { book: Book; page: number | null; page_url: string; text: string | null }[];
-  open_page: "kundli" | "marriage" | "panchang" | "muhurat" | "library" | null;
-  /** The part of one's own chart that can be shown with the answer. */
-  reading: "all" | "marriage" | "work" | null;
-  passages: Passage[];
-  all_words: boolean;
-  related: string[];
-};
 
 /** The parts of life a passage can speak of, in the order they are shown. */
 export const AREAS = ["nature", "work", "money", "learning", "name", "family", "marriage", "friends", "comfort", "travel"] as const;
@@ -205,6 +193,155 @@ export type ReadingReport = {
   >;
   periods: ReadingPeriod[];
 };
+
+/** What a question or a report is about. */
+export const TOPICS = ["chart", "dasha", "navamsha", "transits", "career", "marriage", "personal", "family", "education", "finance", "timeline", "outlook"] as const;
+export type Topic = (typeof TOPICS)[number];
+export type Years = 1 | 5 | 10;
+export type Statement = { rule: string; mark: "good" | "hard" | "plain"; text: string; planets: Planet[]; certain: boolean };
+export type AppliedRule = {
+  id: string;
+  version: number;
+  tradition: keyof Messages["review"]["traditions"];
+  category: string;
+  kind: string;
+  planets: Planet[];
+  number: number | null;
+  status: keyof Messages["review"]["status"];
+  approved: boolean;
+  certain: boolean;
+  reviewer: string | null;
+  exceptions: string[];
+  contradictions: string[];
+  source: string;
+  verse: string;
+  page: number | null;
+  page_url: string | null;
+};
+/** One chart and one topic, in the parts the founder asked for. Words about the person come from approved rules only. */
+export type TopicReport = {
+  topic: Topic;
+  years: number | null;
+  birth: { accuracy: Birth["accuracy"]; uncertainty_minutes: number | null; has_time: boolean; shift_days: number | null; warnings: string[] };
+  conventions: {
+    engine_version: string;
+    ephemeris_version: string;
+    timezone_database_version: string;
+    convention_version: string;
+    ayanamsa_degrees: number;
+    timezone: string;
+    dasha_year_days: number | null;
+    input_hash: string;
+    calculated_at: string;
+  };
+  lagna: number | null;
+  lagna_d9: number | null;
+  placements: {
+    planet: Planet;
+    sign: number | null;
+    house: number | null;
+    nakshatra: number | null;
+    d9: number | null;
+    d10: number | null;
+    retrograde: boolean | null;
+    certain: boolean;
+  }[];
+  houses: { house: number; sign: number; lord: Planet; occupants: Planet[] }[];
+  divisions: { division: number; ascendant: number; planets: Record<Planet, number>; sensitive: boolean }[];
+  divisions_withheld: number[];
+  rules: AppliedRule[];
+  evidence: { book: Book; page: number | null; page_url: string; text: string }[];
+  supporting: Statement[];
+  conflicting: Statement[];
+  interpretation: Statement[];
+  periods: { level: 1 | 2 | 3; lord: Planet; start: string; end: string; running: boolean }[];
+  transits: { at: string; planet: Planet; sign: number; retrograde: boolean; from_moon: number | null; from_lagna: number | null }[];
+  match: Match | null;
+  limits: (keyof Messages["report"]["limits"])[];
+  review: { status: "none_approved" | "partly_approved" | "approved" | "no_rules"; approved: number; waiting: number; reviewers: string[] };
+  report_version: string;
+};
+
+export type TurnKind = "answer" | "boundary" | "help" | "passages" | "nothing" | "ai" | "chart" | "clarify";
+export type Turn = {
+  kind: TurnKind;
+  title: string | null;
+  text: string | null;
+  /** Worded by the AI from `sources`; `cites` are places in that list, from 1. */
+  paragraphs: { text: string; cites: number[] }[];
+  sources: { book: Book; page: number | null; page_url: string; text: string | null }[];
+  open_page: "kundli" | "marriage" | "panchang" | "muhurat" | "library" | null;
+  passages: Passage[];
+  related: string[];
+  report: TopicReport | null;
+  topic: Topic | null;
+  years: Years | null;
+  offer_chart: boolean;
+  choices: Topic[];
+};
+export type Said = {
+  question: string;
+  language: Locale;
+  before: { question: string; kind: TurnKind; topic: Topic | null; years: Years | null }[];
+  birth: Birth | null;
+  topic: Topic | null;
+  use_ai: boolean;
+};
+export type Stage = "books" | "chart" | "ai";
+export type Complaint = "wrong" | "unclear" | "source" | "unsafe";
+
+/** Reads the answer as it is made. A paragraph arrives once the server has checked it. */
+async function chat(said: Said, onStage: (stage: Stage) => void, onParagraph: (p: Turn["paragraphs"][number]) => void): Promise<Turn> {
+  const response = await send("POST", "/companion/chat", said);
+  const reader = response.body?.pipeThrough(new TextDecoderStream()).getReader();
+  let held = "";
+  let turn: Turn | null = null;
+  while (reader) {
+    const { value, done } = await reader.read().catch(() => {
+      throw new AppError("network");
+    });
+    if (done) break;
+    const events = (held + value).split("\n\n");
+    held = events.pop() ?? "";
+    for (const event of events) {
+      const [name, data] = event.split("\n");
+      const body: unknown = JSON.parse(data?.slice("data: ".length) ?? "null");
+      if (name === "event: stage") onStage(body as Stage);
+      else if (name === "event: paragraph") onParagraph(body as Turn["paragraphs"][number]);
+      else if (name === "event: turn") turn = body as Turn;
+    }
+  }
+  if (!turn) throw new AppError("network"); // cut off before the end
+  return turn;
+}
+
+export type RuleStatus = keyof Messages["review"]["status"];
+export type RuleAction = keyof Messages["review"]["actions"];
+export type RuleLine = { area: Area; mark: "good" | "hard" | "plain"; en: string; hi: string };
+export type RuleRecord = {
+  id: string;
+  digest: string;
+  version: number;
+  status: RuleStatus;
+  tradition: keyof Messages["review"]["traditions"];
+  shown_to_users: boolean;
+  category: string;
+  condition: { rule: string; kind?: ReadingPassage["kind"]; planets?: Planet[]; number?: number | null; en?: string; hi?: string };
+  needs: string[];
+  needs_rules: string[];
+  interpretation: RuleLine[];
+  passages: { book?: string; scan?: number; page?: number | null; verse: string; url?: string }[];
+  edition: { title: string; translator?: string; year?: number };
+  quote: string | null;
+  support: keyof Messages["review"]["support"];
+  partly: boolean;
+  exceptions: string[];
+  contradictions: string[];
+  reviewer: string | null;
+  approved_at: string | null;
+  history: { action: RuleAction; by: string; at: string; note: string; exception: string; conflicts: string[] }[];
+};
+export type PageText = { book: Book; page: number | null; page_url: string; text: string };
 
 async function call(method: string, path: string, body?: unknown): Promise<Response> {
   const { data } = await supabase.auth.getSession();
@@ -268,10 +405,19 @@ export const api = {
   books: async (): Promise<Book[]> => (await send("GET", "/library/books")).json(),
   search: async (query: string, shelf: Shelf, page: number): Promise<Found> =>
     (await send("POST", "/library/search", { query, shelf, page })).json(),
+  report: async (birth: Birth, topic: Topic, language: Locale, years: Years | null, partner: Birth | null): Promise<TopicReport> =>
+    (await send("POST", "/reports", { birth, topic, language, years, partner })).json(),
+  chat,
+  abilities: async (): Promise<{ ai: boolean }> => (await send("GET", "/companion/abilities")).json(),
+  feedback: async (kind: TurnKind, helpful: boolean, reason: Complaint | null): Promise<void> =>
+    void (await send("POST", "/companion/feedback", { kind, helpful, reason })),
+  reviewDesk: async (): Promise<{ traditions: string[]; reviewers: string[]; rules: RuleRecord[] }> =>
+    (await send("GET", "/review/rules")).json(),
+  reviewPages: async (rule: string): Promise<{ cited: PageText[]; elsewhere: PageText[] }> =>
+    (await send("GET", `/review/pages?rule=${encodeURIComponent(rule)}`)).json(),
+  rulesMet: async (birth: Birth): Promise<string[]> => (await send("POST", "/review/try", birth)).json(),
   readyQuestions: async (language: Locale): Promise<string[]> =>
     (await send("GET", `/companion/questions?language=${language}`)).json(),
-  ask: async (question: string, language: Locale): Promise<Reply> =>
-    (await send("POST", "/companion/ask", { question, language })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>
     (await call("PATCH", "/me", changes)).json(),

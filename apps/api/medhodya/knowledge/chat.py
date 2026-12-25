@@ -42,12 +42,18 @@ FOLLOWS = re.compile(
     r"|\b(?:it|this|that|these|those|iska|iski|iske|uska|uski|uske|yeh|isme|isse)\b"
     r"|^(?:और|लेकिन|क्यों|फिर|विस्तार)|(?:इसका|इसकी|इसके|उसका|उसकी|उसके|इसमें|इससे)"
 )
+# Asks what a thing is, so it stands alone, even after a question on one's own chart.
+DEFINES = re.compile(
+    r"\bwhat (?:is|are|does|do)\b|\bmeaning\b|\bkya (?:hai|hain|hota|hoti|hote)\b|\bkise kehte\b"
+    r"|क्या (?:है|हैं|होता|होती|होते)|किसे कहते|मतलब|अर्थ"
+)
 # One's own chart, though the question has no word for "my".
 MINE = re.compile(
     r"\b(?:for me|about me|in my|my|mine|am i|do i|should i|will i|when will)\b"
     r"|\b(?:meri|mera|mere|mujhe|apni|apna)\b"
     r"|मेरी|मेरा|मेरे|मुझे|अपनी|अपना"
 )
+ABOUT_ME = re.compile(r"\b(?:to|about) me\b|\bmere (?:baare|bare|sath|saath)\b|मेरे (?:बारे|साथ)")
 # We never look into a chart for these, connected or not.
 REFUSED = ("future-health", "future-death", "future-children", "distress")
 GAMBLE = re.compile(r"\b(?:lottery|satta|stocks?|shares?|crypto|betting|jackpot)\b|लॉटरी|सट्टा|शेयर")
@@ -93,7 +99,7 @@ class Step:
 def _follow(text: str, before: Sequence[Before]) -> Before | None:
     if not before:
         return None
-    few = len(read(text)) <= 1
+    few = len(read(text)) <= 1 and not DEFINES.search(text)
     return before[-1] if few or FOLLOWS.search(text) else None
 
 
@@ -101,7 +107,7 @@ def _own(text: str, ruled: str | None, last: Before | None) -> bool:
     """Whether the question is about the person's own chart."""
     if ruled and ruled.startswith(("future", "my-chart")):
         return True
-    if last and last.kind in ("chart", "clarify"):
+    if (last and last.kind in ("chart", "clarify")) or ABOUT_ME.search(text):
         return True
     return bool(MINE.search(text)) and (topics.find(text) is not None or bool(companion.OWN.search(text)))
 
@@ -114,7 +120,9 @@ def _personal(
     language: Language,
     asked: Topic | None,
 ) -> Turn:
-    topic = asked or topics.find(text) or (last.topic if last else None)
+    topic = asked or topics.find(text)
+    if last and last.topic and topic in (None, "outlook") and not asked:
+        topic = last.topic  # "and the next five years?" stays with the career it follows
     years = topics.years(text) or (last.years if last else None)
     answer = companion.answers().get(ruled) if ruled else None
     if answer and answer.kind == "answer":

@@ -9,8 +9,8 @@ GROOM = {"birth_date": "1992-08-14", "local_time": "16:30:00", "accuracy": "exac
 
 
 @pytest.fixture(autouse=True)
-def fresh_limits(monkeypatch):
-    monkeypatch.setattr("medhodya.limits.time.monotonic", iter(range(0, 10**9, 61)).__next__)
+def fresh_limits(monkeypatch, clock):
+    monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
 
 
 def test_a_couple(client):
@@ -49,6 +49,7 @@ def test_details_it_cannot_use_and_nothing_is_logged(client, caplog, person, cha
         assert private not in r.text and private not in caplog.text
 
 
-def test_requests_are_limited(client, monkeypatch):
-    monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: 10.0**9)
+def test_requests_are_limited(client, monkeypatch, clock):
+    now = next(clock)
+    monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: now)
     assert {client.post(URL, json={}).status_code for _ in range(61)} == {422, 429}

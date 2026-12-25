@@ -1,4 +1,5 @@
 import json
+import logging
 from collections.abc import Iterator
 from itertools import chain
 from typing import Annotated, Literal
@@ -16,6 +17,7 @@ from medhodya.predict.topics import Topic, Years
 from medhodya.routes.charts import Birth, explain, read
 from medhodya.routes.library import Book, Passage
 
+log = logging.getLogger("medhodya.companion")
 router = APIRouter(prefix="/companion", tags=["companion"])
 
 Language = Literal["hi", "en"]
@@ -148,13 +150,27 @@ def abilities() -> Abilities:
     return Abilities(ai=gemini.ready())
 
 
+class Feedback(BaseModel):
+    """Whether an answer helped. The question and the answer are not asked for, so none can be kept."""
+
+    model_config = ConfigDict(extra="forbid")
+    kind: chat.Kind
+    helpful: bool
+    reason: Literal["wrong", "unclear", "source", "unsafe"] | None = None
+
+
+@router.post("/feedback", status_code=204, dependencies=[Depends(Limit(20))])
+def rate(given: Feedback) -> None:
+    log.info("companion feedback", extra={"fields": given.model_dump()})
+
+
 def _event(name: str, data: str) -> str:
     return f"event: {name}\ndata: {data}\n\n"
 
 
 @router.post(
     "/chat",
-    dependencies=[Depends(Limit(20))],
+    dependencies=[Depends(Limit(60))],
     response_class=StreamingResponse,
     responses={
         200: {

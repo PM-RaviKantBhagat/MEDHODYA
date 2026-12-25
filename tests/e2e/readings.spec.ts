@@ -77,15 +77,4 @@ for (const lang of ["hi", "en"] as const) {
     await expect(page.locator("[data-area=marriage]")).toHaveCount(0);
     await accessible(page);
   });
-
-  test(`${lang}: the Companion shows the books on one's own chart`, async ({ page }) => {
-    await page.goto(`/${lang}/features/companion`, { waitUntil: "networkidle" });
-    await page.getByLabel(t.companion.question).fill(lang === "hi" ? "मेरी शादी कब होगी?" : "When will I get married?");
-    await page.getByRole("button", { name: t.companion.ask, exact: true }).click();
-    await page.getByText(r.companion.open).click();
-    await birth(page, r.companion.submit);
-    await expect(page.locator("[data-area=marriage]")).toBeVisible();
-    await expect(page.locator("[data-area=money]")).toHaveCount(0);
-    await accessible(page);
-  });
 }

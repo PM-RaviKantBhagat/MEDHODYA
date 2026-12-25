@@ -12,8 +12,8 @@ ANSWERS = companion.answers()
 
 
 @pytest.fixture(autouse=True)
-def fresh_limits(monkeypatch):
-    monkeypatch.setattr("medhodya.limits.time.monotonic", iter(range(0, 10**9, 61)).__next__)
+def fresh_limits(monkeypatch, clock):
+    monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
 
 
 def ask(client, question: str, language="en") -> dict:
@@ -142,7 +142,8 @@ def test_questions_are_not_logged(client, caplog):
     assert logged.count("/companion/ask") >= 2 and "ratibha" not in logged
 
 
-def test_too_many_questions(client, monkeypatch):
-    monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: 5.0**9)
+def test_too_many_questions(client, monkeypatch, clock):
+    now = next(clock)
+    monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: now)
     codes = [client.post(ASK, json={}).status_code for _ in range(31)]
     assert codes == [422] * 30 + [429]

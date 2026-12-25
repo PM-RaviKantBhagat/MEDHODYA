@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+from medhodya.config import get_settings
 from test_charts import BIRTH, CHART
 
 UNKNOWN = {**BIRTH, "local_time": None, "accuracy": "unknown"}
@@ -39,7 +40,11 @@ def test_career_without_a_birth_time_has_no_dates(client):
     assert report.json()["work"] is None
 
 
-def test_career_gives_the_book_rule(client):
+def test_career_gives_the_book_rule_once_it_may_be_shown(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
+    hidden = client.post("/api/v1/career-analysis", json=BIRTH).json()
+    assert hidden["work"] is None and hidden["work_withheld"]
+    monkeypatch.setattr(get_settings(), "show_candidate_readings", True)
     report = client.post("/api/v1/career-analysis", json=BIRTH).json()
     assert [(x["kind"], x["counted_from"], x["planet"]) for x in report["work"]["sources"]] == [
         ("tenth", "lagna", "mars")

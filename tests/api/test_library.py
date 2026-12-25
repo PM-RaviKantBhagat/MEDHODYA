@@ -15,8 +15,8 @@ BOOKS = tomllib.loads((Path(__file__).parents[2] / "scripts/library_books.toml")
 
 
 @pytest.fixture(autouse=True)
-def fresh_limits(monkeypatch):
-    monkeypatch.setattr("medhodya.limits.time.monotonic", iter(range(0, 10**9, 61)).__next__)
+def fresh_limits(monkeypatch, clock):
+    monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
 
 
 def find(client, query: str, shelf="jyotish", page=1) -> dict:
@@ -124,8 +124,9 @@ def test_searches_are_not_logged(client, caplog):
     assert logged.count("/library/search") >= 2 and "emadruma" not in logged
 
 
-def test_too_many_searches(client, monkeypatch):
-    monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: 5.0**9)
+def test_too_many_searches(client, monkeypatch, clock):
+    now = next(clock)
+    monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: now)
     codes = [client.post(SEARCH, json={}).status_code for _ in range(61)]
     assert codes == [422] * 60 + [429]
 

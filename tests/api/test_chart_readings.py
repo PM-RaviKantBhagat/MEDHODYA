@@ -19,8 +19,8 @@ RAW = tomllib.loads((files("medhodya") / "data/readings.toml").read_text(encodin
 
 
 @pytest.fixture(autouse=True)
-def fresh_limits(monkeypatch):
-    monkeypatch.setattr("medhodya.limits.time.monotonic", iter(range(0, 10**9, 61)).__next__)
+def fresh_limits(monkeypatch, clock):
+    monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
 
 
 @pytest.fixture(autouse=True)

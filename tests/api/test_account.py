@@ -39,6 +39,13 @@ PUBLIC = {
     ("post", "/api/v1/library/search"),
     ("get", "/api/v1/companion/questions"),
     ("post", "/api/v1/companion/ask"),
+    ("post", "/api/v1/companion/chat"),
+    ("get", "/api/v1/companion/abilities"),
+    ("post", "/api/v1/companion/feedback"),
+    ("post", "/api/v1/reports"),
+    ("get", "/api/v1/review/rules"),
+    ("get", "/api/v1/review/pages"),
+    ("post", "/api/v1/review/try"),
 }
 
 

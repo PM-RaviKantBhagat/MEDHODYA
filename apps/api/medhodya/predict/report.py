@@ -168,6 +168,7 @@ class Report:
     birth: Birth
     conventions: Conventions
     lagna: int | None
+    lagna_d9: int | None
     placements: tuple[Placement, ...]
     houses: tuple[House, ...]
     divisions: tuple[Division, ...]
@@ -388,6 +389,7 @@ def build(
             calculated_at=now,
         ),
         lagna=lagna.sign if lagna and "sign" not in lagna.varies else None,
+        lagna_d9=lagna.d9 if lagna and "d9" not in lagna.varies else None,
         placements=tuple(_placement(name, p) for name, p in chart.planets.items()),
         houses=_houses(chart, look.houses),
         divisions=_divisions(topic, chart, other),

@@ -64,12 +64,6 @@ def _vectors(shelf: library.Shelf) -> _Vectors:
         )
 
 
-@lru_cache
-def vocabulary() -> frozenset[str]:
-    """Every word that stands in several passages of our books."""
-    return frozenset(term for shelf in library.SHELVES for term in _vectors(shelf).column)
-
-
 def _rarity(ideas: Sequence[Idea], shelf: library.Shelf) -> dict[str, float]:
     known = _vectors(shelf)
     return {

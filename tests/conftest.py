@@ -1,5 +1,6 @@
 """Tests run against a real local Supabase stack (npm run db:start). Accounts are made through Supabase Auth."""
 
+import itertools
 import json
 import os
 import subprocess
@@ -28,6 +29,12 @@ class Account:
     @property
     def headers(self) -> dict[str, str]:
         return {"Authorization": f"Bearer {self.token}"}
+
+
+@pytest.fixture(scope="session")
+def clock() -> Iterator[int]:
+    """Each look is a minute later than the last, across all files, so that no test meets another's limit."""
+    return itertools.count(0, 61)
 
 
 @pytest.fixture(scope="session")

@@ -2,7 +2,7 @@ import { useMessages, useTranslations } from "next-intl";
 import { NarrowPage } from "./narrow-page";
 
 // Keep equal to NOTICE_VERSION in apps/api/medhodya/services/account.py. A test compares them.
-const NOTICE_VERSION = "2026-12-draft-2";
+const NOTICE_VERSION = "2026-12-draft-3";
 
 export function LegalPage({ document }: { document: "privacy" | "terms" }) {
   const t = useTranslations("legal");

@@ -5,6 +5,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
+from medhodya.config import get_settings
 from medhodya.limits import Limit
 from medhodya.services.places import _index
 
@@ -15,9 +16,9 @@ REFERENCE = json.loads((Path(__file__).parents[1] / "golden/reference_charts.jso
 
 
 @pytest.fixture(autouse=True)
-def fresh_limits(monkeypatch):
+def fresh_limits(monkeypatch, clock):
     """Every test comes from the same address, so each starts with a clean count."""
-    monkeypatch.setattr("medhodya.limits.time.monotonic", iter(range(0, 10**9, 61)).__next__)
+    monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
 
 
 def find(client, query: str) -> list[dict]:
@@ -101,12 +102,17 @@ def test_dasha_periods(client):
     assert unknown["dasha"] is None
 
 
-def test_yogas(client):
+def test_yogas(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
+    withheld = client.post(CHART, json=BIRTH).json()["yogas"]["found"]
+    monkeypatch.setattr(get_settings(), "show_candidate_readings", True)
     yogas = client.post(CHART, json=BIRTH).json()["yogas"]
     assert yogas["rules_version"] == "yogas-2026.1" and yogas["found"]
     assert all(
-        y["certain"] and set(y) == {"name", "planets", "exceptions", "certain"} for y in yogas["found"]
+        y["certain"] and set(y) == {"name", "planets", "exceptions", "certain", "approved"}
+        for y in yogas["found"]
     )
+    assert all(y["approved"] for y in yogas["found"]) and not any(y["approved"] for y in withheld)
     unknown = client.post(CHART, json={**BIRTH, "local_time": None, "accuracy": "unknown"}).json()
     assert unknown["yogas"] is None
     assert unknown["ashtakavarga"] is None
@@ -172,8 +178,8 @@ def test_birth_details_are_not_logged(client, caplog):
         assert private not in logged
 
 
-def test_too_many_requests(client, monkeypatch):
-    now = [10.0**9]
+def test_too_many_requests(client, monkeypatch, clock):
+    now = [next(clock)]
     monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: now[0])
     codes = [client.post(CHART, json={}).status_code for _ in range(61)]
     assert codes == [422] * 60 + [429]

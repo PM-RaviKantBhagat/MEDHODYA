@@ -63,6 +63,18 @@
   mark { background: rgb(255 201 40 / 0.22); color: var(--color-haldi-bright); font-weight: 600; border-radius: 4px; }
   .notice { background: var(--color-raised); border-radius: 24px; padding: 1.5rem; }
 
+  /* ---------- the Companion ---------- */
+  .composer { position: sticky; bottom: 0; z-index: 5; margin-top: auto; padding: 0.9rem 0 1rem; background: var(--color-ground); box-shadow: 0 -1.6rem 1.6rem -0.6rem var(--color-ground); }
+  .composer .field { line-height: 1.5; }
+  .prompt-card { display: flex; flex-direction: column; gap: 0.15rem; width: 100%; height: 100%; padding: 1.1rem 1.3rem 0.9rem; border-radius: 18px; background: var(--color-raised); text-align: left; transition: background 160ms, transform 120ms; }
+  .prompt-card:hover { background: var(--color-line); }
+  .prompt-card:active { transform: scale(0.985); }
+  .dialog { width: min(46rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: clamp(1.1rem, 4vw, 2rem); border-radius: 24px; background: var(--color-ground); color: var(--color-chalk); box-shadow: 0 0 0 1px var(--color-line), 0 40px 90px rgb(10 0 20 / 0.7); }
+  .dialog::backdrop { background: rgb(12 2 18 / 0.72); }
+  /* A small Sun going round while an answer is made. */
+  .thinking { position: relative; width: 1.5rem; height: 1.5rem; flex: none; border: 1.5px solid var(--color-line); border-radius: 50%; animation: orbit 1.6s linear infinite; }
+  .thinking::before { content: ""; position: absolute; top: -0.3rem; left: calc(50% - 0.27rem); width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--color-haldi); }
+
   /* ---------- the sky ---------- */
   .scene { position: relative; isolation: isolate; }
   /* It reaches up behind the header, whatever height that has. */
@@ -214,6 +226,7 @@
   .positions td > span { max-width: 11rem; white-space: normal; }
 }
 
+@keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes twinkle { 50% { opacity: 0.2; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise-turn { from { transform: rotate(-70deg); opacity: 0; } }
@@ -223,4 +236,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* A printed or saved report: ink on white. */
+@media print {
+  header, footer, .sky { display: none !important; }
+  html, body, .note { background: #fff !important; color: #000 !important; }
+  :root { --color-soft: #444; --color-haldi: #000; --color-line: #bbb; --color-rose: #000; --color-chalk: #000; }
+  .note { border: 1px solid #999; }
+  .scene-title { padding-block: 0 1rem; }
 }

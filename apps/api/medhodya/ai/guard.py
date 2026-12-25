@@ -10,8 +10,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from medhodya.knowledge.companion import DISTRESS, FUTURE, ILLNESS, OWN
-from medhodya.knowledge.retrieve import Hit, vocabulary
-from medhodya.knowledge.words import key, read
+from medhodya.knowledge.retrieve import Hit
+from medhodya.knowledge.words import read
 
 PERSONAL = re.compile(
     r"\b(?:i|i'?m|i'?ve|me|myself|we|our|born|birthday|hum|main|mujhe|mujhko|hamar\w+|janm)\b"
@@ -29,6 +29,17 @@ PROMISE = re.compile(
 )
 MARK = re.compile(r"\[(\d{1,2})\]")
 QUOTED = re.compile(r"[“\"]([^”\"]{12,})[”\"]")
+OPENING = re.compile(
+    r"^\s*(?:Explain|Describe|Define|Tell|Compare|List|Give|Show|Name|Does|Has|Have|Should|Would|Could|Kya"
+    r"|Kaise|Batao|Bataiye)\b"
+)
+# A planet, a sign or a house number that the passages do not have is always an invention.
+EXACT = {
+    f"={name}"
+    for name in """sun moon mars mercury jupiter venus saturn rahu ketu aries taurus gemini cancer leo virgo
+    libra scorpio sagittarius capricorn aquarius pisces 1st 2nd 3rd 4th 5th 6th 7th 8th 9th 10th 11th
+    12th""".split()
+}
 STRAY = 0.34  # the share of a paragraph's own terms that may be missing from the passages it names
 
 
@@ -42,9 +53,9 @@ def may_send(question: str) -> bool:
     text = question.casefold()
     if any(p.search(text) for p in (DISTRESS, ILLNESS, FUTURE, OWN, PERSONAL)):
         return False
-    # A capital inside a sentence, on a word that is not in our books, is probably someone's name.
-    inside = re.findall(r"(?<=[\w,;] )[A-Z][a-z]+", question)
-    return all(key(word.casefold()) in vocabulary() or read(word)[0:1] == [] for word in inside)
+    # A capital on a word that is not a term of the subject may be someone's name.
+    capitals = re.findall(r"\b[A-Z][a-z]+", OPENING.sub("", question))
+    return all(idea.key.startswith("=") for word in capitals for idea in read(word))
 
 
 INSTRUCTIONS = """You explain traditional Jyotish (Indian astrology) from old books, for MEDHODYA.
@@ -97,6 +108,8 @@ def check(paragraph: str, question: str, hits: Sequence[Hit]) -> Paragraph | Non
     if any(_plain(quote) not in _plain(source) for quote in QUOTED.findall(text)):
         return None
     own = _terms(text) - _terms(question)
+    if own & EXACT - _terms(source):
+        return None
     if own and len(own - _terms(source)) / len(own) > STRAY:
         return None
     numbers = {n for n in re.findall(r"\d+", text) if int(n) > 12}

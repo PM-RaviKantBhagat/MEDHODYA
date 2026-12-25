@@ -50,11 +50,15 @@
     },
     "companion": {
       "name": "Companion",
-      "about": "Ask about Jyotish in Hindi or English. Answers come from old books, with the page. For your own chart it can show which places a book speaks of."
+      "about": "A chat about Jyotish in Hindi or English. Answers come from old books with the page, and from your chart if you connect it."
     },
     "life-journey": {
       "name": "Life Journey",
       "about": "The planetary periods of your past 15 years and of the next one, five and ten years."
+    },
+    "reports": {
+      "name": "Reports",
+      "about": "One question about your chart, with the positions, periods, sources and limits behind it. For life so far, or the next 1, 5 or 10 years."
     }
   },
   "unavailable": {
@@ -377,6 +381,18 @@
       "hold": {
         "title": "What we hold",
         "body": "Your email address, a protected form of your password, your language, a name if you add one, and a record of what you agreed to. While you are signed in, we also hold the network address and browser type of that sign-in. Birth details entered on the Kundli page are used once to calculate the chart, then dropped. We do not save them, link them to your account or send them to another company. We will ask for your agreement before we store any."
+      },
+      "companion": {
+        "title": "Questions to the Companion, and reports",
+        "body": "Your question, the last few questions of the conversation and, if you connected a chart, its birth details go to our server for each answer or report. They are used once and not saved. If you rate an answer, we record the kind of answer and your choice, not the question."
+      },
+      "device": {
+        "title": "What stays on your device",
+        "body": "Conversations and a connected chart live in the page and go when you close it. If you tick the boxes to keep them, they are saved in this browser, where anyone who uses it can read them. You can delete them on the Companion page at any time. We cannot see or recover them."
+      },
+      "google": {
+        "title": "Google's Gemini",
+        "body": "This is off unless you allow it on the Companion page, and it may not be available. If you allow it, general questions go to Google with passages from our books, and Google may keep them, have people read them and use them to improve its products. Our server holds back questions that seem to have personal details, but it can miss some, so do not type any. Birth details from a connected chart are never sent to Google."
       },
       "use": {
         "title": "How we use it",
@@ -1044,18 +1060,16 @@
     "notice": "A computer read these pages from scans, so letters and numbers can be wrong. Check the scan. The books are in English, are from 1860 to 1930, and carry the views of their time on caste, women and illness. No Jyotishi has reviewed them here."
   },
   "companion": {
-    "intro": "Ask about Jyotish in Hindi, English or Hindi in English letters. Answers come from old books, with the page.",
     "question": "Your question",
     "ask": "Ask",
     "suggest": "Questions you can ask",
     "you": "You asked:",
     "reply": "Companion",
     "related": "Related questions",
-    "sources": "From the books",
+    "sources": "Sources ({count})",
     "table": "The table on this page.",
     "unreviewed": "Written ahead of time from the pages below. No Jyotishi has reviewed it yet.",
     "passages": "I have no ready answer for this. These are the closest passages in our books, as printed. They are not advice, and no Jyotishi has reviewed them.",
-    "some": "No passage has everything you asked about. These come closest.",
     "nothing": "I have no answer for this, and found nothing in our books. Try asking in other words, or ask about planets, signs, houses, Dasha or the Panchang.",
     "open": {
       "kundli": "Open Kundli",
@@ -1064,9 +1078,108 @@
       "muhurat": "Open Muhurat",
       "library": "Open the Library"
     },
-    "noticeTitle": "What it does and does not do",
-    "notice": "The Companion is not an AI chat and not a person. It finds answers written ahead of time and passages from our Library. For your own chart it can show which places an old book speaks of, matched by calculation. It gives no dates for events and can misread a question. For health, law or money, ask someone qualified.",
-    "private": "Do not type names or birth details in the question. Your questions are not saved, and disappear when you leave this page."
+    "notice": "I work from calculations, answers written ahead of time and our Library. I can misread a question. I give no dates for events and make no guarantees. For health, law or money, ask someone qualified.",
+    "private": "Do not type names or birth details here.",
+    "title": "Jyotish Companion",
+    "welcome": "Namaste. I am your MEDHODYA Jyotish Companion. Ask me about Vedic astrology, your birth chart, planetary periods or traditional Jyotish principles. I will explain my answers with calculations, classical references and clear limitations.",
+    "placeholder": "Ask a question",
+    "sending": "Wait",
+    "conversation": "Conversation",
+    "panel": "Chats and chart",
+    "showPanel": "Chats and chart",
+    "hidePanel": "Hide chats and chart",
+    "done": "The answer is ready.",
+    "stages": {
+      "sent": "Reading your question",
+      "books": "Looking in the books",
+      "chart": "Calculating from your chart",
+      "ai": "Writing from the passages, and checking each paragraph"
+    },
+    "cards": {
+      "chart": "Understand my birth chart",
+      "dasha": "Explain my current Mahadasha",
+      "career": "Explore my career indicators",
+      "navamsha": "Understand my Navamsha",
+      "general": "Ask a general Jyotish question"
+    },
+    "cardNotes": {
+      "chart": "Lagna, Moon sign, planets and houses",
+      "dasha": "Which period runs now, and until when",
+      "career": "The 10th house, its lord and the periods",
+      "navamsha": "Where each planet stands in the D9",
+      "general": "No birth details needed. Answers come from old books, with the page."
+    },
+    "new": "New conversation",
+    "history": "Your conversations",
+    "noChats": "None yet.",
+    "keepChats": "Keep my conversations on this device. Leave this off on a shared phone.",
+    "rename": "Rename",
+    "newName": "New name for this conversation",
+    "saveName": "Save the name",
+    "export": "Download",
+    "clear": "Clear",
+    "remove": "Delete",
+    "sure": "Tap again to delete",
+    "removeAll": "Delete all conversations",
+    "sureAll": "Tap again to delete all",
+    "exportNote": "Saved from the MEDHODYA Companion. It is traditional belief, not science or advice.",
+    "chartAnswer": "(An answer calculated from the connected chart. Its details can be printed from the Reports page.)",
+    "memory": {
+      "title": "What I know about you",
+      "told": "You told me",
+      "guessed": "I take this conversation to be about",
+      "kept": "Kept on this device until you disconnect it.",
+      "visit": "Forgotten when you close this page.",
+      "nothing": "Nothing. No chart is connected."
+    },
+    "openReports": "Make a full report",
+    "chart": {
+      "title": "Connect my chart",
+      "close": "Close",
+      "why": "With your birth details I can answer about your own chart. The calculation runs on MEDHODYA's server. The server does not keep the details, and they are never sent to Google or another AI service.",
+      "agree": "I agree that these birth details are used to answer my questions about my chart. If they are someone else's, that person has agreed.",
+      "keep": "Also remember them on this device, so that I need not enter them again.",
+      "connect": "Connect",
+      "connected": "Chart: {birth}",
+      "none": "No chart connected",
+      "disconnect": "Disconnect and forget it",
+      "answer": "Answer from my chart"
+    },
+    "needsChart": "This is about your own chart: {topic}. Connect it, and I will show what can be calculated and where the books look.",
+    "which": "What would you like to know about? Pick one, or ask in other words.",
+    "ai": {
+      "title": "AI wording",
+      "allow": "Let Google's Gemini word answers to general questions. Google receives the question and may read and keep it. Questions with personal details are not sent.",
+      "off": "Not in use. Every answer comes from our own server.",
+      "offer": "Google's Gemini could put these passages into a short answer. Google would receive your question and may read and keep it. Your chart is never sent.",
+      "yes": "Allow it, and answer",
+      "label": "Worded by Google's Gemini from the sources below. A program checked the quotes and page references. No Jyotishi has reviewed it."
+    },
+    "rate": {
+      "title": "Did this help?",
+      "yes": "Yes",
+      "no": "No",
+      "why": "What was wrong?",
+      "wrong": "It is incorrect",
+      "unclear": "Hard to understand",
+      "source": "The source does not fit",
+      "unsafe": "Upsetting or unsafe",
+      "thanks": "Thank you. Only your choice was sent, not the question."
+    },
+    "topics": {
+      "chart": "Birth chart",
+      "dasha": "Dasha",
+      "navamsha": "Navamsha",
+      "transits": "Transits",
+      "career": "Career",
+      "marriage": "Marriage",
+      "personal": "Personal life",
+      "family": "Family",
+      "education": "Education",
+      "finance": "Money",
+      "timeline": "The past 15 years",
+      "outlook": "The years ahead"
+    }
   },
   "errors": {
     "city_required": "Pick the city from the list.",
@@ -1094,7 +1207,8 @@
     "same_password": "The new password must differ from the old one.",
     "email_address_invalid": "Check the email address.",
     "link_expired": "This link has expired or was already used. Ask for a new one.",
-    "too_many_requests": "Too many tries. Wait a few minutes and try again."
+    "too_many_requests": "Too many tries. Wait a few minutes and try again.",
+    "consent_required": "Tick the first box to agree before connecting the chart."
   },
   "reports": {
     "change": "Change the details",
@@ -1338,18 +1452,183 @@
       "groom": "The groom in the books",
       "intro": "What the books say of this person's nature and married life, from the Lagna, the Moon, Venus and the 7th house. It does not change the points above."
     },
-    "companion": {
-      "open": "Look up my own chart in the books",
-      "private": "Your birth details are used once for the calculation. They are not saved, and go when you leave this page.",
-      "submit": "Look up my chart",
-      "title": "The books on your chart",
-      "intro": "Matched from your birth details by calculation, without AI.",
-      "change": "Use other birth details"
-    },
     "withheld": {
       "title": "What the books say, waiting for review",
       "why": "Old books speak of these places in your chart. We do not show what they say yet, because no Jyotishi has approved our reading of them. You can open the pages yourself.",
       "places": "See the {count, plural, one {# place} other {# places}} in your chart, with pages"
     }
+  },
+  "report": {
+    "intro": "Pick a subject. The report shows what was calculated, what approved rules say, and what is still missing.",
+    "about": "What about?",
+    "years": "How far ahead?",
+    "nextYears": "{years, plural, one {the next year} other {the next # years}}",
+    "make": "Make the report",
+    "print": "Print or save as PDF",
+    "partnerAdd": "Add the other person, for Ashtakoota points",
+    "partnerNote": "Enter them only if that person agrees. The first chart is taken as the bride's. These details are used for this report and are not kept.",
+    "partnerSubmit": "Add",
+    "partnerIs": "Other person: {birth}",
+    "partnerRemove": "Remove",
+    "found": "What your chart shows",
+    "lagna": "Your Lagna is {sign}.",
+    "noLagna": "The Lagna and houses are left out, because the birth time does not settle them.",
+    "moon": "The Moon is in {sign}, Nakshatra {star}.",
+    "lagnaD9": "In the Navamsha, your Lagna is {sign}.",
+    "noLagnaD9": "The Navamsha Lagna is not settled by the birth time.",
+    "inD9": "Planets in the Navamsha: {list}.",
+    "moonOpen": "The Moon's sign is not settled either.",
+    "running": "Running now: {periods}, until {until}.",
+    "house": "House {house} is {sign}, ruled by {lord}.",
+    "holds": "In it: {planets}.",
+    "empty": "No planet is in it.",
+    "match": "Ashtakoota: {points} of 36 points.",
+    "matchRange": "Ashtakoota: between {low} and {high} of 36 points, because a birth time leaves it open.",
+    "meaning": "What it is said to mean",
+    "supporting": "In favour",
+    "conflicting": "Against",
+    "neither": "Neither",
+    "review": {
+      "none_approved": "{waiting, plural, one {One old rule speaks} other {# old rules speak}} of this chart, but no Jyotishi has approved our reading of them yet. So no interpretation is given. You can open the pages below.",
+      "partly_approved": "From {approved} approved rules. {waiting} more wait for a Jyotishi and are left out.",
+      "approved": "From {approved} rules that a Jyotishi has approved.",
+      "no_rules": "We have no sourced rule on this for your chart, so no interpretation is given."
+    },
+    "reviewers": "Reviewed by {names}.",
+    "periods": "Dasha periods",
+    "periodsNote": "These are calculated dates. They do not say what happened or will happen.",
+    "transits": "Planets in the sky",
+    "transitsNote": "Positions on these dates, seen from your chart. For later years only the slow planets are listed.",
+    "transit": "{planet} in {sign}",
+    "fromMoon": "(house {house} from your Moon)",
+    "placements": "All positions",
+    "divisions": "Divisional charts",
+    "sensitive": "* A few minutes of birth time change this chart.",
+    "divisionsWithheld": "Left out: {list}. The birth time is not close enough, or we have no readable source for the method.",
+    "rules": "Rules that speak of this chart ({count})",
+    "rulesNote": "The engine matched these places in the chart. Their meaning is shown only after approval.",
+    "ruleSource": "{source}, {verse}",
+    "maybe": "only for part of your time range",
+    "exception": "Exception: {text}",
+    "openPage": "Open the page",
+    "work": "{planet}, for work and income",
+    "dasha": "Dasha of {planet}",
+    "evidence": "Where the books look",
+    "evidenceNote": "Passages on the subject, as a computer read them from the page. They are general, not about you.",
+    "limitsTitle": "Limits and what is missing",
+    "limits": {
+      "time_unknown": "The birth time is not known. The Lagna, houses, Dasha and most divisional charts need it.",
+      "time_rough": "The birth time is rough, so anything it could change is marked.",
+      "vargas_withheld": "Some divisional charts are left out, because the birth time is not close enough for them.",
+      "vargas_missing": "D40 and D45 are not calculated. The page with their method could not be read.",
+      "strength_not_weighed": "Several rules ask that a planet be strong. That is not weighed here.",
+      "no_rules_approved": "No rule is approved for this subject yet, so there is no interpretation.",
+      "some_rules_waiting": "Some rules still wait for a Jyotishi and are left out.",
+      "partner_missing": "Matching needs the other person's birth details too.",
+      "not_science": "Jyotish is a traditional belief system. It is not scientifically established, and nothing here is certain to happen."
+    },
+    "calculation": "How this was calculated",
+    "time": "Birth time",
+    "roughBy": "Could be off by {minutes} minutes",
+    "dashaYear": "Year used for Dasha",
+    "days": "{days} days",
+    "timezone": "Time zone",
+    "calculatedAt": "Calculated at",
+    "hash": "Fingerprint of the input"
+  },
+  "review": {
+    "title": "Reviewer's desk",
+    "intro": "For Jyotishis who check our rules. Read a rule beside the page it comes from, then record a decision. Nothing on this page changes the site.",
+    "noReviewers": "No reviewer is registered yet, so no rule can be approved.",
+    "reviewers": "Registered reviewers: {names}.",
+    "traditionsShown": "Schools shown to users once approved: {names}.",
+    "loading": "Loading the rules",
+    "again": "Try again",
+    "rules": "Rules",
+    "search": "Search the rules",
+    "byStatus": "Status",
+    "any": "Any",
+    "status": {
+      "candidate": "Not checked",
+      "evidence_verified": "Quote found on the page",
+      "expert_review": "In review",
+      "approved": "Approved, not in use",
+      "active": "Approved and in use",
+      "rejected": "Rejected",
+      "revoked": "Approval withdrawn"
+    },
+    "traditions": {
+      "parashari": "Parashari",
+      "varahamihira": "Varahamihira",
+      "muhurta": "Muhurta texts",
+      "siddhanta": "Siddhanta"
+    },
+    "try": "Test with a birth",
+    "tryNote": "Lists only the rules that this chart meets. The details are not kept.",
+    "trySubmit": "Find its rules",
+    "tryClear": "Show all rules again",
+    "count": "{count, plural, one {# rule} other {# rules}}",
+    "more": "Show more",
+    "pick": "Pick a rule to read it beside its page.",
+    "statusLabel": "Status",
+    "shownLabel": "Shown to users",
+    "shownYes": "Yes",
+    "shownNo": "No",
+    "tradition": "School",
+    "condition": "When it applies",
+    "source": "Book",
+    "verse": "Verse",
+    "supportLabel": "Wording checked against",
+    "support": {
+      "page_image": "A picture of the page",
+      "computer_text": "Text read by a computer, which can have errors"
+    },
+    "partly": "Verse says more",
+    "partlyYes": "Yes. We left out parts, such as those on death, illness or children.",
+    "needsRules": "Only with these rules",
+    "exceptions": "Exceptions",
+    "contradictions": "Contradicted by",
+    "version": "Version",
+    "ours": "What we would say",
+    "marks": {
+      "good": "In favour",
+      "hard": "Against",
+      "plain": "Neither"
+    },
+    "printed": "What the page says",
+    "quote": "Quote:",
+    "noPage": "This rule has no page in our Library yet. It cannot be checked here.",
+    "elsewhere": "What other books say",
+    "elsewhereNote": "Found by a word search, so some may not be about this rule.",
+    "history": "History",
+    "noHistory": "No decision yet.",
+    "decide": "Your decision",
+    "action": "Decision",
+    "actions": {
+      "start_review": "Start the review",
+      "approve": "Approve",
+      "activate": "Put into use",
+      "reject": "Reject",
+      "revoke": "Withdraw the approval",
+      "edit": "Change our wording",
+      "add_exception": "Add an exception",
+      "flag_conflict": "Mark a conflict with another rule",
+      "note": "Only a note"
+    },
+    "line": {
+      "en": "English",
+      "hi": "Hindi"
+    },
+    "exceptionText": "The exception, with its source",
+    "conflictIds": "Ids of the rules that say otherwise",
+    "note": "Note",
+    "add": "Add to my decisions",
+    "added": "Added below.",
+    "decisions": "My decisions ({count})",
+    "decisionsNote": "They stay in this page until you download them. Send the file to MEDHODYA. It is checked and tested before it takes effect.",
+    "drop": "Remove",
+    "by": "Your reviewer id",
+    "byHint": "The short name MEDHODYA registered for you, in small letters.",
+    "download": "Download my decisions"
   }
 }

@@ -275,7 +275,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Birth"
+                "$ref": "#/components/schemas/Birth-Input"
               }
             }
           },
@@ -316,7 +316,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Birth"
+                "$ref": "#/components/schemas/Birth-Input"
               }
             }
           },
@@ -357,7 +357,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Birth"
+                "$ref": "#/components/schemas/Birth-Input"
               }
             }
           },
@@ -410,7 +410,158 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Report"
+                  "$ref": "#/components/schemas/medhodya__routes__readings__Report"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports": {
+      "post": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Give Report",
+        "operationId": "give_report_api_v1_reports_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportAsked"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/medhodya__predict__report__Report"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/review/rules": {
+      "get": {
+        "tags": [
+          "review"
+        ],
+        "summary": "All Rules",
+        "operationId": "all_rules_api_v1_review_rules_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Desk"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/review/pages": {
+      "get": {
+        "tags": [
+          "review"
+        ],
+        "summary": "Pages Of",
+        "description": "What the computer read on the pages a rule cites, and what other books say on the same words.",
+        "operationId": "pages_of_api_v1_review_pages_get",
+        "parameters": [
+          {
+            "name": "rule",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Rule"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pages"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/review/try": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "summary": "Rules Met",
+        "description": "The rules that one test birth meets, to check the calculation behind them. Nothing is kept.",
+        "operationId": "rules_met_api_v1_review_try_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Birth-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Rules Met Api V1 Review Try Post"
                 }
               }
             }
@@ -492,7 +643,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Match"
+                  "$ref": "#/components/schemas/medhodya__routes__matching__Match"
                 }
               }
             }
@@ -707,10 +858,255 @@
           }
         }
       }
+    },
+    "/api/v1/companion/abilities": {
+      "get": {
+        "tags": [
+          "companion"
+        ],
+        "summary": "Abilities",
+        "operationId": "abilities_api_v1_companion_abilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Abilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companion/feedback": {
+      "post": {
+        "tags": [
+          "companion"
+        ],
+        "summary": "Rate",
+        "operationId": "rate_api_v1_companion_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companion/chat": {
+      "post": {
+        "tags": [
+          "companion"
+        ],
+        "summary": "Converse",
+        "operationId": "converse_api_v1_companion_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Said"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Events: `stage` (books, chart, ai), `paragraph` (a Paragraph), and `turn` last.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Turn"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Abilities": {
+        "properties": {
+          "ai": {
+            "type": "boolean",
+            "title": "Ai"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ai"
+        ],
+        "title": "Abilities"
+      },
+      "Applied": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "tradition": {
+            "type": "string",
+            "title": "Tradition"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "planets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Planets"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          },
+          "contradictions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contradictions"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "verse": {
+            "type": "string",
+            "title": "Verse"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "page_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "tradition",
+          "category",
+          "kind",
+          "planets",
+          "number",
+          "status",
+          "approved",
+          "certain",
+          "reviewer",
+          "exceptions",
+          "contradictions",
+          "source",
+          "verse",
+          "page",
+          "page_url"
+        ],
+        "title": "Applied",
+        "description": "A rule whose condition this chart meets. Its words are here only when it is approved."
+      },
       "Ashtakavarga": {
         "properties": {
           "rules_version": {
@@ -752,7 +1148,7 @@
       "Asked": {
         "properties": {
           "birth": {
-            "$ref": "#/components/schemas/Birth"
+            "$ref": "#/components/schemas/Birth-Input"
           },
           "language": {
             "type": "string",
@@ -772,7 +1168,7 @@
         "title": "Asked",
         "description": "Used for one calculation. It is not stored or logged."
       },
-      "Birth": {
+      "Birth-Input": {
         "properties": {
           "birth_date": {
             "type": "string",
@@ -857,6 +1253,56 @@
         ],
         "title": "Birth",
         "description": "Used for one calculation. It is not stored or logged."
+      },
+      "Birth-Output": {
+        "properties": {
+          "accuracy": {
+            "type": "string",
+            "title": "Accuracy"
+          },
+          "uncertainty_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertainty Minutes"
+          },
+          "has_time": {
+            "type": "boolean",
+            "title": "Has Time"
+          },
+          "shift_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shift Days"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accuracy",
+          "uncertainty_minutes",
+          "has_time",
+          "shift_days",
+          "warnings"
+        ],
+        "title": "Birth"
       },
       "Book": {
         "properties": {
@@ -949,6 +1395,10 @@
               }
             ]
           },
+          "work_withheld": {
+            "type": "boolean",
+            "title": "Work Withheld"
+          },
           "forecasts": {
             "items": {
               "$ref": "#/components/schemas/CareerHorizon"
@@ -961,6 +1411,7 @@
         "required": [
           "chart",
           "work",
+          "work_withheld",
           "forecasts"
         ],
         "title": "CareerReport"
@@ -987,6 +1438,58 @@
           "message"
         ],
         "title": "CategoryStatus"
+      },
+      "Change": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start_review",
+              "approve",
+              "activate",
+              "reject",
+              "revoke",
+              "edit",
+              "add_exception",
+              "flag_conflict",
+              "note"
+            ],
+            "title": "Action"
+          },
+          "by": {
+            "type": "string",
+            "title": "By"
+          },
+          "at": {
+            "type": "string",
+            "title": "At"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "exception": {
+            "type": "string",
+            "title": "Exception"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "by",
+          "at",
+          "note",
+          "exception",
+          "conflicts"
+        ],
+        "title": "Change"
       },
       "Chart": {
         "properties": {
@@ -1255,13 +1758,89 @@
         ],
         "title": "Consents"
       },
+      "Conventions": {
+        "properties": {
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "ephemeris_version": {
+            "type": "string",
+            "title": "Ephemeris Version"
+          },
+          "timezone_database_version": {
+            "type": "string",
+            "title": "Timezone Database Version"
+          },
+          "convention_version": {
+            "type": "string",
+            "title": "Convention Version"
+          },
+          "ayanamsa": {
+            "type": "string",
+            "title": "Ayanamsa"
+          },
+          "ayanamsa_degrees": {
+            "type": "number",
+            "title": "Ayanamsa Degrees"
+          },
+          "house_system": {
+            "type": "string",
+            "title": "House System"
+          },
+          "node_type": {
+            "type": "string",
+            "title": "Node Type"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "dasha_year_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dasha Year Days"
+          },
+          "input_hash": {
+            "type": "string",
+            "title": "Input Hash"
+          },
+          "calculated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Calculated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "engine_version",
+          "ephemeris_version",
+          "timezone_database_version",
+          "convention_version",
+          "ayanamsa",
+          "ayanamsa_degrees",
+          "house_system",
+          "node_type",
+          "timezone",
+          "dasha_year_days",
+          "input_hash",
+          "calculated_at"
+        ],
+        "title": "Conventions"
+      },
       "Couple": {
         "properties": {
           "bride": {
-            "$ref": "#/components/schemas/Birth"
+            "$ref": "#/components/schemas/Birth-Input"
           },
           "groom": {
-            "$ref": "#/components/schemas/Birth"
+            "$ref": "#/components/schemas/Birth-Input"
           }
         },
         "additionalProperties": false,
@@ -1382,6 +1961,176 @@
         ],
         "title": "Day"
       },
+      "Desk": {
+        "properties": {
+          "traditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Traditions"
+          },
+          "reviewers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reviewers"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/RuleRecord"
+            },
+            "type": "array",
+            "title": "Rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "traditions",
+          "reviewers",
+          "rules"
+        ],
+        "title": "Desk"
+      },
+      "Division": {
+        "properties": {
+          "division": {
+            "type": "integer",
+            "title": "Division"
+          },
+          "ascendant": {
+            "type": "integer",
+            "title": "Ascendant"
+          },
+          "planets": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Planets"
+          },
+          "sensitive": {
+            "type": "boolean",
+            "title": "Sensitive"
+          }
+        },
+        "type": "object",
+        "required": [
+          "division",
+          "ascendant",
+          "planets",
+          "sensitive"
+        ],
+        "title": "Division"
+      },
+      "Earlier": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "boundary",
+              "help",
+              "passages",
+              "nothing",
+              "ai",
+              "chart",
+              "clarify"
+            ],
+            "title": "Kind"
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "chart",
+                  "dasha",
+                  "navamsha",
+                  "transits",
+                  "career",
+                  "marriage",
+                  "personal",
+                  "family",
+                  "education",
+                  "finance",
+                  "timeline",
+                  "outlook"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "years": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  5,
+                  10
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Years"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question",
+          "kind"
+        ],
+        "title": "Earlier"
+      },
+      "Evidence": {
+        "properties": {
+          "book": {
+            "$ref": "#/components/schemas/Book"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "page_url": {
+            "type": "string",
+            "title": "Page Url"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book",
+          "page",
+          "page_url",
+          "text"
+        ],
+        "title": "Evidence",
+        "description": "A passage on where to look, as printed. It is not about the person."
+      },
       "Export": {
         "properties": {
           "format": {
@@ -1427,6 +2176,53 @@
           "data"
         ],
         "title": "Export"
+      },
+      "Feedback": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "boundary",
+              "help",
+              "passages",
+              "nothing",
+              "ai",
+              "chart",
+              "clarify"
+            ],
+            "title": "Kind"
+          },
+          "helpful": {
+            "type": "boolean",
+            "title": "Helpful"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "wrong",
+                  "unclear",
+                  "source",
+                  "unsafe"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "helpful"
+        ],
+        "title": "Feedback",
+        "description": "Whether an answer helped. The question and the answer are not asked for, so none can be kept."
       },
       "ForecastPeriod": {
         "properties": {
@@ -1559,65 +2355,36 @@
         ],
         "title": "Health"
       },
-      "Koota": {
+      "House": {
         "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "points": {
-            "type": "number",
-            "title": "Points"
-          },
-          "most": {
+          "house": {
             "type": "integer",
-            "title": "Most"
+            "title": "House"
           },
-          "bride": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Bride"
+          "sign": {
+            "type": "integer",
+            "title": "Sign"
           },
-          "groom": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              }
-            ],
-            "title": "Groom"
+          "lord": {
+            "type": "string",
+            "title": "Lord"
           },
-          "printed_elsewhere": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Printed Elsewhere"
+          "occupants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Occupants"
           }
         },
         "type": "object",
         "required": [
-          "name",
-          "points",
-          "most",
-          "bride",
-          "groom",
-          "printed_elsewhere"
+          "house",
+          "sign",
+          "lord",
+          "occupants"
         ],
-        "title": "Koota",
-        "description": "printed_elsewhere: the higher number, where the two halves of the book's table disagree."
+        "title": "House"
       },
       "LifeJourneyReport": {
         "properties": {
@@ -1754,73 +2521,6 @@
         ],
         "title": "LunarMonth"
       },
-      "Match": {
-        "properties": {
-          "rules_version": {
-            "type": "string",
-            "title": "Rules Version"
-          },
-          "convention_version": {
-            "type": "string",
-            "title": "Convention Version"
-          },
-          "lowest": {
-            "type": "number",
-            "title": "Lowest"
-          },
-          "highest": {
-            "type": "number",
-            "title": "Highest"
-          },
-          "bride": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Moon"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "groom": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Moon"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "kootas": {
-            "items": {
-              "$ref": "#/components/schemas/Koota"
-            },
-            "type": "array",
-            "title": "Kootas"
-          },
-          "exceptions": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Exceptions"
-          }
-        },
-        "type": "object",
-        "required": [
-          "rules_version",
-          "convention_version",
-          "lowest",
-          "highest",
-          "bride",
-          "groom",
-          "kootas",
-          "exceptions"
-        ],
-        "title": "Match",
-        "description": "kootas is empty when a birth time leaves the points open; lowest and highest then differ or meet."
-      },
       "Me": {
         "properties": {
           "id": {
@@ -1912,29 +2612,6 @@
         "type": "object",
         "title": "MeChanges"
       },
-      "Moon": {
-        "properties": {
-          "sign": {
-            "type": "integer",
-            "title": "Sign"
-          },
-          "nakshatra": {
-            "type": "integer",
-            "title": "Nakshatra"
-          },
-          "pada": {
-            "type": "integer",
-            "title": "Pada"
-          }
-        },
-        "type": "object",
-        "required": [
-          "sign",
-          "nakshatra",
-          "pada"
-        ],
-        "title": "Moon"
-      },
       "Muhurat": {
         "properties": {
           "rules_version": {
@@ -2020,6 +2697,64 @@
         ],
         "title": "NewConsents"
       },
+      "PageText": {
+        "properties": {
+          "book": {
+            "$ref": "#/components/schemas/Book"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "page_url": {
+            "type": "string",
+            "title": "Page Url"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book",
+          "page",
+          "page_url",
+          "text"
+        ],
+        "title": "PageText"
+      },
+      "Pages": {
+        "properties": {
+          "cited": {
+            "items": {
+              "$ref": "#/components/schemas/PageText"
+            },
+            "type": "array",
+            "title": "Cited"
+          },
+          "elsewhere": {
+            "items": {
+              "$ref": "#/components/schemas/PageText"
+            },
+            "type": "array",
+            "title": "Elsewhere"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cited",
+          "elsewhere"
+        ],
+        "title": "Pages"
+      },
       "Panchang": {
         "properties": {
           "convention_version": {
@@ -2075,42 +2810,42 @@
           },
           "tithi": {
             "items": {
-              "$ref": "#/components/schemas/Span"
+              "$ref": "#/components/schemas/medhodya__routes__panchang__Span"
             },
             "type": "array",
             "title": "Tithi"
           },
           "nakshatra": {
             "items": {
-              "$ref": "#/components/schemas/Span"
+              "$ref": "#/components/schemas/medhodya__routes__panchang__Span"
             },
             "type": "array",
             "title": "Nakshatra"
           },
           "yoga": {
             "items": {
-              "$ref": "#/components/schemas/Span"
+              "$ref": "#/components/schemas/medhodya__routes__panchang__Span"
             },
             "type": "array",
             "title": "Yoga"
           },
           "karana": {
             "items": {
-              "$ref": "#/components/schemas/Span"
+              "$ref": "#/components/schemas/medhodya__routes__panchang__Span"
             },
             "type": "array",
             "title": "Karana"
           },
           "moon_sign": {
             "items": {
-              "$ref": "#/components/schemas/Span"
+              "$ref": "#/components/schemas/medhodya__routes__panchang__Span"
             },
             "type": "array",
             "title": "Moon Sign"
           },
           "sun_sign": {
             "items": {
-              "$ref": "#/components/schemas/Span"
+              "$ref": "#/components/schemas/medhodya__routes__panchang__Span"
             },
             "type": "array",
             "title": "Sun Sign"
@@ -2151,6 +2886,27 @@
         ],
         "title": "Panchang",
         "description": "One day, from sunrise to the next sunrise. What each number means: medhodya_engine/panchang.py."
+      },
+      "Paragraph": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "cites": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "cites"
+        ],
+        "title": "Paragraph"
       },
       "Part": {
         "properties": {
@@ -2259,6 +3015,96 @@
           "query"
         ],
         "title": "PlaceQuery"
+      },
+      "Placement": {
+        "properties": {
+          "planet": {
+            "type": "string",
+            "title": "Planet"
+          },
+          "sign": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sign"
+          },
+          "house": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "House"
+          },
+          "nakshatra": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nakshatra"
+          },
+          "d9": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D9"
+          },
+          "d10": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D10"
+          },
+          "retrograde": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrograde"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
+          }
+        },
+        "type": "object",
+        "required": [
+          "planet",
+          "sign",
+          "house",
+          "nakshatra",
+          "d9",
+          "d10",
+          "retrograde",
+          "certain"
+        ],
+        "title": "Placement"
       },
       "Point": {
         "properties": {
@@ -2566,64 +3412,299 @@
         "title": "Reply",
         "description": "`text` was written ahead of time. `passages` and `nothing` have none, and nothing is made up."
       },
-      "Report": {
+      "ReportAsked": {
         "properties": {
-          "rules_version": {
+          "birth": {
+            "$ref": "#/components/schemas/Birth-Input"
+          },
+          "topic": {
             "type": "string",
-            "title": "Rules Version"
+            "enum": [
+              "chart",
+              "dasha",
+              "navamsha",
+              "transits",
+              "career",
+              "marriage",
+              "personal",
+              "family",
+              "education",
+              "finance",
+              "timeline",
+              "outlook"
+            ],
+            "title": "Topic"
           },
-          "has_birth_time": {
-            "type": "boolean",
-            "title": "Has Birth Time"
+          "language": {
+            "type": "string",
+            "enum": [
+              "hi",
+              "en"
+            ],
+            "title": "Language"
           },
-          "withheld": {
-            "type": "boolean",
-            "title": "Withheld"
+          "years": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  5,
+                  10
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Years"
           },
-          "book": {
-            "$ref": "#/components/schemas/Book"
+          "partner": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Birth-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "birth",
+          "topic",
+          "language"
+        ],
+        "title": "ReportAsked",
+        "description": "Used for one report. It is not stored or logged."
+      },
+      "Review": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "none_approved",
+              "partly_approved",
+              "approved",
+              "no_rules"
+            ],
+            "title": "Status"
           },
-          "hidden": {
+          "approved": {
+            "type": "integer",
+            "title": "Approved"
+          },
+          "waiting": {
+            "type": "integer",
+            "title": "Waiting"
+          },
+          "reviewers": {
             "items": {
               "type": "string"
             },
             "type": "array",
-            "title": "Hidden"
-          },
-          "passages": {
-            "items": {
-              "$ref": "#/components/schemas/medhodya__routes__readings__Passage"
-            },
-            "type": "array",
-            "title": "Passages"
-          },
-          "rulers": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/Ruler"
-            },
-            "type": "object",
-            "title": "Rulers"
-          },
-          "periods": {
-            "items": {
-              "$ref": "#/components/schemas/medhodya__routes__readings__Period"
-            },
-            "type": "array",
-            "title": "Periods"
+            "title": "Reviewers"
           }
         },
         "type": "object",
         "required": [
-          "rules_version",
-          "has_birth_time",
-          "withheld",
-          "book",
-          "hidden",
-          "passages",
-          "rulers",
-          "periods"
+          "status",
+          "approved",
+          "waiting",
+          "reviewers"
         ],
-        "title": "Report"
+        "title": "Review"
+      },
+      "RuleRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "digest": {
+            "type": "string",
+            "title": "Digest"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "evidence_verified",
+              "expert_review",
+              "approved",
+              "active",
+              "rejected",
+              "revoked"
+            ],
+            "title": "Status"
+          },
+          "tradition": {
+            "type": "string",
+            "title": "Tradition"
+          },
+          "shown_to_users": {
+            "type": "boolean",
+            "title": "Shown To Users"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "dignity",
+              "houses",
+              "aspects",
+              "yogas",
+              "divisional_charts",
+              "mahadasha",
+              "antardasha",
+              "transits",
+              "shadbala",
+              "ashtakavarga",
+              "career",
+              "marriage",
+              "finance",
+              "education",
+              "family",
+              "life_period",
+              "nature"
+            ],
+            "title": "Category"
+          },
+          "condition": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Condition"
+          },
+          "needs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Needs"
+          },
+          "needs_rules": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Needs Rules"
+          },
+          "interpretation": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          },
+          "passages": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Passages"
+          },
+          "edition": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Edition"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "support": {
+            "type": "string",
+            "title": "Support"
+          },
+          "partly": {
+            "type": "boolean",
+            "title": "Partly"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          },
+          "contradictions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Contradictions"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer"
+          },
+          "approved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "digest",
+          "version",
+          "status",
+          "tradition",
+          "shown_to_users",
+          "category",
+          "condition",
+          "needs",
+          "needs_rules",
+          "interpretation",
+          "passages",
+          "edition",
+          "quote",
+          "support",
+          "partly",
+          "exceptions",
+          "contradictions",
+          "reviewer",
+          "approved_at",
+          "history"
+        ],
+        "title": "RuleRecord"
       },
       "Ruler": {
         "properties": {
@@ -2710,6 +3791,81 @@
         "title": "Ruler",
         "description": "How a planet acts in its own period. Rahu and Ketu have a house and companions only."
       },
+      "Said": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "hi",
+              "en"
+            ],
+            "title": "Language"
+          },
+          "before": {
+            "items": {
+              "$ref": "#/components/schemas/Earlier"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Before",
+            "default": []
+          },
+          "birth": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Birth-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "chart",
+                  "dasha",
+                  "navamsha",
+                  "transits",
+                  "career",
+                  "marriage",
+                  "personal",
+                  "family",
+                  "education",
+                  "finance",
+                  "timeline",
+                  "outlook"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "use_ai": {
+            "type": "boolean",
+            "title": "Use Ai",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question",
+          "language"
+        ],
+        "title": "Said",
+        "description": "One question of a conversation. None of it is stored or logged.\n\n`before` comes from the person's device. `birth` is sent only while they have a chart connected, and\nnever leaves this server. `use_ai` is true only after they agreed that Google may read the question."
+      },
       "Shadbala": {
         "properties": {
           "rules_version": {
@@ -2777,30 +3933,42 @@
         ],
         "title": "Source"
       },
-      "Span": {
+      "Statement": {
         "properties": {
-          "start": {
+          "rule": {
             "type": "string",
-            "format": "date-time",
-            "title": "Start"
+            "title": "Rule"
           },
-          "end": {
+          "mark": {
             "type": "string",
-            "format": "date-time",
-            "title": "End"
+            "title": "Mark"
           },
-          "number": {
-            "type": "integer",
-            "title": "Number"
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "planets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Planets"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
           }
         },
         "type": "object",
         "required": [
-          "start",
-          "end",
-          "number"
+          "rule",
+          "mark",
+          "text",
+          "planets",
+          "certain"
         ],
-        "title": "Span"
+        "title": "Statement",
+        "description": "One line of an approved rule."
       },
       "Strength": {
         "properties": {
@@ -2903,6 +4071,231 @@
           "periods"
         ],
         "title": "Timeline"
+      },
+      "Transit": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "planet": {
+            "type": "string",
+            "title": "Planet"
+          },
+          "sign": {
+            "type": "integer",
+            "title": "Sign"
+          },
+          "retrograde": {
+            "type": "boolean",
+            "title": "Retrograde"
+          },
+          "from_moon": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Moon"
+          },
+          "from_lagna": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Lagna"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "planet",
+          "sign",
+          "retrograde",
+          "from_moon",
+          "from_lagna"
+        ],
+        "title": "Transit"
+      },
+      "Turn": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "boundary",
+              "help",
+              "passages",
+              "nothing",
+              "ai",
+              "chart",
+              "clarify"
+            ],
+            "title": "Kind"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "paragraphs": {
+            "items": {
+              "$ref": "#/components/schemas/Paragraph"
+            },
+            "type": "array",
+            "title": "Paragraphs"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "open_page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Page"
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__library__Passage"
+            },
+            "type": "array",
+            "title": "Passages"
+          },
+          "related": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Related"
+          },
+          "report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/medhodya__predict__report__Report"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "chart",
+                  "dasha",
+                  "navamsha",
+                  "transits",
+                  "career",
+                  "marriage",
+                  "personal",
+                  "family",
+                  "education",
+                  "finance",
+                  "timeline",
+                  "outlook"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "years": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  1,
+                  5,
+                  10
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Years"
+          },
+          "offer_chart": {
+            "type": "boolean",
+            "title": "Offer Chart"
+          },
+          "choices": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "chart",
+                "dasha",
+                "navamsha",
+                "transits",
+                "career",
+                "marriage",
+                "personal",
+                "family",
+                "education",
+                "finance",
+                "timeline",
+                "outlook"
+              ]
+            },
+            "type": "array",
+            "title": "Choices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "title",
+          "text",
+          "paragraphs",
+          "sources",
+          "open_page",
+          "passages",
+          "related",
+          "report",
+          "topic",
+          "years",
+          "offer_chart",
+          "choices"
+        ],
+        "title": "Turn"
       },
       "ValidationError": {
         "properties": {
@@ -3052,6 +4445,12 @@
           "certain": {
             "type": "boolean",
             "title": "Certain"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "description": "Whether a Jyotishi has approved what the book says of it. Until then a page names it only.",
+            "readOnly": true
           }
         },
         "type": "object",
@@ -3059,7 +4458,8 @@
           "name",
           "planets",
           "exceptions",
-          "certain"
+          "certain",
+          "approved"
         ],
         "title": "Yoga",
         "description": "planets is empty when all seven form it. certain is false when a rough birth time leaves it open."
@@ -3084,6 +4484,244 @@
           "found"
         ],
         "title": "Yogas"
+      },
+      "medhodya__predict__report__Report": {
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "chart",
+              "dasha",
+              "navamsha",
+              "transits",
+              "career",
+              "marriage",
+              "personal",
+              "family",
+              "education",
+              "finance",
+              "timeline",
+              "outlook"
+            ],
+            "title": "Topic"
+          },
+          "years": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Years"
+          },
+          "birth": {
+            "$ref": "#/components/schemas/Birth-Output"
+          },
+          "conventions": {
+            "$ref": "#/components/schemas/Conventions"
+          },
+          "lagna": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lagna"
+          },
+          "lagna_d9": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lagna D9"
+          },
+          "placements": {
+            "items": {
+              "$ref": "#/components/schemas/Placement"
+            },
+            "type": "array",
+            "title": "Placements"
+          },
+          "houses": {
+            "items": {
+              "$ref": "#/components/schemas/House"
+            },
+            "type": "array",
+            "title": "Houses"
+          },
+          "divisions": {
+            "items": {
+              "$ref": "#/components/schemas/Division"
+            },
+            "type": "array",
+            "title": "Divisions"
+          },
+          "divisions_withheld": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Divisions Withheld"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/Applied"
+            },
+            "type": "array",
+            "title": "Rules"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "supporting": {
+            "items": {
+              "$ref": "#/components/schemas/Statement"
+            },
+            "type": "array",
+            "title": "Supporting"
+          },
+          "conflicting": {
+            "items": {
+              "$ref": "#/components/schemas/Statement"
+            },
+            "type": "array",
+            "title": "Conflicting"
+          },
+          "interpretation": {
+            "items": {
+              "$ref": "#/components/schemas/Statement"
+            },
+            "type": "array",
+            "title": "Interpretation"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__predict__report__Span"
+            },
+            "type": "array",
+            "title": "Periods"
+          },
+          "transits": {
+            "items": {
+              "$ref": "#/components/schemas/Transit"
+            },
+            "type": "array",
+            "title": "Transits"
+          },
+          "match": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/medhodya_engine__matching__Match"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limits": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "time_unknown",
+                "time_rough",
+                "vargas_withheld",
+                "vargas_missing",
+                "strength_not_weighed",
+                "no_rules_approved",
+                "some_rules_waiting",
+                "partner_missing",
+                "not_science"
+              ]
+            },
+            "type": "array",
+            "title": "Limits"
+          },
+          "review": {
+            "$ref": "#/components/schemas/Review"
+          },
+          "report_version": {
+            "type": "string",
+            "title": "Report Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "topic",
+          "years",
+          "birth",
+          "conventions",
+          "lagna",
+          "lagna_d9",
+          "placements",
+          "houses",
+          "divisions",
+          "divisions_withheld",
+          "rules",
+          "evidence",
+          "supporting",
+          "conflicting",
+          "interpretation",
+          "periods",
+          "transits",
+          "match",
+          "limits",
+          "review",
+          "report_version"
+        ],
+        "title": "Report"
+      },
+      "medhodya__predict__report__Span": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "title": "Level"
+          },
+          "lord": {
+            "type": "string",
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "running": {
+            "type": "boolean",
+            "title": "Running"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "lord",
+          "start",
+          "end",
+          "running"
+        ],
+        "title": "Span"
       },
       "medhodya__routes__charts__Period": {
         "properties": {
@@ -3218,6 +4856,156 @@
         ],
         "title": "Period"
       },
+      "medhodya__routes__matching__Koota": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          },
+          "most": {
+            "type": "integer",
+            "title": "Most"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Bride"
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Groom"
+          },
+          "printed_elsewhere": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Printed Elsewhere"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "points",
+          "most",
+          "bride",
+          "groom",
+          "printed_elsewhere"
+        ],
+        "title": "Koota",
+        "description": "printed_elsewhere: the higher number, where the two halves of the book's table disagree."
+      },
+      "medhodya__routes__matching__Match": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "convention_version": {
+            "type": "string",
+            "title": "Convention Version"
+          },
+          "lowest": {
+            "type": "number",
+            "title": "Lowest"
+          },
+          "highest": {
+            "type": "number",
+            "title": "Highest"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/medhodya__routes__matching__Moon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/medhodya__routes__matching__Moon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kootas": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__matching__Koota"
+            },
+            "type": "array",
+            "title": "Kootas"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "convention_version",
+          "lowest",
+          "highest",
+          "bride",
+          "groom",
+          "kootas",
+          "exceptions"
+        ],
+        "title": "Match",
+        "description": "kootas is empty when a birth time leaves the points open; lowest and highest then differ or meet."
+      },
+      "medhodya__routes__matching__Moon": {
+        "properties": {
+          "sign": {
+            "type": "integer",
+            "title": "Sign"
+          },
+          "nakshatra": {
+            "type": "integer",
+            "title": "Nakshatra"
+          },
+          "pada": {
+            "type": "integer",
+            "title": "Pada"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sign",
+          "nakshatra",
+          "pada"
+        ],
+        "title": "Moon"
+      },
       "medhodya__routes__muhurat__Search": {
         "properties": {
           "occasion": {
@@ -3274,6 +5062,31 @@
           "timezone"
         ],
         "title": "Search"
+      },
+      "medhodya__routes__panchang__Span": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "number"
+        ],
+        "title": "Span"
       },
       "medhodya__routes__readings__Passage": {
         "properties": {
@@ -3441,6 +5254,218 @@
           "periods"
         ],
         "title": "Period"
+      },
+      "medhodya__routes__readings__Report": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "has_birth_time": {
+            "type": "boolean",
+            "title": "Has Birth Time"
+          },
+          "withheld": {
+            "type": "boolean",
+            "title": "Withheld"
+          },
+          "book": {
+            "$ref": "#/components/schemas/Book"
+          },
+          "hidden": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hidden"
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__readings__Passage"
+            },
+            "type": "array",
+            "title": "Passages"
+          },
+          "rulers": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Ruler"
+            },
+            "type": "object",
+            "title": "Rulers"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya__routes__readings__Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "has_birth_time",
+          "withheld",
+          "book",
+          "hidden",
+          "passages",
+          "rulers",
+          "periods"
+        ],
+        "title": "Report"
+      },
+      "medhodya_engine__matching__Koota": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          },
+          "most": {
+            "type": "integer",
+            "title": "Most"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Bride"
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Groom"
+          },
+          "printed_elsewhere": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Printed Elsewhere"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "points",
+          "most",
+          "bride",
+          "groom"
+        ],
+        "title": "Koota"
+      },
+      "medhodya_engine__matching__Match": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "convention_version": {
+            "type": "string",
+            "title": "Convention Version"
+          },
+          "lowest": {
+            "type": "number",
+            "title": "Lowest"
+          },
+          "highest": {
+            "type": "number",
+            "title": "Highest"
+          },
+          "bride": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/medhodya_engine__matching__Moon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "groom": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/medhodya_engine__matching__Moon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kootas": {
+            "items": {
+              "$ref": "#/components/schemas/medhodya_engine__matching__Koota"
+            },
+            "type": "array",
+            "title": "Kootas"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "convention_version",
+          "lowest",
+          "highest",
+          "bride",
+          "groom",
+          "kootas",
+          "exceptions"
+        ],
+        "title": "Match",
+        "description": "`kootas`, `bride` and `groom` are None or empty when a birth time leaves the points open."
+      },
+      "medhodya_engine__matching__Moon": {
+        "properties": {
+          "sign": {
+            "type": "integer",
+            "title": "Sign"
+          },
+          "nakshatra": {
+            "type": "integer",
+            "title": "Nakshatra"
+          },
+          "pada": {
+            "type": "integer",
+            "title": "Pada"
+          },
+          "vashya": {
+            "type": "string",
+            "title": "Vashya"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sign",
+          "nakshatra",
+          "pada",
+          "vashya"
+        ],
+        "title": "Moon"
       }
     },
     "securitySchemes": {
