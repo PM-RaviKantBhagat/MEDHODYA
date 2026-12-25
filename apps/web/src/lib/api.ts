@@ -155,6 +155,7 @@ export const api = {
   muhurat: async (occasion: Occasion, date: string, days: number, { latitude, longitude, timezone }: Place): Promise<Muhurat> =>
     (await send("POST", "/muhurat", { occasion, date, days, latitude, longitude, timezone })).json(),
   chart: async (birth: Birth): Promise<Chart> => (await send("POST", "/charts/calculate", birth)).json(),
+  career: async (birth: Birth): Promise<unknown> => (await send("POST", "/career-analysis", birth)).json(),
   match: async (bride: Birth, groom: Birth): Promise<Match> => (await send("POST", "/matching", { bride, groom })).json(),
   me: async (): Promise<Me> => (await call("GET", "/me")).json(),
   updateMe: async (changes: { display_name?: string; preferred_language?: Locale }): Promise<Me> =>
