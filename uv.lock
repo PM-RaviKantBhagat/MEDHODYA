@@ -364,7 +364,9 @@ version = "0.1.0"
 source = { editable = "apps/api" }
 dependencies = [
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "medhodya-engine" },
+    { name = "numpy" },
     { name = "psycopg", extra = ["binary", "pool"] },
     { name = "pydantic-settings" },
     { name = "pyjwt", extra = ["crypto"] },
@@ -374,7 +376,9 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.168" },
+    { name = "httpx", specifier = ">=0.28" },
     { name = "medhodya-engine", editable = "packages/engine" },
+    { name = "numpy", specifier = ">=2" },
     { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.3" },
     { name = "pydantic-settings", specifier = ">=2.16" },
     { name = "pyjwt", extras = ["crypto"], specifier = ">=2.15" },

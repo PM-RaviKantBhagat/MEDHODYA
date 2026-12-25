@@ -628,7 +628,7 @@
   },
   "yogas": {
     "title": "Yogas and Doshas",
-    "intro": "A Yoga is a pattern of planets that an old book describes. These are the ones found in this chart. The meaning is what the book says, in short. It is not a prediction by MEDHODYA.",
+    "intro": "A Yoga is a pattern of planets that an old book describes. These are the ones found in this chart. What a book says of a Yoga appears only after a Jyotishi approves our reading of it.",
     "unsettled": "Yogas depend on the houses, so they need a birth time. None are shown.",
     "all": "All seven planets",
     "bookSays": "The book says: {says}",
@@ -1160,7 +1160,8 @@
         "source": "Brihat Jataka 10.1 to 10.4, translated by N. Chidambaram Iyer, pp. 110 to 112",
         "care": "The book is about 1,500 years old and speaks of the work of its time. Do not choose or leave a job because of this page.",
         "review": "A Jyotish reviewer has not confirmed these rules yet. Planet strength is not weighed.",
-        "unsettled": "This rule needs a birth time, so nothing is shown."
+        "unsettled": "This rule needs a birth time, so nothing is shown.",
+        "withheld": "This chapter speaks of your chart. We do not show what it says yet, because no Jyotishi has approved our reading of it."
       }
     }
   },

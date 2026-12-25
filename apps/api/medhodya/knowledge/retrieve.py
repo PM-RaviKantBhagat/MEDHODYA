@@ -5,6 +5,7 @@ that words keep the same company in our books. Neither leaves the server, and no
 """
 
 import hashlib
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import lru_cache
@@ -50,10 +51,7 @@ class _Vectors:
 def _vectors(shelf: library.Shelf) -> _Vectors:
     folder = files("medhodya") / "data/library"
     with (folder / f"{shelf}.npz").open("rb") as file, np.load(file, allow_pickle=False) as stored:
-        if (
-            str(stored["library"])
-            != hashlib.sha256((folder / f"{shelf}.sqlite").read_bytes()).hexdigest()
-        ):
+        if str(stored["library"]) != hashlib.sha256((folder / f"{shelf}.sqlite").read_bytes()).hexdigest():
             raise RuntimeError(f"{shelf}.npz is older than its library: run scripts/build_vectors.py")
         passages = stored["passages"].astype(np.float32)
         passages /= np.maximum(np.linalg.norm(passages, axis=1, keepdims=True), 1e-9)
@@ -64,6 +62,12 @@ def _vectors(shelf: library.Shelf) -> _Vectors:
             stored["ids"],
             passages,
         )
+
+
+@lru_cache
+def vocabulary() -> frozenset[str]:
+    """Every word that stands in several passages of our books."""
+    return frozenset(term for shelf in library.SHELVES for term in _vectors(shelf).column)
 
 
 def _rarity(ideas: Sequence[Idea], shelf: library.Shelf) -> dict[str, float]:
@@ -87,6 +91,19 @@ def _by_meaning(ideas: Sequence[Idea], shelf: library.Shelf) -> list[int]:
 
 def _by_word(ideas: Sequence[Idea], shelf: library.Shelf) -> list[int]:
     return library.ids(ideas, shelf, POOL)
+
+
+def as_passage(hit: Hit, question: str) -> library.Passage:
+    """For showing, with the words of the question marked."""
+    wanted = {idea.key for idea in read(question)}
+    parts: list[library.Part] = []
+    for piece in re.split(r"(\w+)", hit.text):
+        found = any(idea.key in wanted for idea in read(piece))
+        if parts and parts[-1].found == found:
+            parts[-1] = library.Part(parts[-1].text + piece, found)
+        elif piece:
+            parts.append(library.Part(piece, found))
+    return library.Passage(hit.book, hit.page, hit.page_url, parts)
 
 
 def retrieve(question: str, shelf: library.Shelf, size: int = 6) -> list[Hit]:

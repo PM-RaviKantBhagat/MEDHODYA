@@ -1,14 +1,18 @@
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter, Depends
 from medhodya_engine import InvalidBirth, calculate
+from medhodya_engine.career import Career
 from pydantic import BaseModel, ConfigDict
 
 from medhodya.limits import Limit
 from medhodya.routes.charts import Birth, Chart, explain, read
+from medhodya.rules import shown
 
 router = APIRouter(tags=["career"])
 YEAR = timedelta(days=365.25)
+RULES = "brihat-jataka.work"
 
 
 class WorkSource(BaseModel):
@@ -46,7 +50,8 @@ class CareerHorizon(BaseModel):
 
 class CareerReport(BaseModel):
     chart: Chart
-    work: Work | None
+    work: Work | None  # None without a birth time, and until a Jyotishi approves the rules
+    work_withheld: bool
     forecasts: list[CareerHorizon]
 
 
@@ -63,6 +68,22 @@ def _horizon(chart: Chart, years: int, now: datetime) -> CareerHorizon:
     return CareerHorizon(years=years, periods=found)
 
 
+def _work(found: Career | None) -> Work | None:
+    """Brihat Jataka chapter 10. Each part is given only when its own rule is approved."""
+    if found is None:
+        return None
+    standing = shown(f"{RULES}.standing")
+    sources = [
+        s if standing else replace(s, standing="neutral", sun_exalted=False)
+        for s in found.sources
+        if shown(f"{RULES}.{s.kind}")
+    ]
+    many_ways = found.many_ways and shown(f"{RULES}.many-ways")
+    if not sources and not many_ways:
+        return None
+    return Work.model_validate(replace(found, sources=tuple(sources), many_ways=many_ways))
+
+
 @router.post("/career-analysis", dependencies=[Depends(Limit(30))])
 def career_analysis(birth: Birth) -> CareerReport:
     try:
@@ -71,8 +92,10 @@ def career_analysis(birth: Birth) -> CareerReport:
         raise explain(problem) from None
     chart = Chart.model_validate(calculated)
     now = datetime.now(UTC)
+    work = _work(calculated.career)
     return CareerReport(
         chart=chart,
-        work=Work.model_validate(calculated.career) if calculated.career else None,
+        work=work,
+        work_withheld=calculated.career is not None and work is None,
         forecasts=[_horizon(chart, years, now) for years in (5, 10)] if chart.dasha else [],
     )

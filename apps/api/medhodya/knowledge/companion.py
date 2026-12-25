@@ -4,8 +4,7 @@
 2. If none is close enough, the closest passages of the Library are given, and nothing is added to them.
 3. If the books have nothing either, it says so.
 
-An AI service could later take the second step, with the passages found here as its only sources. That needs
-the founder's decision on cost and privacy: docs/AI_ASSISTANT_DESIGN.md.
+chat.py builds a conversation on this, and can let an AI service word an answer from the passages.
 """
 
 import re
@@ -203,6 +202,11 @@ def _by_rule(text: str, ideas: Collection[str]) -> str | None:
     return None
 
 
+def ruled(question: str) -> str | None:
+    """The answer that a rule above picks, whatever the saved answers say."""
+    return _by_rule(unicodedata.normalize("NFC", question).casefold(), _ideas(question))
+
+
 def ask(question: str) -> Reply:
     text, ideas = unicodedata.normalize("NFC", question).casefold(), _ideas(question)
     ranked = sorted(
@@ -213,8 +217,8 @@ def ask(question: str) -> Reply:
         key=lambda pair: pair[0],
         reverse=True,
     )
-    ruled = _by_rule(text, ideas)
-    best = answers()[ruled] if ruled else ranked[0][1] if ideas and ranked[0][0][0] >= ENOUGH else None
+    picked = _by_rule(text, ideas)
+    best = answers()[picked] if picked else ranked[0][1] if ideas and ranked[0][0][0] >= ENOUGH else None
     related = tuple(a for (score, _), a in ranked if score > 0.15 and a.kind == "answer" and a is not best)[
         :RELATED
     ]

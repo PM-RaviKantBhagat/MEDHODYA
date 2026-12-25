@@ -1,0 +1,833 @@
+# Rules whose words are kept in the web app's dictionaries, or that only the engine applies.
+# The wording is repeated here so that a reviewer approves exactly what is shown; a test compares the two.
+# Passages and open questions: docs/RULE_SOURCES.md. Nothing here is reviewed until reviews.jsonl says so.
+
+[[rule]]
+id = "yoga.ruchaka"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.ruchaka", en = "Mars is in its own or exaltation sign, in house 1, 4, 7 or 10.", hi = "मंगल अपनी या उच्च राशि में, भाव 1, 4, 7 या 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", hi = "पाँच महापुरुषों में से एक। ग्रंथ के अनुसार ग्रह बलवान होना चाहिए, यह यहाँ नहीं जाँचा गया।" },
+]
+passages = [
+  { verse = "Brihat Samhita 69.1–2" },
+]
+edition = "Brihat Samhita 69.1–2"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.bhadra"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.bhadra", en = "Mercury is in its own or exaltation sign, in house 1, 4, 7 or 10.", hi = "बुध अपनी या उच्च राशि में, भाव 1, 4, 7 या 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", hi = "पाँच महापुरुषों में से एक। ग्रंथ के अनुसार ग्रह बलवान होना चाहिए, यह यहाँ नहीं जाँचा गया।" },
+]
+passages = [
+  { verse = "Brihat Samhita 69.1–2" },
+]
+edition = "Brihat Samhita 69.1–2"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.hamsa"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.hamsa", en = "Jupiter is in its own or exaltation sign, in house 1, 4, 7 or 10.", hi = "गुरु अपनी या उच्च राशि में, भाव 1, 4, 7 या 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", hi = "पाँच महापुरुषों में से एक। ग्रंथ के अनुसार ग्रह बलवान होना चाहिए, यह यहाँ नहीं जाँचा गया।" },
+]
+passages = [
+  { verse = "Brihat Samhita 69.1–2" },
+]
+edition = "Brihat Samhita 69.1–2"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.malavya"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.malavya", en = "Venus is in its own or exaltation sign, in house 1, 4, 7 or 10.", hi = "शुक्र अपनी या उच्च राशि में, भाव 1, 4, 7 या 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", hi = "पाँच महापुरुषों में से एक। ग्रंथ के अनुसार ग्रह बलवान होना चाहिए, यह यहाँ नहीं जाँचा गया।" },
+]
+passages = [
+  { verse = "Brihat Samhita 69.1–2" },
+]
+edition = "Brihat Samhita 69.1–2"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.shasha"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.shasha", en = "Saturn is in its own or exaltation sign, in house 1, 4, 7 or 10.", hi = "शनि अपनी या उच्च राशि में, भाव 1, 4, 7 या 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "One of the five kinds of great person. The book asks that the planet be strong, which is not checked here.", hi = "पाँच महापुरुषों में से एक। ग्रंथ के अनुसार ग्रह बलवान होना चाहिए, यह यहाँ नहीं जाँचा गया।" },
+]
+passages = [
+  { verse = "Brihat Samhita 69.1–2" },
+]
+edition = "Brihat Samhita 69.1–2"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.yogakaraka"
+tradition = "parashari"
+category = "yogas"
+condition = { rule = "yoga.yogakaraka", en = "One planet rules both a kendra (4, 7 or 10) and a trikona (5 or 9).", hi = "एक ही ग्रह केंद्र (4, 7 या 10) और त्रिकोण (5 या 9) दोनों का स्वामी है।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The planet gives especially good results in its own periods.", hi = "यह ग्रह अपनी दशा में विशेष शुभ फल देता है।" },
+]
+passages = [
+  { verse = "Laghu Parashari p. 51" },
+]
+edition = "Laghu Parashari p. 51"
+support = "page_image"
+
+[[rule]]
+id = "yoga.dharma_karma"
+tradition = "parashari"
+category = "yogas"
+condition = { rule = "yoga.dharma_karma", en = "The lord of house 9 is in house 10, or the lord of house 10 is in house 9, or both.", hi = "नवमेश दशम भाव में है, या दशमेश नवम भाव में है, या दोनों बातें हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The two lords together give good results.", hi = "दोनों स्वामी मिलकर शुभ फल देते हैं।" },
+]
+passages = [
+  { verse = "Laghu Parashari pp. 48, 53" },
+]
+edition = "Laghu Parashari pp. 48, 53"
+support = "page_image"
+exceptions = ["One of the two also rules house 8 or 11. The book says the connection alone then gives no Yoga."]
+
+[[rule]]
+id = "yoga.khadga"
+tradition = "parashari"
+category = "yogas"
+condition = { rule = "yoga.khadga", en = "The lords of houses 2 and 9 are in each other's houses, and the lord of the Lagna is in house 1, 4, 5, 7, 9 or 10.", hi = "द्वितीयेश और नवमेश एक-दूसरे के भाव में हैं और लग्नेश भाव 1, 4, 5, 7, 9 या 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Learning, courage, comfort, skill and gratitude.", hi = "विद्या, पराक्रम, सुख, कुशलता और कृतज्ञता।" },
+]
+passages = [
+  { verse = "Brihat Parashara Hora Shastra 22.30–31" },
+]
+edition = "Brihat Parashara Hora Shastra 22.30–31"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.sunapha"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.sunapha", en = "A planet other than the Sun is in the sign after the Moon.", hi = "चंद्र से दूसरी राशि में सूर्य के अलावा कोई ग्रह है।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Wealth earned by oneself, intelligence and a good name.", hi = "अपनी मेहनत का धन, बुद्धि और यश।" },
+]
+passages = [
+  { verse = "Brihat Jataka 13.3, 13.5" },
+]
+edition = "Brihat Jataka 13.3, 13.5"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.anapha"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.anapha", en = "A planet other than the Sun is in the sign before the Moon.", hi = "चंद्र से बारहवीं राशि में सूर्य के अलावा कोई ग्रह है।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Influence, good health, self-control and a good name.", hi = "प्रभाव, अच्छा स्वास्थ्य, संयम और यश।" },
+]
+passages = [
+  { verse = "Brihat Jataka 13.3, 13.5" },
+]
+edition = "Brihat Jataka 13.3, 13.5"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.durudhura"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.durudhura", en = "Planets other than the Sun are in the signs on both sides of the Moon.", hi = "चंद्र के दोनों ओर की राशियों में सूर्य के अलावा ग्रह हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Comfort, wealth, vehicles and generosity.", hi = "सुख, धन, वाहन और उदारता।" },
+]
+passages = [
+  { verse = "Brihat Jataka 13.3, 13.6" },
+]
+edition = "Brihat Jataka 13.3, 13.6"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.kemadruma"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.kemadruma", en = "No planet other than the Sun is in the signs on either side of the Moon.", hi = "चंद्र के दोनों ओर की राशियों में सूर्य के अलावा कोई ग्रह नहीं है।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The book links it with hardship and with working under others.", hi = "ग्रंथ इसे कष्ट और दूसरों के अधीन काम से जोड़ता है।" },
+]
+passages = [
+  { verse = "Brihat Jataka 13.3, 13.6" },
+]
+edition = "Brihat Jataka 13.3, 13.6"
+support = "computer_text"
+exceptions = ["The Moon is in a kendra from the Lagna. The book records that some teachers then do not count this Yoga.", "Another planet is with the Moon. The book records that some teachers then do not count this Yoga."]
+
+[[rule]]
+id = "yoga.gajakesari"
+tradition = "parashari"
+category = "yogas"
+condition = { rule = "yoga.gajakesari", en = "Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon.", hi = "गुरु चंद्र से पहली, चौथी, सातवीं या दसवीं राशि में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Wealth, intelligence, good qualities and favour from those in power.", hi = "धन, बुद्धि, सद्गुण और सत्ता की कृपा।" },
+]
+passages = [
+  { verse = "Brihat Parashara Hora Shastra 22.1–2" },
+]
+edition = "Brihat Parashara Hora Shastra 22.1–2"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.adhi"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.adhi", en = "Mercury, Jupiter and Venus are all in the 6th, 7th or 8th sign from the Moon.", hi = "बुध, गुरु और शुक्र तीनों चंद्र से छठी, सातवीं या आठवीं राशि में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "A position of command, comfort, and long and healthy life.", hi = "नेतृत्व का पद, सुख और लंबी, स्वस्थ आयु।" },
+]
+passages = [
+  { verse = "Brihat Jataka 13.2" },
+]
+edition = "Brihat Jataka 13.2"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.amala"
+tradition = "parashari"
+category = "yogas"
+condition = { rule = "yoga.amala", en = "Mercury, Jupiter or Venus is in the tenth from the Lagna or from the Moon.", hi = "लग्न या चंद्र से दसवें स्थान में बुध, गुरु या शुक्र हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "A lasting good name, generosity and helpfulness.", hi = "स्थायी यश, दानशीलता और परोपकार।" },
+]
+passages = [
+  { verse = "Brihat Parashara Hora Shastra 22.3–5" },
+]
+edition = "Brihat Parashara Hora Shastra 22.3–5"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.vasumat_lagna"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.vasumat_lagna", en = "Mercury, Jupiter and Venus are all in houses 3, 6, 10 or 11.", hi = "बुध, गुरु और शुक्र तीनों भाव 3, 6, 10 या 11 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Great wealth. The book says this outweighs a Kemadruma.", hi = "बहुत धन। ग्रंथ के अनुसार यह केमद्रुम पर भारी पड़ता है।" },
+]
+passages = [
+  { verse = "Brihat Jataka 13.9" },
+]
+edition = "Brihat Jataka 13.9"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.vasumat_moon"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.vasumat_moon", en = "Mercury, Jupiter and Venus are all in the 3rd, 6th, 10th or 11th sign from the Moon.", hi = "बुध, गुरु और शुक्र तीनों चंद्र से तीसरी, छठी, दसवीं या ग्यारहवीं राशि में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Wealth. The book says this outweighs a Kemadruma.", hi = "धन। ग्रंथ के अनुसार यह केमद्रुम पर भारी पड़ता है।" },
+]
+passages = [
+  { verse = "Brihat Jataka 13.9" },
+]
+edition = "Brihat Jataka 13.9"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.mangal_dosha"
+tradition = "muhurta"
+category = "marriage"
+condition = { rule = "yoga.mangal_dosha", en = "Mars is in house 1, 4, 7, 8 or 12.", hi = "मंगल भाव 1, 4, 7, 8 या 12 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The book treats it as a fault for marriage. It also allows the marriage when both people have it, or when many Gunas match.", hi = "ग्रंथ इसे विवाह के लिए दोष मानता है। दोनों में यह दोष हो, या गुण अधिक मिलते हों, तो वही ग्रंथ विवाह की अनुमति भी देता है।" },
+]
+passages = [
+  { verse = "Muhurta Prakash 87–89" },
+]
+edition = "Muhurta Prakash 87–89"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.gada"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.gada", en = "All seven planets fill two kendras that are next to each other.", hi = "सातों ग्रह पास-पास के दो केंद्रों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Religious rites, and steady effort for wealth.", hi = "यज्ञ आदि कर्म और धन के लिए लगातार प्रयास।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.4, 12.13" },
+]
+edition = "Brihat Jataka 12.4, 12.13"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.shakata"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.shakata", en = "All seven planets fill houses 1 and 7.", hi = "सातों ग्रह भाव 1 और 7 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "A living from vehicles, with some illness.", hi = "वाहन से आजीविका, कुछ रोग।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.4, 12.13" },
+]
+edition = "Brihat Jataka 12.4, 12.13"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.vihaga"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.vihaga", en = "All seven planets fill houses 4 and 10.", hi = "सातों ग्रह भाव 4 और 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Travel and carrying messages.", hi = "यात्रा और संदेश पहुँचाने का काम।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.4, 12.13" },
+]
+edition = "Brihat Jataka 12.4, 12.13"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.shringataka"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.shringataka", en = "All seven planets fill houses 1, 5 and 9.", hi = "सातों ग्रह भाव 1, 5 और 9 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Happiness later in life.", hi = "जीवन के उत्तरार्ध में सुख।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.4, 12.13" },
+]
+edition = "Brihat Jataka 12.4, 12.13"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.hala"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.hala", en = "All seven planets fill three houses that form a triangle without the Lagna.", hi = "सातों ग्रह लग्न को छोड़कर त्रिकोण बनाते तीन भावों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "A living from the land.", hi = "खेती से आजीविका।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.4, 12.13" },
+]
+edition = "Brihat Jataka 12.4, 12.13"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.kamala"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.kamala", en = "All seven planets fill all four kendras.", hi = "सातों ग्रह चारों केंद्रों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Fame, happiness and many abilities.", hi = "यश, सुख और अनेक गुण।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.5, 12.14" },
+]
+edition = "Brihat Jataka 12.5, 12.14"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.vapi"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.vapi", en = "All seven planets fill houses 2, 5, 8 and 11, or houses 3, 6, 9 and 12.", hi = "सातों ग्रह भाव 2, 5, 8, 11 में या भाव 3, 6, 9, 12 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Modest comfort for a long time, and saving.", hi = "लंबे समय तक थोड़ा सुख, और बचत।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.5, 12.14" },
+]
+edition = "Brihat Jataka 12.5, 12.14"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.yupa"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.yupa", en = "All seven planets fill houses 1 to 4.", hi = "सातों ग्रह भाव 1 से 4 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Generosity and great religious rites.", hi = "दानशीलता और बड़े यज्ञ।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.7, 12.15" },
+]
+edition = "Brihat Jataka 12.7, 12.15"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.ishu"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.ishu", en = "All seven planets fill houses 4 to 7.", hi = "सातों ग्रह भाव 4 से 7 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Work with weapons or as a guard.", hi = "शस्त्र या पहरेदारी का काम।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.7, 12.15" },
+]
+edition = "Brihat Jataka 12.7, 12.15"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.shakti"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.shakti", en = "All seven planets fill houses 7 to 10.", hi = "सातों ग्रह भाव 7 से 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The book links it with little money and comfort.", hi = "ग्रंथ इसे कम धन और कम सुख से जोड़ता है।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.7, 12.15" },
+]
+edition = "Brihat Jataka 12.7, 12.15"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.danda"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.danda", en = "All seven planets fill houses 10 to 1.", hi = "सातों ग्रह भाव 10 से 1 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Work in service, and distance from loved ones.", hi = "नौकरी और प्रियजनों से दूरी।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.7, 12.15" },
+]
+edition = "Brihat Jataka 12.7, 12.15"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.nau"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.nau", en = "All seven planets fill houses 1 to 7.", hi = "सातों ग्रह भाव 1 से 7 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Wide fame, happiness at times, and thrift.", hi = "दूर तक यश, कभी-कभी सुख, और कंजूसी।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.8, 12.16" },
+]
+edition = "Brihat Jataka 12.8, 12.16"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.kuta"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.kuta", en = "All seven planets fill houses 4 to 10.", hi = "सातों ग्रह भाव 4 से 10 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Work as a guard, and untruthfulness.", hi = "पहरेदारी का काम और असत्य।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.8, 12.16" },
+]
+edition = "Brihat Jataka 12.8, 12.16"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.chhatra"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.chhatra", en = "All seven planets fill houses 7 to 1.", hi = "सातों ग्रह भाव 7 से 1 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Makes one's people happy; comfort later in life.", hi = "अपने लोगों को सुख देना; जीवन के अंत में सुख।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.8, 12.16" },
+]
+edition = "Brihat Jataka 12.8, 12.16"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.chapa"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.chapa", en = "All seven planets fill houses 10 to 4.", hi = "सातों ग्रह भाव 10 से 4 में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Courage, and comfort early and late in life.", hi = "साहस, और जीवन के आरंभ और अंत में सुख।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.8, 12.16" },
+]
+edition = "Brihat Jataka 12.8, 12.16"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.ardha_chandra"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.ardha_chandra", en = "All seven planets fill seven houses in a row that do not start from a kendra.", hi = "सातों ग्रह लगातार सात भावों में हैं, जो केंद्र से शुरू नहीं होते।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Liked and respected by all, with a pleasing appearance.", hi = "सबके प्रिय और सम्मानित, सुंदर रूप।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.8, 12.17" },
+]
+edition = "Brihat Jataka 12.8, 12.17"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.samudra"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.samudra", en = "All seven planets fill the six even houses.", hi = "सातों ग्रह छहों सम भावों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Prosperity and comfort.", hi = "समृद्धि और सुख।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.9, 12.17" },
+]
+edition = "Brihat Jataka 12.9, 12.17"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.chakra"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.chakra", en = "All seven planets fill the six odd houses.", hi = "सातों ग्रह छहों विषम भावों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Very high rank.", hi = "बहुत ऊँचा पद।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.9, 12.17" },
+]
+edition = "Brihat Jataka 12.9, 12.17"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.srak"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.srak", en = "All seven planets are placed so that Mercury, Jupiter and Venus fill three kendras, and the Sun, Mars and Saturn are in none.", hi = "सातों ग्रह इस तरह हैं कि बुध, गुरु और शुक्र तीन केंद्रों में हैं, और सूर्य, मंगल, शनि किसी केंद्र में नहीं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Comfort and enjoyment.", hi = "सुख और भोग।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.2, 12.11" },
+]
+edition = "Brihat Jataka 12.2, 12.11"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.sarpa"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.sarpa", en = "All seven planets are placed so that the Sun, Mars and Saturn fill three kendras, and Mercury, Jupiter and Venus are in none.", hi = "सातों ग्रह इस तरह हैं कि सूर्य, मंगल और शनि तीन केंद्रों में हैं, और बुध, गुरु, शुक्र किसी केंद्र में नहीं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The book links it with many troubles.", hi = "ग्रंथ इसे अनेक कष्टों से जोड़ता है।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.2, 12.11" },
+]
+edition = "Brihat Jataka 12.2, 12.11"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.rajju"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.rajju", en = "All seven planets are in movable signs.", hi = "सातों ग्रह चर राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Fond of travel and of living abroad.", hi = "यात्रा और विदेश में रहने का शौक।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.2, 12.11" },
+]
+edition = "Brihat Jataka 12.2, 12.11"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.musala"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.musala", en = "All seven planets are in fixed signs.", hi = "सातों ग्रह स्थिर राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Self-respect, wealth and many undertakings.", hi = "मान, धन और अनेक काम।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.2, 12.11" },
+]
+edition = "Brihat Jataka 12.2, 12.11"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.nala"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.nala", en = "All seven planets are in common signs.", hi = "सातों ग्रह द्विस्वभाव राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Settled views, wealth and skill.", hi = "स्थिर विचार, धन और कुशलता।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.2, 12.11" },
+]
+edition = "Brihat Jataka 12.2, 12.11"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.gola"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.gola", en = "All seven planets are in one sign.", hi = "सातों ग्रह एक ही राशि में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The book links it with little money and much wandering.", hi = "ग्रंथ इसे कम धन और भटकने से जोड़ता है।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.10, 12.19" },
+]
+edition = "Brihat Jataka 12.10, 12.19"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.yuga"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.yuga", en = "All seven planets are in two signs.", hi = "सातों ग्रह दो राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "The book links it with little money and breaking with tradition.", hi = "ग्रंथ इसे कम धन और परंपरा से हटने से जोड़ता है।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.10, 12.19" },
+]
+edition = "Brihat Jataka 12.10, 12.19"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.shula"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.shula", en = "All seven planets are in three signs.", hi = "सातों ग्रह तीन राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Courage, and a wish for money that is not met.", hi = "साहस, और धन की अधूरी चाह।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.10, 12.18" },
+]
+edition = "Brihat Jataka 12.10, 12.18"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.kedara"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.kedara", en = "All seven planets are in four signs.", hi = "सातों ग्रह चार राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "A living from the land, and usefulness to others.", hi = "खेती से आजीविका और दूसरों के काम आना।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.10, 12.18" },
+]
+edition = "Brihat Jataka 12.10, 12.18"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.pasha"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.pasha", en = "All seven planets are in five signs.", hi = "सातों ग्रह पाँच राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Wealth earned by fair means, with family and helpers.", hi = "परिवार और सहायकों के साथ, सही तरीके से कमाया धन।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.10, 12.18" },
+]
+edition = "Brihat Jataka 12.10, 12.18"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.damini"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.damini", en = "All seven planets are in six signs.", hi = "सातों ग्रह छह राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Generosity, helping others, and cattle.", hi = "दानशीलता, परोपकार और पशुधन।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.10, 12.18" },
+]
+edition = "Brihat Jataka 12.10, 12.18"
+support = "computer_text"
+
+[[rule]]
+id = "yoga.vallaki"
+tradition = "varahamihira"
+category = "yogas"
+condition = { rule = "yoga.vallaki", en = "All seven planets are in seven signs.", hi = "सातों ग्रह सात राशियों में हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Skill in work, and love of music and dance.", hi = "काम में कुशलता, संगीत और नृत्य से प्रेम।" },
+]
+passages = [
+  { verse = "Brihat Jataka 12.10, 12.17" },
+]
+edition = "Brihat Jataka 12.10, 12.17"
+support = "computer_text"
+
+[[rule]]
+id = "brihat-jataka.work.tenth"
+tradition = "varahamihira"
+category = "career"
+condition = { rule = "work.tenth", en = "A planet stands in the 10th sign from the Lagna or the Moon.", hi = "कोई ग्रह लग्न या चंद्र से दसवीं राशि में हो।" }
+interpretation = [
+  { area = "money", mark = "plain", en = "Sun: wealth comes through the father.", hi = "सूर्य: पिता से धन मिलता है।" },
+  { area = "money", mark = "plain", en = "Moon: wealth comes through the mother.", hi = "चंद्र: माता से धन मिलता है।" },
+  { area = "money", mark = "plain", en = "Mars: wealth comes from an enemy.", hi = "मंगल: शत्रु से धन मिलता है।" },
+  { area = "money", mark = "plain", en = "Mercury: wealth comes through a friend.", hi = "बुध: मित्र से धन मिलता है।" },
+  { area = "money", mark = "plain", en = "Jupiter: wealth comes through a brother.", hi = "गुरु: भाई से धन मिलता है।" },
+  { area = "money", mark = "plain", en = "Venus: wealth comes through the wife, or women.", hi = "शुक्र: पत्नी या स्त्रियों से धन मिलता है।" },
+  { area = "money", mark = "plain", en = "Saturn: wealth comes through a servant.", hi = "शनि: सेवक से धन मिलता है।" },
+]
+passages = [
+  { verse = "10.1", page = 110 },
+]
+edition = "Brihat Jataka, translated by N. Chidambaram Iyer, 1885"
+support = "computer_text"
+
+[[rule]]
+id = "brihat-jataka.work.navamsa"
+tradition = "varahamihira"
+category = "career"
+condition = { rule = "work.navamsa", en = "No planet stands there: the lords of the Navamsas where the lords of the 10th stand.", hi = "वहाँ कोई ग्रह न हो: दसवें के स्वामी जिन नवांशों में हों, उनके स्वामी।" }
+interpretation = [
+  { area = "work", mark = "plain", en = "Sun: perfumes, gold, wool, medicine and the like.", hi = "सूर्य: सुगंधित वस्तुएँ, सोना, ऊन, औषधि आदि।" },
+  { area = "work", mark = "plain", en = "Moon: farming, things from water such as pearls, or support from women.", hi = "चंद्र: खेती, मोती जैसी जल से मिलने वाली वस्तुएँ, या स्त्रियों का सहारा।" },
+  { area = "work", mark = "plain", en = "Mars: metals and minerals, fire, weapons, and acts of courage.", hi = "मंगल: धातु और खनिज, अग्नि, शस्त्र और साहस के काम।" },
+  { area = "work", mark = "plain", en = "Mercury: writing, accounts, poetry and crafts.", hi = "बुध: लेखन, हिसाब-किताब, काव्य और शिल्प।" },
+  { area = "work", mark = "plain", en = "Jupiter: priests, the learned and the gods, mines, and good deeds.", hi = "गुरु: पुरोहित, विद्वान और देवता, खान, और धर्म के काम।" },
+  { area = "work", mark = "plain", en = "Venus: gems, silver, cows and buffaloes.", hi = "शुक्र: रत्न, चाँदी, गाय और भैंस।" },
+  { area = "work", mark = "plain", en = "Saturn: hard labour, work that causes hurt, carrying loads, and humble crafts.", hi = "शनि: कड़ी मेहनत, पीड़ा देने वाले काम, बोझ ढोना और साधारण शिल्प।" },
+]
+passages = [
+  { verse = "10.1 to 10.3", page = 111 },
+]
+edition = "Brihat Jataka, translated by N. Chidambaram Iyer, 1885"
+support = "computer_text"
+
+[[rule]]
+id = "brihat-jataka.work.standing"
+tradition = "varahamihira"
+category = "career"
+condition = { rule = "work.standing", en = "That planet is in a friend's, an enemy's or its own sign, or is the exalted Sun.", hi = "वह ग्रह मित्र, शत्रु या अपनी राशि में हो, या सूर्य उच्च का हो।" }
+interpretation = [
+  { area = "money", mark = "plain", en = "It stands in a friend's sign: the wealth comes through a friend.", hi = "यह मित्र की राशि में है: धन मित्र के द्वारा मिलता है।" },
+  { area = "money", mark = "plain", en = "It stands in an enemy's sign: the wealth comes through an enemy.", hi = "यह शत्रु की राशि में है: धन शत्रु के द्वारा मिलता है।" },
+  { area = "money", mark = "plain", en = "It stands in its own sign: the wealth comes through one's own house.", hi = "यह अपनी राशि में है: धन अपने घर से मिलता है।" },
+  { area = "money", mark = "plain", en = "The Sun is in its exaltation sign: if it is also strong, the wealth comes by one's own power.", hi = "सूर्य अपनी उच्च राशि में है: यदि वह बली भी हो, तो धन अपने पराक्रम से मिलता है।" },
+]
+passages = [
+  { verse = "10.4", page = 112 },
+]
+edition = "Brihat Jataka, translated by N. Chidambaram Iyer, 1885"
+support = "computer_text"
+
+[[rule]]
+id = "brihat-jataka.work.many-ways"
+tradition = "varahamihira"
+category = "career"
+condition = { rule = "work.many_ways", en = "Mercury, Jupiter and Venus are all in the 11th, the Lagna or the 2nd.", hi = "बुध, गुरु और शुक्र तीनों ग्यारहवें, लग्न या दूसरे भाव में हों।" }
+interpretation = [
+  { area = "money", mark = "good", en = "Mercury, Jupiter and Venus are all in the 11th, the Lagna or the 2nd: if they are strong, the book says wealth comes in many ways.", hi = "बुध, गुरु और शुक्र तीनों ग्यारहवें, लग्न या दूसरे भाव में हैं: यदि वे बली हों, तो ग्रंथ के अनुसार धन कई तरीकों से मिलता है।" },
+]
+passages = [
+  { verse = "10.4", page = 112 },
+]
+edition = "Brihat Jataka, translated by N. Chidambaram Iyer, 1885"
+support = "computer_text"
+
+[[rule]]
+id = "brihat-jataka.shares"
+tradition = "varahamihira"
+category = "dignity"
+condition = { rule = "shares", en = "How much of the good and hard effects of a house comes, by the sign the planet stands in.", hi = "ग्रह जिस राशि में है, उसके अनुसार भाव के शुभ और कठिन फल का कितना भाग मिलता है।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "It is in its exaltation sign.", hi = "यह अपनी उच्च राशि में है।" },
+  { area = "nature", mark = "plain", en = "It is in its Moolatrikona sign.", hi = "यह अपनी मूलत्रिकोण राशि में है।" },
+  { area = "nature", mark = "plain", en = "It is in its own sign.", hi = "यह अपनी राशि में है।" },
+  { area = "nature", mark = "plain", en = "It is in a friend's sign.", hi = "यह मित्र की राशि में है।" },
+  { area = "nature", mark = "plain", en = "It is in a neutral sign.", hi = "यह सम राशि में है।" },
+  { area = "nature", mark = "plain", en = "It is in an enemy's sign.", hi = "यह शत्रु की राशि में है।" },
+  { area = "nature", mark = "plain", en = "It is in its debilitation sign.", hi = "यह अपनी नीच राशि में है।" },
+]
+passages = [
+  { verse = "20.11", page = 185 },
+]
+edition = "Brihat Jataka, translated by N. Chidambaram Iyer, 1885"
+support = "page_image"
+
+[[rule]]
+id = "brihat-jataka.dasha-kind"
+tradition = "varahamihira"
+category = "mahadasha"
+condition = { rule = "dasha.kind", en = "The kind of Dasha a planet gives, from its sign and Navamsa.", hi = "ग्रह की राशि और नवांश से उसकी दशा का प्रकार।" }
+interpretation = [
+  { area = "nature", mark = "good", en = "A favourable period. {planet} is in its exaltation sign.", hi = "अनुकूल दशा। {planet} अपनी उच्च राशि में है।" },
+  { area = "nature", mark = "hard", en = "A demanding period. By sign and Navamsa, {planet} is weakly placed.", hi = "कठिन दशा। राशि और नवांश के अनुसार {planet} की स्थिति कमज़ोर है।" },
+  { area = "nature", mark = "plain", en = "A mixed period. The sign of {planet}, its Navamsa and its distance from exaltation do not all point the same way.", hi = "मिली-जुली दशा। {planet} की राशि, नवांश और उच्च स्थान से दूरी, तीनों एक ही ओर इशारा नहीं करते।" },
+  { area = "nature", mark = "plain", en = "The book leaves the kind open. Its verses name no kind for {planet} as it stands here, so both sides are shown.", hi = "ग्रंथ ने इस दशा का प्रकार नहीं बताया। {planet} की इस स्थिति के लिए श्लोकों में कोई प्रकार नहीं है, इसलिए दोनों पक्ष दिखाए गए हैं।" },
+]
+passages = [
+  { verse = "8.5 to 8.7", page = 79 },
+]
+edition = "Brihat Jataka, translated by N. Chidambaram Iyer, 1885"
+support = "page_image"
+
+[[rule]]
+id = "jataka-chandrika.lords"
+tradition = "parashari"
+category = "mahadasha"
+condition = { rule = "dasha.lords", en = "How a planet acts in its Vimshottari period, by the houses it owns.", hi = "ग्रह जिन भावों का स्वामी है, उनके अनुसार विंशोत्तरी में उसका फल।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "Lords of the 1st, 5th and 9th do good.", hi = "पहले, पाँचवें और नौवें भाव के स्वामी शुभ फल देते हैं।" },
+  { area = "nature", mark = "plain", en = "Lords of the 3rd, 6th and 11th bring difficulty.", hi = "तीसरे, छठे और ग्यारहवें भाव के स्वामी कठिनाई देते हैं।" },
+  { area = "nature", mark = "plain", en = "A malefic planet that rules the 4th, 7th or 10th does good.", hi = "चौथे, सातवें या दसवें भाव का स्वामी पाप ग्रह हो तो शुभ फल देता है।" },
+  { area = "nature", mark = "plain", en = "A benefic planet that rules the 4th, 7th or 10th brings difficulty.", hi = "चौथे, सातवें या दसवें भाव का स्वामी शुभ ग्रह हो तो कठिनाई देता है।" },
+  { area = "nature", mark = "plain", en = "The lord of the 8th brings difficulty.", hi = "आठवें भाव का स्वामी कठिनाई देता है।" },
+  { area = "nature", mark = "plain", en = "The Sun and the Moon do no harm as lord of the 8th.", hi = "सूर्य और चंद्र आठवें भाव के स्वामी होकर भी हानि नहीं करते।" },
+  { area = "nature", mark = "plain", en = "Lords of the 2nd and 12th follow the planets they are with and the house they stand in.", hi = "दूसरे और बारहवें भाव के स्वामी साथ बैठे ग्रहों और अपने स्थान के अनुसार फल देते हैं।" },
+]
+passages = [
+  { verse = "5 to 8 and 10", page = 6 },
+]
+edition = "Jataka Chandrika, B. Suryanarain Row, 1900"
+support = "page_image"
+
+[[rule]]
+id = "jataka-chandrika.nodes"
+tradition = "parashari"
+category = "mahadasha"
+condition = { rule = "dasha.nodes", en = "Rahu and Ketu give the results of the house they stand in and of the planets with them.", hi = "राहु और केतु जिस भाव में हों और जिन ग्रहों के साथ हों, उन्हीं का फल देते हैं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "{planet} stands in house {house}, which the books link with {about}. It gives the results of that house, and with more force.", hi = "{planet} भाव {house} में है, जिससे ग्रंथ इन बातों को जोड़ते हैं: {about}। यह उसी भाव का फल देता है, और ज़्यादा ज़ोर से।" },
+]
+passages = [
+  { verse = "12", page = 13 },
+]
+edition = "Jataka Chandrika, B. Suryanarain Row, 1900"
+support = "page_image"
+
+[[rule]]
+id = "surya-siddhanta.hidden"
+tradition = "siddhanta"
+category = "dignity"
+condition = { rule = "hidden", en = "A planet closer to the Sun than the degrees of the book cannot be seen.", hi = "जो ग्रह सूर्य के ग्रंथ में बताए अंशों से पास हो, वह दिखता नहीं।" }
+interpretation = [
+  { area = "nature", mark = "plain", en = "It is lost in the Sun's light, which the book counts like debilitation.", hi = "यह सूर्य के प्रकाश में अस्त है, जिसे ग्रंथ नीच के समान मानता है।" },
+]
+passages = [
+  { verse = "9.6 to 9.9 and 10.1", page = 223 },
+]
+edition = "Surya Siddhanta, translated by E. Burgess"
+support = "computer_text"

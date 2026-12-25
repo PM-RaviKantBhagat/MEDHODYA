@@ -1,13 +1,13 @@
 from functools import lru_cache
 
-from pydantic import model_validator
+from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     """Read from MEDHODYA_* environment variables. See .env.example."""
 
-    model_config = SettingsConfigDict(env_prefix="MEDHODYA_")
+    model_config = SettingsConfigDict(env_prefix="MEDHODYA_", populate_by_name=True)
 
     # A private test copy with no database and no accounts: only the endpoints that need neither are served.
     test_site: bool = False
@@ -21,10 +21,21 @@ class Settings(BaseSettings):
     # Shows readings that no Jyotishi has approved. For local work and the reviewer only, never for users.
     show_candidate_readings: bool = False
 
+    # Optional. Without a key the Companion answers from saved answers and the Library alone.
+    gemini_api_key: SecretStr | None = Field(
+        default=None, validation_alias=AliasChoices("MEDHODYA_GEMINI_API_KEY", "GEMINI_API_KEY")
+    )
+    # Tried in this order. The next one is used when a free limit is reached.
+    gemini_models: str = "gemini-3.8-flash,gemini-3.5-flash-lite"
+    # Most questions sent to Google in a day by one running copy, below the free limit.
+    ai_daily_limit: int = 200
+
     @model_validator(mode="after")
     def _complete(self) -> "Settings":
         if not self.test_site and not (self.database_url and self.supabase_url):
             raise ValueError("MEDHODYA_DATABASE_URL and MEDHODYA_SUPABASE_URL are required")
+        if self.test_site and self.show_candidate_readings:
+            raise ValueError("readings nobody has approved are never shown on a site that others can open")
         return self
 
     @property

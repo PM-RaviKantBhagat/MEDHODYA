@@ -90,6 +90,15 @@ def printed_page(book: Book, scan: int) -> int | None:
     return row[0] if row else None
 
 
+def page_texts(slug: str, scan: int) -> list[str]:
+    """What the computer read on one page."""
+    rows = _db(books()[slug].shelf).execute(
+        "select text from passage where scan = ? and source_id = (select id from source where slug = ?)",
+        (scan, slug),
+    )
+    return [" ".join(row[0].split()) for row in rows]
+
+
 def _match(ideas: Sequence[Idea], joiner: str) -> str:
     return joiner.join("(" + " OR ".join(f'"{s}"' for s in idea.spellings) + ")" for idea in ideas)
 

@@ -5,7 +5,7 @@ import { Graha } from "@/components/sky/graha";
 import type { Career, WorkSource } from "@/lib/api";
 
 /** Brihat Jataka chapter 10, as the engine applied it. Nothing is worked out here. */
-export function Work({ work }: { work: Career["work"] }) {
+export function Work({ work, withheld }: { work: Career["work"]; withheld: boolean }) {
   const t = useTranslations("reports.career.book");
   const tKundli = useTranslations("kundli");
 
@@ -44,7 +44,10 @@ export function Work({ work }: { work: Career["work"] }) {
           </div>
         </>
       ) : (
-        <p className="mt-2">{t("unsettled")}</p>
+        <div className="mt-2 flex max-w-[70ch] flex-col gap-2">
+          <p>{t(withheld ? "withheld" : "unsettled")}</p>
+          {withheld && <p className="text-sm text-soft">{t("source")}</p>}
+        </div>
       )}
     </section>
   );

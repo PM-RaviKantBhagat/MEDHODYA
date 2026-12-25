@@ -1,8 +1,8 @@
 """What the old books say of one chart. The engine picks the passages; data/readings.toml holds the words.
 
-These are traditional statements, each with its source. None is a fact about a life. No Jyotishi has
-approved them, so users get only the places in the chart that the books speak of, and the pages. The words
-stay out of the answer unless MEDHODYA_SHOW_CANDIDATE_READINGS is on.
+These are traditional statements, each with its source. None is a fact about a life. A reading's words are
+given only when a Jyotishi has approved its rule (medhodya/rules). Of the others, users get the place in the
+chart that the book speaks of, and the page.
 """
 
 from datetime import UTC, datetime, timedelta
@@ -13,12 +13,12 @@ from medhodya_engine import InvalidBirth, calculate
 from medhodya_engine.readings import DashaKind, Lordship, Node, Outlook, Reading, Readings
 from pydantic import AfterValidator, BaseModel, ConfigDict
 
-from medhodya.config import get_settings
 from medhodya.knowledge import readings as words
-from medhodya.knowledge.readings import Area, Mark
+from medhodya.knowledge.readings import BOOK, Area, Mark
 from medhodya.limits import Limit
 from medhodya.routes.charts import Birth, Dasha, explain, read, utc
 from medhodya.routes.library import Book
+from medhodya.rules import shown
 
 router = APIRouter(tags=["readings"])
 YEAR = timedelta(days=365.25)
@@ -91,7 +91,7 @@ class Period(BaseModel):
 class Report(BaseModel):
     rules_version: str
     has_birth_time: bool
-    withheld: bool  # True: no words, shares or kinds of Dasha, because no Jyotishi has approved the rules
+    withheld: bool  # True: no words at all, because no rule that fits this chart is approved
     book: Book
     hidden: list[str]  # planets lost in the Sun's light
     passages: list[Passage]
@@ -122,6 +122,10 @@ def _passage(found: Reading, language: Language) -> Passage:
     )
 
 
+def approved(rule: str) -> bool:
+    return shown(f"{BOOK}.{rule}")
+
+
 def _place_only(passage: Passage) -> Passage:
     """The place in the chart and the pages that speak of it, without what they say."""
     bare: dict[str, object] = {
@@ -136,10 +140,13 @@ def _place_only(passage: Passage) -> Passage:
 
 
 def _planet(name: str, kind: DashaKind, lord: Lordship | None, language: Language) -> Ruler:
+    """Each part has a rule of its own, and is left out until that rule is approved."""
+    named = approved("dasha-kind")
+    lord = lord if shown("jataka-chandrika.lords") else None
     return Ruler(
-        kind=kind.kind,
+        kind=kind.kind if named else None,
         kind_certain=kind.certain,
-        dasha=_passage(Reading(f"{name}.dasha", (name,)), language),
+        dasha=_passage(Reading(f"{name}.dasha", (name,)), language) if approved(f"{name}.dasha") else None,
         houses=list(lord.houses) if lord else [],
         reasons=list(lord.reasons) if lord else [],
         tone=lord.tone if lord else None,
@@ -183,16 +190,22 @@ def give_readings(asked: Asked) -> Report:
     except InvalidBirth as problem:
         raise explain(problem) from None
     found: Readings = chart.readings
-    withheld = not get_settings().show_candidate_readings
-    passages = [_passage(r, asked.language) for r in found.found]
+    passages = [
+        passage if approved(r.rule) else _place_only(passage)
+        for r in found.found
+        for passage in (_passage(r, asked.language),)
+    ]
     rulers = {p: _planet(p, k, found.lords.get(p), asked.language) for p, k in found.dashas.items()}
+    rulers = {p: r for p, r in rulers.items() if r.kind or r.dasha or r.tone}
+    if shown("jataka-chandrika.nodes"):
+        rulers |= {p: _node(n) for p, n in found.nodes.items()}
     return Report(
         rules_version=found.rules_version,
         has_birth_time=chart.has_birth_time,
         book=Book.model_validate(words.book()),
-        withheld=withheld,
-        hidden=[] if withheld else list(found.hidden),
-        passages=[_place_only(p) for p in passages] if withheld else passages,
-        rulers={} if withheld else rulers | {p: _node(n) for p, n in found.nodes.items()},
+        withheld=not rulers and not any(approved(r.rule) for r in found.found),
+        hidden=list(found.hidden) if shown("surya-siddhanta.hidden") else [],
+        passages=passages,
+        rulers=rulers,
         periods=_periods(Dasha.model_validate(chart.dasha), datetime.now(UTC)) if chart.dasha else [],
     )

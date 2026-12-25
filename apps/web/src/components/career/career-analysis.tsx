@@ -18,9 +18,9 @@ export function CareerAnalysis() {
       submit={t("reports.career.submit")}
       load={api.career}
     >
-      {({ chart, work, forecasts }, birth) => (
+      {({ chart, work, work_withheld, forecasts }, birth) => (
         <>
-          <Work work={work} />
+          <Work work={work} withheld={work_withheld} />
           <Readings
             birth={birth}
             title={t("readings.career.title")}

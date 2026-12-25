@@ -60,6 +60,8 @@ export type Yoga = {
   planets: Planet[];
   exceptions: (keyof Messages["yogas"]["exceptions"])[];
   certain: boolean;
+  /** Until a Jyotishi approves what the book says of it, a page only names it. */
+  approved: boolean;
 };
 export type Chart = {
   engine_version: string;
@@ -245,6 +247,8 @@ export type WorkSource = {
 export type Career = {
   chart: Chart;
   work: { rules_version: string; sources: WorkSource[]; many_ways: boolean } | null;
+  /** The chapter speaks of this chart, but no Jyotishi has approved the reading. */
+  work_withheld: boolean;
   forecasts: { years: number; periods: ReportPeriod[] }[];
 };
 

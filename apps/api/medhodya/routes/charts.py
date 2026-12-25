@@ -3,10 +3,11 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
 from medhodya_engine import BirthInput, InvalidBirth, calculate
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, computed_field
 
 from medhodya.errors import ApiError, ErrorCode
 from medhodya.limits import Limit
+from medhodya.rules import shown
 
 router = APIRouter(tags=["charts"])
 
@@ -77,6 +78,12 @@ class Yoga(BaseModel):
     planets: list[str]
     exceptions: list[str]
     certain: bool
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def approved(self) -> bool:
+        """Whether a Jyotishi has approved what the book says of it. Until then a page names it only."""
+        return shown(f"yoga.{self.name}")
 
 
 class Yogas(BaseModel):

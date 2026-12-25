@@ -35,7 +35,7 @@ export function YogaList({ chart }: { chart: Chart }) {
         </div>
         <div className="flex max-w-[60ch] flex-col gap-2">
           <p>{t(`list.${yoga.name}.rule`)}</p>
-          {isRead(yoga.name) && <p>{t("bookSays", { says: t(`list.${yoga.name}.says`) })}</p>}
+          {yoga.approved && isRead(yoga.name) && <p>{t("bookSays", { says: t(`list.${yoga.name}.says`) })}</p>}
           {yoga.exceptions.map((exception) => (
             <p key={exception} className="note px-4 py-3">
               {t(`exceptions.${exception}`)}
