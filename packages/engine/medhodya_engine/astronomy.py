@@ -4,8 +4,9 @@ Longitudes are apparent, geocentric and measured on the ecliptic of date. Sidere
 (true tropical longitude - nutation) - mean ayanamsa, so nutation cancels out of the zodiac.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from importlib.metadata import version
 from importlib.resources import files
@@ -13,7 +14,8 @@ from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
-from skyfield.api import load, load_file
+from skyfield.almanac import find_risings, find_settings
+from skyfield.api import load, load_file, wgs84
 from skyfield.framelib import ecliptic_frame
 
 from medhodya_engine.conventions import Conventions
@@ -59,6 +61,23 @@ def times(moments: list[datetime]) -> Any:
     seconds = [(m - w).total_seconds() for m, w in zip(moments, whole, strict=True)]
     new = ts.utc([w.year for w in whole], [w.month for w in whole], [w.day for w in whole], 0, 0, seconds).tt
     return ts.tt_jd(np.where([m < _UTC_BEGAN for m in moments], old, new))
+
+
+def to_utc(t: Any) -> list[datetime]:
+    """The way back from `times`: naive UTC datetimes, to the second."""
+    began = _timescale().utc(_UTC_BEGAN.year, 1, 1).tt
+    found = []
+    for tt, ut1, modern in zip(t.tt, t.ut1, t.utc_datetime(), strict=True):
+        if tt >= began:
+            moment = modern.astimezone(UTC).replace(tzinfo=None)
+        else:
+            moment = datetime(2000, 1, 1) + timedelta(days=float(ut1) - 2451544.5)
+        found.append((moment + timedelta(milliseconds=500)).replace(microsecond=0))
+    return found
+
+
+def at_tt(days: Array | float) -> Any:
+    return _timescale().tt_jd(days)
 
 
 def _precession(tt: Array) -> Array:
@@ -109,17 +128,19 @@ class Sky:
     ayanamsa: Array
 
 
-def _longitudes(t: Any, conventions: Conventions) -> dict[str, Array]:
+def _longitudes(t: Any, conventions: Conventions, planets: Iterable[str] = PLANETS) -> dict[str, Array]:
     correction = _nutation_and_obliquity(t)[0] + ayanamsa(t.tt, conventions)
     observer = _ephemeris()["earth"].at(t)
     found = {
         name: observer.observe(_ephemeris()[target]).apparent().frame_latlon(ecliptic_frame)[1].degrees
         - correction
         for name, target in _TARGETS.items()
+        if name in planets
     }
-    found["rahu"] = _node(t, conventions.node_type) - ayanamsa(t.tt, conventions)
-    found["ketu"] = found["rahu"] + 180
-    return {name: np.asarray(found[name]) % 360 for name in PLANETS}
+    if "rahu" in planets or "ketu" in planets:
+        found["rahu"] = _node(t, conventions.node_type) - ayanamsa(t.tt, conventions)
+        found["ketu"] = found["rahu"] + 180
+    return {name: np.asarray(found[name]) % 360 for name in planets}
 
 
 def _ascendant(t: Any, latitude: float, longitude: float, conventions: Conventions) -> Array:
@@ -145,3 +166,27 @@ def observe(moments: list[datetime], latitude: float, longitude: float, conventi
         ascendant=_ascendant(t, latitude, longitude, conventions),
         ayanamsa=ayanamsa(t.tt, conventions),
     )
+
+
+def sun_and_moon(tt: Array, conventions: Conventions) -> tuple[Array, Array]:
+    """Sidereal longitudes in degrees at the given days of Terrestrial Time."""
+    found = _longitudes(at_tt(tt), conventions, ("sun", "moon"))
+    return found["sun"], found["moon"]
+
+
+_RADIUS_KM = {"sun": 695700.0, "moon": 1737.4}
+
+
+def crossings(
+    body: str, rising: bool, start: Any, end: Any, place: tuple[float, float], bend: float
+) -> Array:
+    """When the upper edge of the Sun or Moon meets a sea-level horizon, as days of Terrestrial Time.
+
+    `bend` is refraction at the horizon in arcminutes. The Moon's nearness is allowed for.
+    """
+    target, observer = _ephemeris()[body], _ephemeris()["earth"] + wgs84.latlon(*place)
+    find = find_risings if rising else find_settings
+    distance = observer.at(start).observe(target).distance().km
+    edge = -bend / 60 - float(np.degrees(np.arcsin(_RADIUS_KM[body] / distance)))
+    moments, real = find(observer, target, start, end, horizon_degrees=edge)
+    return np.asarray(moments.tt[real])
