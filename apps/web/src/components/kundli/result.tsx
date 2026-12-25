@@ -10,6 +10,7 @@ import { PLANETS, type Chart, type Division, type Position } from "@/lib/api";
 import { phaseAt } from "@/lib/sky";
 import type { useAction } from "@/lib/use-action";
 import { DashaPeriods } from "./dasha";
+import { ResultExplainer } from "@/components/explanation/result-explainer";
 import { Drawing, type Style } from "./drawing";
 import type { Entered } from "./kundli";
 import { usePlaceName } from "./place-field";
@@ -261,6 +262,10 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
         </section>
 
         <DashaPeriods chart={chart} timezone={birth.timezone} />
+
+        <ResultExplainer topic="kundli" />
+
+
 
         <section>
           <h2>{t("settingsTitle")}</h2>
