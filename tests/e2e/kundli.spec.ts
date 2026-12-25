@@ -109,6 +109,12 @@ for (const lang of ["hi", "en"] as const) {
       await expect(yogas.getByRole("heading", { name: words.list[name].name, exact: true })).toBeVisible();
     await expect(yogas.getByRole("listitem")).toHaveCount(new Set([...names, "mangal_dosha"]).size);
     await expect(yogas).toContainText(words.review);
+
+    const points = page.getByRole("region", { name: messages[lang].ashtakavarga.title }).locator("tbody tr");
+    await expect(points).toHaveCount(12);
+    const order = PLANETS.slice(0, 7);
+    for (const i of [0, 11])
+      await expect(points.nth(i).locator("td")).toHaveText([...order.map((p) => String(chart.ashtakavarga.points[p][i])), String(chart.ashtakavarga.totals[i])]);
     await accessible(page);
 
     // Nothing about the birth is kept in the address or the browser, and the details can be changed.
@@ -157,6 +163,7 @@ for (const lang of ["hi", "en"] as const) {
     await expect(page.getByText(t.notSettled)).toBeVisible();
     await expect(page.getByText(t.dasha.unsettled, { exact: true })).toBeVisible();
     await expect(page.getByText(messages[lang].yogas.unsettled)).toBeVisible();
+    await expect(page.getByText(messages[lang].ashtakavarga.unsettled)).toBeVisible();
     await expect(radio(page, t.north)).toHaveCount(0);
     await expect(page.locator("svg.kundli .kundli-lagna")).toHaveCount(0);
     await accessible(page);

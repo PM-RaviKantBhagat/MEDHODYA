@@ -670,6 +670,44 @@
   },
   "components": {
     "schemas": {
+      "Ashtakavarga": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "points": {
+            "additionalProperties": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Points"
+          },
+          "totals": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Totals"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "points",
+          "totals",
+          "certain"
+        ],
+        "title": "Ashtakavarga",
+        "description": "points: 0 to 8 for each planet in each sign from Mesha. totals: the seven planets added."
+      },
       "Birth": {
         "properties": {
           "birth_date": {
@@ -970,6 +1008,16 @@
               }
             ]
           },
+          "ashtakavarga": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ashtakavarga"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -995,6 +1043,7 @@
           "planets",
           "dasha",
           "yogas",
+          "ashtakavarga",
           "warnings"
         ],
         "title": "Chart"

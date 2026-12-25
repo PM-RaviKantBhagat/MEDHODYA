@@ -49,6 +49,7 @@ export type Position = Record<Settled, number | null> & {
 };
 export const PLANETS = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"] as const;
 export type Planet = (typeof PLANETS)[number];
+export type Seven = Exclude<Planet, "rahu" | "ketu">;
 export type Period = { lord: Planet; start: string; end: string; periods: Period[] };
 export type Dasha = { year_days: number; shift_days: number; periods: Period[] };
 /** `planets` is empty when all seven form it. `certain` is false when a rough birth time leaves it open. */
@@ -71,6 +72,7 @@ export type Chart = {
   planets: Record<Planet, Position>;
   dasha: Dasha | null;
   yogas: { rules_version: string; found: Yoga[] } | null;
+  ashtakavarga: { rules_version: string; points: Record<Seven, number[]>; totals: number[]; certain: boolean } | null;
   warnings: string[];
 };
 
@@ -176,7 +178,6 @@ export type LifeJourney = {
   timelines: { years: number; direction: "past" | "future"; periods: ReportPeriod[] }[];
 };
 export type ReportPeriod = { level: "Mahadasha" | "Antardasha"; lord: Planet; start: string; end: string };
-type Seven = Exclude<Planet, "rahu" | "ketu">;
 export type WorkSource = {
   kind: "tenth" | "navamsa";
   counted_from: "lagna" | "moon" | "sun";

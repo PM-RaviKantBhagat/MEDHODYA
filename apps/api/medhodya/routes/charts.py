@@ -85,6 +85,16 @@ class Yogas(BaseModel):
     found: list[Yoga]
 
 
+class Ashtakavarga(BaseModel):
+    """points: 0 to 8 for each planet in each sign from Mesha. totals: the seven planets added."""
+
+    model_config = ConfigDict(from_attributes=True)
+    rules_version: str
+    points: dict[str, list[int]]
+    totals: list[int]
+    certain: bool
+
+
 class Chart(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     engine_version: str
@@ -102,6 +112,7 @@ class Chart(BaseModel):
     planets: dict[str, Position]
     dasha: Dasha | None
     yogas: Yogas | None
+    ashtakavarga: Ashtakavarga | None
     warnings: list[str]
 
 

@@ -109,6 +109,9 @@ def test_yogas(client):
     )
     unknown = client.post(CHART, json={**BIRTH, "local_time": None, "accuracy": "unknown"}).json()
     assert unknown["yogas"] is None
+    assert unknown["ashtakavarga"] is None
+    points = client.post(CHART, json=BIRTH).json()["ashtakavarga"]
+    assert sum(points["totals"]) == 337 and len(points["points"]) == 7 and points["certain"]
 
 
 def test_unknown_time_gives_no_lagna_or_houses(client):
