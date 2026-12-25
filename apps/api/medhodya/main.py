@@ -17,6 +17,7 @@ from medhodya.routes import (
     matching,
     me,
     muhurat,
+    navamsha_check,
     panchang,
     places,
 )
@@ -56,6 +57,7 @@ def create_app() -> FastAPI:
         muhurat.router,
         library.router,
         companion.router,
+        navamsha_check.router,
     ):
         if router is me.router and get_settings().test_site:
             continue
