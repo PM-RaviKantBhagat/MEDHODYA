@@ -20,6 +20,8 @@ Base path `/api/v1`. JSON, UTF-8. [`openapi.json`](openapi.json) is generated fr
 | POST `/career-analysis`; GET `/career-analysis/{id}` | User | 6 | |
 | POST `/panchang` | Public, limited | 7 | **Built.** Date and place in, one day out. POST, so a location never sits in a web address |
 | POST `/muhurat` | Public, limited | 7 | **Built.** An occasion, a place and up to 92 days in; the times that pass, and why other days are closed, out. Nothing is saved |
+| GET `/library/books`; POST `/library/search` | Public, limited | 8 | **Built.** Words and a shelf (`jyotish` or `vedas`) in; passages with book, page and scan out. POST, so a search never sits in a web address |
+| GET `/companion/questions`; POST `/companion/ask` | Public, limited | 9 | **Built, without AI.** A question in; a stored answer with its quotes, or the closest passages, out. Nothing is saved |
 | GET `/knowledge/search`, `/knowledge/sources/{id}`, `/knowledge/passages/{id}` | Public, limited | 8 | Cleared and approved only |
 | POST `/admin/knowledge/ingestion`; POST `/admin/rules/{id}/review` | Staff role | 8 | Audited |
 | POST, GET `/assistant/conversations`; GET, PATCH, DELETE `/assistant/conversations/{id}` | User | 9 | PATCH switches mode or profile |

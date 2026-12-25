@@ -23,6 +23,8 @@ flowchart TB
   J --> F[(Private file storage: book scans)]
 ```
 
+The Library and the Companion do not use the database, the worker or an AI provider yet. The API reads two SQLite files and a list of written answers that ship inside it (`apps/api/medhodya/data/`).
+
 ## Rules the code must obey
 1. `engine/` imports nothing from the API, database or AI packages. A CI import check fails the build otherwise.
 2. The AI never supplies a chart fact. It receives results from tools, and the validator compares every planet, sign, house, Nakshatra, date and score in its answer with those results.

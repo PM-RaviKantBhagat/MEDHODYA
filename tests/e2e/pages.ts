@@ -8,7 +8,7 @@ export const messages = {
 };
 
 /** Parts of the site that work. The rest must say they are not available yet. */
-export const BUILT = ["kundli", "panchang", "marriage", "muhurat"];
+export const BUILT = ["kundli", "panchang", "marriage", "muhurat", "library", "companion"];
 
 export async function accessible(page: Page) {
   // Colours are judged once the page has settled. Endless animations, such as twinkling stars, are not waited for.
