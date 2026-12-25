@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Problem } from "@/components/form";
 import { PLANETS, type Chart, type Division, type Position } from "@/lib/api";
 import type { useAction } from "@/lib/use-action";
+import { DashaPeriods } from "./dasha";
 import { Drawing, type Style } from "./drawing";
 import type { Entered } from "./kundli";
 import { usePlaceName } from "./place-field";
@@ -230,6 +231,8 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
           </table>
         </div>
       </section>
+
+      <DashaPeriods chart={chart} timezone={birth.timezone} />
 
       <section>
         <h2>{t("settingsTitle")}</h2>

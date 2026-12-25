@@ -1,6 +1,6 @@
 [project]
 name = "medhodya-engine"
-version = "0.2.0"
+version = "0.3.0"
 description = "Deterministic Jyotish calculations. No network, database or AI code."
 requires-python = "==3.13.*"
 dependencies = [

@@ -109,7 +109,7 @@ def test_same_input_same_result_without_a_network(monkeypatch):
     monkeypatch.setattr(socket, "socket", lambda *a, **k: pytest.fail("the engine used the network"))
     assert at(time(6, 30)) == first
     assert at(time(6, 31)).input_hash != first.input_hash
-    assert first.convention_version == "2026.1" and "DE440" in first.ephemeris_version
+    assert first.convention_version == "2026.2" and "DE440" in first.ephemeris_version
 
 
 def test_old_births_use_earth_rotation_time():

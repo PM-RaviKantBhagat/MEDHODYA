@@ -458,6 +458,16 @@
             "type": "object",
             "title": "Planets"
           },
+          "dasha": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Dasha"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -481,6 +491,7 @@
           "has_birth_time",
           "ascendant",
           "planets",
+          "dasha",
           "warnings"
         ],
         "title": "Chart"
@@ -561,6 +572,33 @@
           "history"
         ],
         "title": "Consents"
+      },
+      "Dasha": {
+        "properties": {
+          "year_days": {
+            "type": "number",
+            "title": "Year Days"
+          },
+          "shift_days": {
+            "type": "number",
+            "title": "Shift Days"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "year_days",
+          "shift_days",
+          "periods"
+        ],
+        "title": "Dasha",
+        "description": "Vimshottari periods to the third level. shift_days: how far dates can move with a rough birth time."
       },
       "Export": {
         "properties": {
@@ -787,6 +825,39 @@
           "notice_language"
         ],
         "title": "NewConsents"
+      },
+      "Period": {
+        "properties": {
+          "lord": {
+            "type": "string",
+            "title": "Lord"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/Period"
+            },
+            "type": "array",
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lord",
+          "start",
+          "end",
+          "periods"
+        ],
+        "title": "Period"
       },
       "Place": {
         "properties": {

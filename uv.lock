@@ -383,7 +383,7 @@ requires-dist = [
 
 [[package]]
 name = "medhodya-engine"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "packages/engine" }
 dependencies = [
     { name = "naif-de440" },

@@ -89,6 +89,18 @@ def test_clock_time_and_settings_are_reported(client):
     assert "input_hash" not in chart
 
 
+def test_dasha_periods(client):
+    reply = client.post(CHART, json=BIRTH, headers={"Accept-Encoding": "gzip"})
+    assert reply.headers["content-encoding"] == "gzip"
+    dasha = reply.json()["dasha"]
+    assert dasha["year_days"] == 365.25 and dasha["shift_days"] == 0
+    first, second = dasha["periods"][:2]
+    assert first["start"] <= "1990-05-17T01:00:00Z" < first["end"] == second["start"]
+    assert len(second["periods"]) == 9 and len(second["periods"][0]["periods"]) == 9
+    unknown = client.post(CHART, json={**BIRTH, "local_time": None, "accuracy": "unknown"}).json()
+    assert unknown["dasha"] is None
+
+
 def test_unknown_time_gives_no_lagna_or_houses(client):
     chart = client.post(CHART, json={**BIRTH, "local_time": None, "accuracy": "unknown"}).json()
     assert chart["ascendant"] is None and chart["warnings"] == ["birth_time_unknown"]
