@@ -591,6 +591,16 @@
               }
             ]
           },
+          "yogas": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Yogas"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "warnings": {
             "items": {
               "type": "string"
@@ -615,6 +625,7 @@
           "ascendant",
           "planets",
           "dasha",
+          "yogas",
           "warnings"
         ],
         "title": "Chart"
@@ -1862,6 +1873,62 @@
           "end"
         ],
         "title": "Window"
+      },
+      "Yoga": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "planets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Planets"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Exceptions"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "planets",
+          "exceptions",
+          "certain"
+        ],
+        "title": "Yoga",
+        "description": "planets is empty when all seven form it. certain is false when a rough birth time leaves it open."
+      },
+      "Yogas": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "found": {
+            "items": {
+              "$ref": "#/components/schemas/Yoga"
+            },
+            "type": "array",
+            "title": "Found"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "found"
+        ],
+        "title": "Yogas"
       }
     },
     "securitySchemes": {

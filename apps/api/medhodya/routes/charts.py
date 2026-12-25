@@ -69,6 +69,22 @@ class Dasha(BaseModel):
     periods: list[Period]
 
 
+class Yoga(BaseModel):
+    """planets is empty when all seven form it. certain is false when a rough birth time leaves it open."""
+
+    model_config = ConfigDict(from_attributes=True)
+    name: str
+    planets: list[str]
+    exceptions: list[str]
+    certain: bool
+
+
+class Yogas(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    rules_version: str
+    found: list[Yoga]
+
+
 class Chart(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     engine_version: str
@@ -85,6 +101,7 @@ class Chart(BaseModel):
     ascendant: Position | None
     planets: dict[str, Position]
     dasha: Dasha | None
+    yogas: Yogas | None
     warnings: list[str]
 
 

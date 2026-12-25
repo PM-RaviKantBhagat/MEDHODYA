@@ -11,6 +11,7 @@ from medhodya_engine.astronomy import EPHEMERIS_VERSION, PLANETS, Array, observe
 from medhodya_engine.birth import BirthInput, resolve
 from medhodya_engine.conventions import Conventions, load_conventions
 from medhodya_engine.dasha import Dasha, vimshottari
+from medhodya_engine.yogas import SEVEN, Signs, Yogas, yogas
 
 ENGINE_VERSION = version("medhodya-engine")
 TIMEZONE_DATABASE_VERSION = version("tzdata")
@@ -55,6 +56,7 @@ class Chart:
     ascendant: Position | None  # None when the birth time is unknown
     planets: dict[str, Position]
     dasha: Dasha | None  # None when the birth time does not settle it
+    yogas: Yogas | None  # None when the birth time is unknown
     warnings: tuple[str, ...]
 
     def houses(self) -> dict[int, int]:
@@ -141,6 +143,10 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
     dasha = None
     if known_time and rules.dasha_year_days is not None:
         dasha = vimshottari(moments, [float(x) for x in sky.longitudes["moon"]], rules.dasha_year_days)
+    found = None
+    if known_time:
+        signs = {p: [zodiac.sign(float(x)) for x in sky.longitudes[p]] for p in SEVEN}
+        found = yogas([Signs(r["sign"], {p: signs[p][i] for p in SEVEN}) for i, r in enumerate(rising)])
     return Chart(
         engine_version=ENGINE_VERSION,
         ephemeris_version=EPHEMERIS_VERSION,
@@ -157,5 +163,6 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
         ascendant=ascendant,
         planets=planets,
         dasha=dasha,
+        yogas=found,
         warnings=moment.warnings,
     )
