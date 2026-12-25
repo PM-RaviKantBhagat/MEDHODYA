@@ -22,8 +22,8 @@ export function DashaPeriods({ chart, timezone }: { chart: Chart; timezone: stri
         {periods.map((period) => {
           const current = running(period);
           const line = (
-            <span className="inline-flex flex-wrap items-baseline gap-x-3">
-              <span className="font-semibold">
+            <>
+              <span className="mr-3 font-semibold">
                 {t(`planets.${period.lord}`)} <span className="sr-only">{levels[level]}</span>
               </span>
               <span>
@@ -31,8 +31,8 @@ export function DashaPeriods({ chart, timezone }: { chart: Chart; timezone: stri
                   ? t("dasha.atBirth", { end: date(period.end) })
                   : t("dasha.dates", { start: date(period.start), end: date(period.end) })}
               </span>
-              {current && <span className="font-semibold text-rani-deep">{t("dasha.now")}</span>}
-            </span>
+              {current && <span className="ml-3 inline-block font-semibold text-rani-deep">{t("dasha.now")}</span>}
+            </>
           );
           return (
             <li key={period.start} className={level === 0 ? "border-b border-line" : undefined}>
