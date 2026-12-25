@@ -9,6 +9,7 @@ import { Wheel, type Picked } from "@/components/sky/wheel";
 import { PLANETS, type Chart, type Division, type Position } from "@/lib/api";
 import { phaseAt } from "@/lib/sky";
 import type { useAction } from "@/lib/use-action";
+import { AshtakavargaTable } from "./ashtakavarga";
 import { DashaPeriods } from "./dasha";
 import { ResultExplainer } from "@/components/explanation/result-explainer";
 import { Drawing, type Style } from "./drawing";
@@ -265,6 +266,8 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
         <DashaPeriods chart={chart} timezone={birth.timezone} />
 
         <YogaList chart={chart} />
+
+        <AshtakavargaTable chart={chart} />
 
         <ResultExplainer topic="kundli" />
 

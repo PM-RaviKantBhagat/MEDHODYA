@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from importlib.metadata import version
 
 from medhodya_engine import zodiac
+from medhodya_engine.ashtakavarga import Ashtakavarga, ashtakavarga
 from medhodya_engine.astronomy import EPHEMERIS_VERSION, PLANETS, Array, observe
 from medhodya_engine.birth import BirthInput, resolve
 from medhodya_engine.career import Career, career
@@ -59,6 +60,7 @@ class Chart:
     dasha: Dasha | None  # None when the birth time does not settle it
     yogas: Yogas | None  # None when the birth time is unknown
     career: Career | None  # None when the birth time is unknown
+    ashtakavarga: Ashtakavarga | None  # None when the birth time is unknown
     warnings: tuple[str, ...]
 
     def houses(self) -> dict[int, int]:
@@ -145,12 +147,13 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
     dasha = None
     if known_time and rules.dasha_year_days is not None:
         dasha = vimshottari(moments, [float(x) for x in sky.longitudes["moon"]], rules.dasha_year_days)
-    found = work = None
+    found = work = points = None
     if known_time:
         signs = {p: [zodiac.sign(float(x)) for x in sky.longitudes[p]] for p in SEVEN}
         d9 = {p: [zodiac.navamsa_sign(float(x)) for x in sky.longitudes[p]] for p in SEVEN}
         span = [Signs(r["sign"], {p: signs[p][i] for p in SEVEN}) for i, r in enumerate(rising)]
         found = yogas(span)
+        points = ashtakavarga(span)
         work = career([(s, {p: d9[p][i] for p in SEVEN}) for i, s in enumerate(span)])
     return Chart(
         engine_version=ENGINE_VERSION,
@@ -170,5 +173,6 @@ def calculate(birth: BirthInput, conventions: Conventions | None = None) -> Char
         dasha=dasha,
         yogas=found,
         career=work,
+        ashtakavarga=points,
         warnings=moment.warnings,
     )
