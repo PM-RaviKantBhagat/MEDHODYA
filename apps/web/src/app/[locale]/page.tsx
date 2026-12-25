@@ -14,9 +14,8 @@ const HOUSES = [
   { feature: "marriage", place: "left-1/4 top-1/2" },
 ] as const;
 
-const NOW = (["kundli", "marriage", "panchang", "account", "language", "export", "delete"] as const).filter(
-  (key) => !TEST_SITE || (key !== "account" && key !== "export" && key !== "delete"),
-);
+const NOW = ["kundli", "marriage", "panchang", "muhurat", "account", "language", "export", "delete"] as const;
+const NEEDS_ACCOUNT: readonly string[] = ["account", "export", "delete"];
 
 export default function Home({ params }: PageProps<"/[locale]">) {
   setRequestLocale(use(params).locale as Locale);
@@ -79,7 +78,7 @@ export default function Home({ params }: PageProps<"/[locale]">) {
         <section>
           <h2>{t("home.nowTitle")}</h2>
           <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 marker:text-haldi">
-            {NOW.map((key) => (
+            {NOW.filter((key) => !TEST_SITE || !NEEDS_ACCOUNT.includes(key)).map((key) => (
               <li key={key}>{t(`home.now.${key}`)}</li>
             ))}
           </ul>

@@ -38,6 +38,44 @@ Built in [`panchang.py`](../packages/engine/medhodya_engine/panchang.py). "Sewel
 2. **Unequal days.** The 1899 hours are for a day of twelve hours. We divide the actual daylight, as Parashara does for Gulika.
 3. **Dropped months** (1963, 1982-83, 2123-24): regions name them differently.
 
+## Muhurat
+
+Built in [`muhurat.py`](../packages/engine/medhodya_engine/muhurat.py) as `muhurat-2026.1`. A time is shown only when every rule in this table holds. Verses are of Muhurta Chintamani, read from the page images of the editions named under "Marriage matching"; pages are Mahidhar's (1905) unless marked.
+
+| Rule | Source passages |
+|---|---|
+| Classes of Nakshatra: fixed, moving, fierce, quick, gentle | 2.2 to 2.8, p. 43 |
+| For every occasion: no Vyatipata or Vaidhriti Yoga, no Bhadra (Vishti Karana), no new moon, no dropped or repeated Tithi, no Adhika or Kshaya month, not the first 3 ghatis of Vishkambha and Vajra | 1.34, pp. 29 and 30 |
+| Not the first half of Parigha, nor the first 5 ghatis of Shula, 6 of Ganda and Atiganda, 9 of Vyaghata | 1.35, p. 30 |
+| Tithis 4, 6, 8, 9, 12, 14: not the first 8, 9, 14, 25, 10, 5 ghatis | 1.36, p. 30 |
+| Sixteenths of the daylight to avoid on each weekday; no fault at night | 1.37 to 1.39, pp. 30 to 32 |
+| Not while Jupiter or Venus is set, young or old: marriage, first haircut, moving into a new house | 1.47, p. 35; 5.26 to 5.28, p. 84 |
+| Old before setting: Venus 15 days in the east, 5 in the west. Young after rising: 3 in the east, 10 in the west. Jupiter 15 each | 5.27, p. 84 |
+| Set: Jupiter within 11 degrees of rising or setting time from the Sun; Venus 8 at its near meeting, 10 at its far one | Surya Siddhanta, tr. Burgess, 9.6 to 9.8 |
+| Naming | 5.11, p. 80 |
+| First solid food | 5.17, p. 81 |
+| First haircut | 5.29, p. 85 |
+| First letters; starting studies | 5.37 and 5.38, p. 87 |
+| Opening a shop | 2.17, pp. 46 and 47 |
+| Marriage: the Sun's signs; Nakshatras, Tithis and weekdays; the star that spoils each star | 6.13, p. 98; 6.53, p. 113; 6.54, p. 114 |
+| Moving into a new house: months and Nakshatras; the dark half to its tenth; Tithis and weekdays | 13.1 with Vasishtha, Piyushadhara pp. 447 and 448; 13.4, p. 452 |
+
+**Printing we did not follow:** Mahidhar's Hindi leaves out sixteenth 14 on Friday and 12 on Saturday, and Tithis 8 and 12 for the first haircut. His verses have them, and the first two also follow from 1.37.
+
+**Not checked, and said so on the page:** the rising sign, birth stars, birth month and birth Tithi, the parents' Shraddha day, Mahapata, eclipses, the finer faults of the marriage chapter (Latta, Jamitra and others), Anadhyaya, and Nakshatras by the direction of the door.
+
+**For the reviewer to settle**
+
+1. **Marriage in Vrishchika.** 6.13 allows the Sun in Vrishchika, but 5.26 rules out the southward half of the year for marriage. We follow 6.13, which is about marriage alone.
+2. **Venus and Jupiter.** These limits keep Venus set for longer than some printed Panchangs do. The verse on youth and old age also records shorter periods of 10, 7 or 3 days. We use the first.
+3. **Which occasions wait for Venus and Jupiter.** 1.47 does not name shops, first letters or studies. Those days carry a warning instead. Naming and first food are exempt at their own time.
+4. **Jupiter in Simha or Makara, or with the Sun** (1.48 to 1.52): the verses limit this by region, so the day carries a warning.
+5. **Vedha.** Any planet but the Moon anywhere in the paired Nakshatra spoils the time. The verse also allows counting by Pada, which would open more times.
+6. **Months.** Counted to the full moon (Purnimanta), as the commentary on 13.1 does.
+7. **Our own choices, without a passage.** Everything but marriage is kept to daylight. Times shorter than one ghati are left out. Tithis and Yogas are divided into 60 equal ghatis.
+8. **Tithis 6, 8 and 12** are used after their first ghatis, which 1.36 allows only when needed.
+9. **Rahu Kaal** is not in this book and is not cut out. Holashtaka (1.40) is kept only in some regions and is not marked.
+
 ## Marriage matching (Ashtakoota)
 
 Built in [`matching.py`](../packages/engine/medhodya_engine/matching.py) as `ashtakoota-2026.1`. All tables were read from the page images, not from the computer's text.
