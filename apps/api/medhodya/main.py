@@ -1,0 +1,42 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from medhodya import db, errors, logs
+from medhodya.config import get_settings
+from medhodya.routes import health, me
+from medhodya.version import VERSION
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    logs.configure()
+    db.pool().open(wait=False)  # the API starts, and reports "degraded", even if the database is down
+    yield
+    db.pool().close()
+
+
+def create_app() -> FastAPI:
+    # Interactive docs are off: the contract is docs/openapi.json.
+    app = FastAPI(
+        title="MEDHODYA API",
+        version=VERSION,
+        lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+    )
+    for router in (health.router, me.router):
+        app.include_router(router, prefix="/api/v1")
+    errors.install(app)
+    logs.install(app)
+    app.add_middleware(  # outermost, so error responses are readable by the web app too
+        CORSMiddleware,
+        allow_origins=get_settings().allowed_origins,
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
+        allow_headers=["Authorization", "Content-Type"],
+        expose_headers=["X-Request-ID"],
+    )
+    return app

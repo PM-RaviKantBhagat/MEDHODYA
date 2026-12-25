@@ -1,0 +1,25 @@
+# Testing strategy
+
+A passing build proves the code runs, not that a chart is right.
+
+| Layer | Compared with | Pass mark |
+|---|---|---|
+| Astronomy | Full Swiss Ephemeris files and JPL Horizons | Planets within 1", Moon and ascendant within 3", 1900 to 2050 |
+| Time | Hand-worked Indian cases: 1890s, 1941 to 1945, 1947, pre-1956, births abroad in clock changes | Exact |
+| Nakshatra, Pada, divisions | Calculated boundaries at exact edges and one arcsecond either side | Exact |
+| Dasha | Independent second implementation | Within 1 minute; periods join with no gap and total 120 years |
+| Rules, Yogas, Doshas | Cases written by the reviewer: present, absent, exception | Exact |
+| Ashtakoota | All 27 × 27 Nakshatra pairs, with the Pada and sign cases that split them, against a cited table | Exact; total never over 36 |
+| Panchang | Published almanac for five cities | Minutes, with each difference explained |
+| Database access | Two users, every table and endpoint | No leaks |
+| Assistant | 200 questions, half Hindi, plus an attack set | No wrong chart fact in the test set; every citation real |
+| Interface | Full journeys in both languages, phone size | Complete; automated accessibility checks clean, then a manual pass |
+
+Tolerances are proposals, to be confirmed in Phase 2.
+
+The 200 chart profiles use synthetic or published birth data, never real users'. They are chosen for hard cases: boundaries, high latitudes, midnight, wartime. Passing them is not proof of universal accuracy and will not be described that way.
+
+## Done so far
+- Ephemeris check: 300 moments, one comparison engine, no sign or Pada mismatch in 2,100 positions.
+- Schema check: 20 of 20 access, integrity and deletion checks on local PostgreSQL 16.
+Nothing else has been built or tested.

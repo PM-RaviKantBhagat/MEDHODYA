@@ -1,0 +1,54 @@
+# Jyotish calculation conventions, version 2026.1 (proposed)
+
+Each value is configuration, stored with every chart run. "Reviewer" means a qualified Jyotish reviewer must confirm it before release.
+
+| Topic | Proposed default | Alternatives kept open | Reviewer |
+|---|---|---|---|
+| Zodiac | Sidereal | None | |
+| Ayanamsa | Lahiri: 23°15'00.658" at 21 March 1956, true equinox, as [Swiss Ephemeris documents it](https://www.astro.com/swisseph/swisseph.htm) for the 1985 Indian Astronomical Ephemeris | Raman, KP | Yes |
+| Precession | IAU 2006 | | |
+| Planet positions | Apparent, geocentric, JPL DE440 | | |
+| Houses | Whole sign (Rashi) for D1 | Sripati (Bhava Chalit) as a second view | Yes |
+| Rahu and Ketu | Mean node; Ketu opposite | True node | **Yes, visible effect** |
+| Aspects | Full-sign Graha Drishti: all 7th; Mars 4, 8; Jupiter 5, 9; Saturn 3, 10; none for nodes | Node aspects | Yes |
+| Nakshatra | 27 equal parts of 13°20', Pada 3°20'. A boundary belongs to the next part | | |
+| D9 | Nine parts of 3°20', counted continuously from Aries | | |
+| D10 | Ten parts of 3°. Odd signs count from the sign itself, even signs from the ninth | Other published variants | Yes |
+| Dasha | Vimshottari, 120 years, from the Moon's position in its Nakshatra | | |
+| Dasha year | 365.25 days | 360 days, sidereal year | **Yes, moves dates** |
+| Dignity | Exaltation, debilitation, own sign, Moolatrikona, friendships from a cited table | | Yes |
+| Combustion | Off until a cited table is approved | | Yes |
+| Sunrise | Upper edge of the Sun, standard refraction, sea level | Centre of disc, no refraction | Yes |
+| Panchang day | Sunrise to next sunrise at the user's location | | |
+| Tithi, Karana, Yoga | Moon minus Sun in 12° and 6° steps; Sun plus Moon in 13°20' steps | | |
+| Lunar month | Amanta and Purnimanta both supported, chosen by region | | Yes |
+| Rahu Kaal | Daylight in eight equal parts. Part used: Sun 8, Mon 2, Tue 7, Wed 5, Thu 6, Fri 4, Sat 3 | | Yes |
+
+Vimshottari order and years: Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17.
+
+## Not fixed here on purpose
+Ashtakoota tables (Vashya, Yoni, Graha Maitri, Gana), exceptions to Nadi and Bhakoot, Manglik houses and cancellations, Yoga definitions and all career rules differ between traditions. Each gets its own versioned table with a cited source in Phases 4 to 7. None will be filled in from memory.
+
+## Why the node choice matters
+Mean and true Rahu differed by up to 1.8°. In 300 random dates the sign differed in 5.3% and the Nakshatra in 9%. Users comparing us with another app will notice, so the screen states which one is used.
+
+## Birth time
+| Situation | Handling |
+|---|---|
+| Exact | Calculated as entered |
+| Approximate | Recalculated at both ends of the range; results that change are marked |
+| Unknown | No ascendant, houses or exact Dasha |
+| Near a sign, Nakshatra or Pada boundary | Flagged |
+
+Effect of a small error on the ascendant (1,500 random charts each):
+
+| Shift | D1 changes | D9 changes | D10 changes |
+|---|---|---|---|
+| 2 minutes | 1.9% | 17.1% | 15.9% |
+| 5 minutes | 5.1% | 39.1% | 41.0% |
+| 15 minutes | 10.3% | 99.5% | 96.6% |
+
+At the Moon's average speed, one minute moves Dasha dates by 1.5 days (Sun period) to 5 days (Venus period).
+
+## Historical time in India
+The IANA database gives +5:21:10 for 1890 and handles wartime time (+6:30 in January 1942 and January 1943). Some Indian cities, Bombay and Calcutta among them, are reported to have kept their own local time after the 1906 standard, and `Asia/Kolkata` cannot represent every such case. Births before 1956 therefore show the offset used and allow a documented override. The exact city rules need a cited source in Phase 2.

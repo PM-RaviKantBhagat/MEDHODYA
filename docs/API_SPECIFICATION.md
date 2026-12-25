@@ -1,0 +1,52 @@
+# API specification
+
+Base path `/api/v1`. JSON, UTF-8. The machine-readable OpenAPI file is generated from code in Phase 1; this page is the contract it must meet.
+
+| Method and path | Access | Phase | Notes |
+|---|---|---|---|
+| GET `/health` | Public | 1 | Version, database reachable |
+| GET, PATCH `/me`; DELETE `/me` | User | 1 | DELETE needs a recent sign-in |
+| GET `/me/export` | User | 1 | All own data as JSON |
+| GET, POST `/me/consents` | User | 1 | Append-only |
+| GET `/places?q=&lang=` | Public, limited | 2 | Birthplace search |
+| POST, GET `/profiles`; GET, PATCH, DELETE `/profiles/{id}` | User | 2 | |
+| POST `/charts/calculate` | User or guest | 2 | Guest: inline birth data, nothing saved |
+| GET `/charts/{id}` | User | 3 | |
+| GET `/charts/{id}/divisional?division=9` | User | 3 | |
+| GET `/charts/{id}/dashas?level=&parent=` | User | 4 | Deeper levels on request |
+| GET `/charts/{id}/yogas`, `/charts/{id}/doshas` | User | 4 | |
+| POST `/compatibility`; GET `/compatibility/{id}` | User | 5 | |
+| POST `/career-analysis`; GET `/career-analysis/{id}` | User | 6 | |
+| GET `/panchang?date=&lat=&lon=&tz=&tradition=` | Public, limited | 7 | |
+| POST `/muhurats` | Public, limited | 7 | Date range up to 90 days |
+| GET `/knowledge/search`, `/knowledge/sources/{id}`, `/knowledge/passages/{id}` | Public, limited | 8 | Cleared and approved only |
+| POST `/admin/knowledge/ingestion`; POST `/admin/rules/{id}/review` | Staff role | 8 | Audited |
+| POST, GET `/assistant/conversations`; GET, PATCH, DELETE `/assistant/conversations/{id}` | User | 9 | PATCH switches mode or profile |
+| POST `/assistant/conversations/{id}/messages` | User | 9 | Server-sent events |
+
+`/me`, `/me/export`, `/places`, `/doshas` and rule review are additions to the founder's list.
+
+## Conventions
+- **Errors:** `{"error": {"code": "birth_time_required", "message_key": "...", "details": {}}, "request_id": "..."}`. The web app translates `message_key`; the API sends no user-facing prose.
+- **Another user's record returns 404**, not 403, so ids cannot be probed.
+- **Lists** use cursors: `?limit=&cursor=`.
+- **Repeats:** POST accepts `Idempotency-Key`. Recalculating identical input returns the existing chart run.
+- **Limits:** 429 with `Retry-After`.
+
+## Example: calculate
+```json
+POST /api/v1/charts/calculate
+{"birth_profile_id": "uuid", "divisions": [1, 9, 10]}
+```
+```json
+{"chart_run_id": "uuid",
+ "conventions": {"version": "2026.1", "ayanamsa": "lahiri", "house_system": "whole_sign", "node_type": "mean"},
+ "versions": {"engine": "...", "ephemeris": "DE440", "tzdb": "..."},
+ "time": {"accuracy": "approximate", "uncertainty_minutes": 10, "utc_offset": "+05:30"},
+ "planets": [{"planet": "moon", "sign": 4, "degree": 12.3456, "nakshatra": 8, "pada": 3, "retrograde": false, "near_boundary": false}],
+ "warnings": [{"code": "ascendant_may_change", "affects": ["d9.ascendant", "d10.ascendant"]}]}
+```
+Values are illustrative, not a real chart.
+
+## Example: assistant stream
+Events in order: `status`, `sources`, `delta` (repeated), `final` or `error`. Chart facts are checked before `final`; if a check fails, the client replaces the streamed text with the corrected answer.
