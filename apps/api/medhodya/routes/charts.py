@@ -31,7 +31,7 @@ class Birth(BaseModel):
     timezone: Annotated[str, Field(max_length=64)]
 
 
-def _utc(value: datetime) -> datetime:
+def utc(value: datetime) -> datetime:
     return value.replace(microsecond=0, tzinfo=UTC)
 
 
@@ -55,8 +55,8 @@ class Position(BaseModel):
 class Period(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     lord: str
-    start: Annotated[datetime, AfterValidator(_utc)]
-    end: Annotated[datetime, AfterValidator(_utc)]
+    start: Annotated[datetime, AfterValidator(utc)]
+    end: Annotated[datetime, AfterValidator(utc)]
     periods: list["Period"]
 
 
@@ -79,7 +79,7 @@ class Chart(BaseModel):
     ayanamsa_degrees: float
     house_system: str
     node_type: str
-    utc: Annotated[datetime, AfterValidator(_utc)]
+    utc: Annotated[datetime, AfterValidator(utc)]
     utc_offset_seconds: int
     has_birth_time: bool
     ascendant: Position | None

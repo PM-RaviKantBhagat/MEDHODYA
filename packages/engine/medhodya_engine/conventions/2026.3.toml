@@ -1,0 +1,27 @@
+# Calculation conventions. Never edit a released file: copy it to a new version number instead.
+# Reasons and open review points: docs/JYOTISH_CALCULATION_CONVENTIONS.md
+version = "2026.3"
+status = "proposed" # not yet confirmed by a qualified Jyotish reviewer
+
+[ayanamsa]
+name = "lahiri"
+anchor_date_tt = 2435553.5           # 21 March 1956
+anchor_degrees = 23.245524743        # 23 deg 15' 00.658" on the true equinox, less nutation of 16.77"
+
+[nodes]
+type = "mean" # or "true"
+
+[houses]
+system = "whole_sign"
+
+[boundaries]
+# A position this close to a sign, Nakshatra or Pada edge is flagged: other software may differ there.
+flag_within_arcseconds = 60
+
+[dasha]
+# Order, years and starting Nakshatra: docs/RULE_SOURCES.md, "Vimshottari Dasha". Three sources agree.
+year_days = 365.25 # no source held states the length of a Dasha year; other programs use 365.2564 or 360
+
+[sunrise]
+# Upper edge of the Sun or Moon on a sea-level horizon. 34' is the usual allowance for bent light.
+refraction_arcminutes = 34
