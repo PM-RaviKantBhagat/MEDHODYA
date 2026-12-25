@@ -7,7 +7,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 
 from medhodya import db, errors, logs
 from medhodya.config import get_settings
-from medhodya.routes import charts, health, matching, me, muhurat, panchang, places
+from medhodya.routes import career, charts, health, matching, me, muhurat, panchang, places
 from medhodya.version import VERSION
 
 
@@ -37,6 +37,7 @@ def create_app() -> FastAPI:
         me.router,
         places.router,
         charts.router,
+        career.router,
         panchang.router,
         matching.router,
         muhurat.router,
@@ -47,7 +48,7 @@ def create_app() -> FastAPI:
     errors.install(app)
     logs.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=2000)  # a chart holds hundreds of Dasha periods
-    app.add_middleware(  # outermost, so error responses are readable by the web app too
+    app.add_middleware(
         CORSMiddleware,
         allow_origins=get_settings().allowed_origins,
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
