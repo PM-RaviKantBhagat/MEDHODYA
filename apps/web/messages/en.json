@@ -1104,5 +1104,26 @@
     "review": "A Jyotish reviewer has not confirmed this yet. It is a table from a book, not a prediction.",
     "unsettled": "Ashtakavarga needs a birth time, so nothing is shown.",
     "totals": "The total adds the seven planets. By the translator's notes, over 30 is good for planets passing through, 25 to 30 is neither good nor bad, and under 25 is poor."
+  },
+  "shadbala": {
+    "title": "Shadbala",
+    "intro": "Six kinds of strength for each planet, by Brihat Parashara Hora Shastra. Sixty points make one Rupa. A planet whose total reaches the number needed is counted as strong.",
+    "planet": "Planet",
+    "place": "Place",
+    "direction": "Direction",
+    "time": "Time",
+    "course": "Half-year (Ayana)",
+    "motion": "Motion",
+    "natural": "Natural",
+    "aspect": "Aspects",
+    "total": "Total",
+    "needed": "Needed",
+    "strong": "Strong",
+    "yes": "Yes",
+    "no": "No",
+    "rough": "These numbers are for the time you entered. Another time within your range gives different ones.",
+    "source": "Brihat Parashara Hora Shastra, later part, chapter 2, verses 3 to 43. Ayana is counted with motion there, so the columns are seven. Editions differ on some steps, so other programs can show other totals.",
+    "review": "A Jyotish reviewer has not confirmed this yet. It is a measure from a book, not a prediction.",
+    "unsettled": "Shadbala needs a birth time, and a place where the Sun rises and sets that day, so nothing is shown."
   }
 }

@@ -48,7 +48,7 @@ export function AshtakavargaTable({ chart }: { chart: Chart }) {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm text-soft">{t("source")}</p>
+          <p className="mt-4 max-w-[70ch] text-sm text-soft">{t("source")}</p>
           <p className="mt-1 text-sm text-soft">{t("review")}</p>
         </>
       ) : (
