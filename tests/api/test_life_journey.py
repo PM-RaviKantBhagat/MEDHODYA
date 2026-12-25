@@ -36,6 +36,16 @@ def test_career_without_a_birth_time_has_no_dates(client):
     report = client.post("/api/v1/career-analysis", json=UNKNOWN)
     assert report.status_code == 200
     assert report.json()["forecasts"] == []
+    assert report.json()["work"] is None
+
+
+def test_career_gives_the_book_rule(client):
+    report = client.post("/api/v1/career-analysis", json=BIRTH).json()
+    assert [(x["kind"], x["counted_from"], x["planet"]) for x in report["work"]["sources"]] == [
+        ("tenth", "lagna", "mars")
+    ]
+    assert [f["years"] for f in report["forecasts"]] == [5, 10]
+    assert {p["level"] for p in report["forecasts"][1]["periods"]} == {"Mahadasha", "Antardasha"}
 
 
 @pytest.mark.parametrize("word", ["httpx", "requests", "urllib"])

@@ -37,10 +37,10 @@ for (const lang of ["hi", "en"] as const) {
     await expect(page.getByText(t.reports.needsTime)).toBeVisible();
   });
 
-  test(`${lang}: Career shows positions and periods, and no reading yet`, async ({ page }) => {
+  test(`${lang}: Career shows positions and periods, and what the book says`, async ({ page }) => {
     const reply = page.waitForResponse(/career-analysis/);
     await enter(page, "career", t.reports.career.submit);
-    const { chart } = await (await reply).json();
+    const { chart, work } = await (await reply).json();
     await expect(page.getByRole("heading", { level: 1, name: t.features.career.name })).toBeFocused();
     await expect(page.locator("table tbody tr")).toHaveCount(9);
     const signs = t.kundli.signs;
@@ -51,6 +51,10 @@ for (const lang of ["hi", "en"] as const) {
     }
     expect(signs[chart.planets.sun.sign - 1]).toBe(signs[1]); // 17 May: the Sun is in Taurus
     await expect(page.getByText(t.reports.career.note)).toBeVisible();
+    const { book } = t.reports.career;
+    expect(work.sources.map((x: { kind: string; planet: string }) => [x.kind, x.planet])).toEqual([["tenth", "mars"]]);
+    await expect(page.getByText(book.bookSays.replace("{says}", book.person.mars))).toBeVisible();
+    await expect(page.getByText(book.review)).toBeVisible();
     await accessible(page);
     await page.getByRole("button", { name: t.reports.change }).click();
     await expect(page.getByLabel(t.kundli.year, { exact: true })).toHaveValue("1990");

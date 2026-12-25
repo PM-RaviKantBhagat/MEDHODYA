@@ -159,8 +159,21 @@ async function send(method: string, path: string, body?: unknown, token?: string
 export type LifeJourney = {
   timelines: { years: number; direction: "past" | "future"; periods: ReportPeriod[] }[];
 };
-export type ReportPeriod = { level: "Mahadasha" | "Antardasha" | "Pratyantardasha"; lord: Planet; start: string; end: string };
-export type Career = { chart: Chart; forecasts: { years: number; periods: ReportPeriod[] }[] };
+export type ReportPeriod = { level: "Mahadasha" | "Antardasha"; lord: Planet; start: string; end: string };
+type Seven = Exclude<Planet, "rahu" | "ketu">;
+export type WorkSource = {
+  kind: "tenth" | "navamsa";
+  counted_from: "lagna" | "moon" | "sun";
+  planet: Seven;
+  standing: "own" | "friend" | "enemy" | "neutral";
+  sun_exalted: boolean;
+  certain: boolean;
+};
+export type Career = {
+  chart: Chart;
+  work: { rules_version: string; sources: WorkSource[]; many_ways: boolean } | null;
+  forecasts: { years: number; periods: ReportPeriod[] }[];
+};
 
 export const api = {
   // These work without an account, and never say who is asking.

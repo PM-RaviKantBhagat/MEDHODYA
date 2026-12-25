@@ -605,64 +605,36 @@
             "type": "integer",
             "title": "Years"
           },
-          "starts_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Starts At"
-          },
-          "ends_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Ends At"
-          },
           "periods": {
             "items": {
               "$ref": "#/components/schemas/ForecastPeriod"
             },
             "type": "array",
             "title": "Periods"
-          },
-          "status": {
-            "type": "string",
-            "title": "Status"
-          },
-          "explanation": {
-            "type": "string",
-            "title": "Explanation"
           }
         },
         "type": "object",
         "required": [
           "years",
-          "starts_at",
-          "ends_at",
-          "periods",
-          "status",
-          "explanation"
+          "periods"
         ],
-        "title": "CareerHorizon"
+        "title": "CareerHorizon",
+        "description": "Calculated dates only. They say nothing about what will happen."
       },
       "CareerReport": {
         "properties": {
-          "report_version": {
-            "type": "string",
-            "title": "Report Version"
-          },
-          "generated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Generated At"
-          },
           "chart": {
             "$ref": "#/components/schemas/Chart"
           },
-          "chart_observations": {
-            "items": {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            "type": "array",
-            "title": "Chart Observations"
+          "work": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Work"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "forecasts": {
             "items": {
@@ -670,37 +642,15 @@
             },
             "type": "array",
             "title": "Forecasts"
-          },
-          "interpretation_status": {
-            "type": "string",
-            "title": "Interpretation Status"
-          },
-          "interpretation_message": {
-            "type": "string",
-            "title": "Interpretation Message"
-          },
-          "limitations": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Limitations"
           }
         },
-        "additionalProperties": false,
         "type": "object",
         "required": [
-          "report_version",
-          "generated_at",
           "chart",
-          "chart_observations",
-          "forecasts",
-          "interpretation_status",
-          "interpretation_message",
-          "limitations"
+          "work",
+          "forecasts"
         ],
-        "title": "CareerReport",
-        "description": "A chart-grounded career report. No unreviewed Jyotish interpretation is generated."
+        "title": "CareerReport"
       },
       "CategoryStatus": {
         "properties": {
@@ -1132,10 +1082,6 @@
             "type": "string",
             "format": "date-time",
             "title": "End"
-          },
-          "explanation": {
-            "type": "string",
-            "title": "Explanation"
           }
         },
         "type": "object",
@@ -1143,8 +1089,7 @@
           "level",
           "lord",
           "start",
-          "end",
-          "explanation"
+          "end"
         ],
         "title": "ForecastPeriod"
       },
@@ -2223,6 +2168,71 @@
           "end"
         ],
         "title": "Window"
+      },
+      "Work": {
+        "properties": {
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/WorkSource"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "many_ways": {
+            "type": "boolean",
+            "title": "Many Ways"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rules_version",
+          "sources",
+          "many_ways"
+        ],
+        "title": "Work"
+      },
+      "WorkSource": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "counted_from": {
+            "type": "string",
+            "title": "Counted From"
+          },
+          "planet": {
+            "type": "string",
+            "title": "Planet"
+          },
+          "standing": {
+            "type": "string",
+            "title": "Standing"
+          },
+          "sun_exalted": {
+            "type": "boolean",
+            "title": "Sun Exalted"
+          },
+          "certain": {
+            "type": "boolean",
+            "title": "Certain"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "counted_from",
+          "planet",
+          "standing",
+          "sun_exalted",
+          "certain"
+        ],
+        "title": "WorkSource",
+        "description": "A planet the rule points to. certain is false when a rough birth time leaves it open."
       },
       "Yoga": {
         "properties": {

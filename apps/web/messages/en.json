@@ -1,10 +1,10 @@
 {
-  "brand": "MEDHODYA",
   "meta": {
     "title": "MEDHODYA: Vedic Jyotish in Hindi and English",
     "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features."
   },
   "testSite": "Private test version. Accounts are switched off. Birth details are processed on servers run by Vercel, our hosting company, and are not saved.",
+  "brand": "MEDHODYA",
   "nav": {
     "skip": "Skip to content",
     "menu": "Menu",
@@ -1041,7 +1041,7 @@
       "privacy": "Your birth details are used once for this calculation. They are not saved or sent to another service."
     },
     "career": {
-      "intro": "See the positions and planetary periods that Jyotish looks at for work.",
+      "intro": "See what an old book says about your chart and work, with its source.",
       "submit": "Show my career chart",
       "positions": "Positions",
       "d1": "Birth chart (D1)",
@@ -1050,7 +1050,49 @@
       "planet": "Planet",
       "unsettled": "Not settled",
       "periods": "The next {years} years",
-      "note": "These are calculated positions and dates. What a planet's place says about work is not shown yet: each rule needs a checked source first."
+      "note": "These are calculated positions and dates. The dates do not say what will happen.",
+      "book": {
+        "title": "What the book says about work",
+        "intro": "Brihat Jataka, chapter 10, first looks for a planet in the 10th sign from the Lagna or the Moon. Only if there is none does it turn to the Navamsas of the lords of the 10th.",
+        "from": {
+          "lagna": "the Lagna",
+          "moon": "the Moon",
+          "sun": "the Sun"
+        },
+        "tenth": "In the 10th from {from}",
+        "navamsa": "Lord of the Navamsa where the lord of the 10th from {from} stands",
+        "bookSays": "The book says: {says}",
+        "maybe": "Only for part of the time range you gave",
+        "person": {
+          "sun": "wealth comes through the father.",
+          "moon": "wealth comes through the mother.",
+          "mars": "wealth comes from an enemy.",
+          "mercury": "wealth comes through a friend.",
+          "jupiter": "wealth comes through a brother.",
+          "venus": "wealth comes through the wife, or women.",
+          "saturn": "wealth comes through a servant."
+        },
+        "trade": {
+          "sun": "perfumes, gold, wool, medicine and the like.",
+          "moon": "farming, things from water such as pearls, or support from women.",
+          "mars": "metals and minerals, fire, weapons, and acts of courage.",
+          "mercury": "writing, accounts, poetry and crafts.",
+          "jupiter": "priests, the learned and the gods, mines, and good deeds.",
+          "venus": "gems, silver, cows and buffaloes.",
+          "saturn": "hard labour, work that causes hurt, carrying loads, and humble crafts."
+        },
+        "standing": {
+          "friend": "It stands in a friend's sign: the wealth comes through a friend.",
+          "enemy": "It stands in an enemy's sign: the wealth comes through an enemy.",
+          "own": "It stands in its own sign: the wealth comes through one's own house."
+        },
+        "sunExalted": "The Sun is in its exaltation sign: if it is also strong, the wealth comes by one's own power.",
+        "manyWays": "Mercury, Jupiter and Venus are all in the 11th, the Lagna or the 2nd: if they are strong, the book says wealth comes in many ways.",
+        "source": "Brihat Jataka 10.1 to 10.4, translated by N. Chidambaram Iyer, pp. 110 to 112",
+        "care": "The book is about 1,500 years old and speaks of the work of its time. Do not choose or leave a job because of this page.",
+        "review": "A Jyotish reviewer has not confirmed these rules yet. Planet strength is not weighed.",
+        "unsettled": "This rule needs a birth time, so nothing is shown."
+      }
     }
   }
 }

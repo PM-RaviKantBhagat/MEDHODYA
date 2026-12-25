@@ -29,7 +29,7 @@ const copy: Record<Topic, { title: string; intro: string; sections: [string, str
       ["Vimshottari Dasha: timing periods", "Dasha is a traditional planetary-period system calculated from the Moon's Nakshatra. Mahadasha and Antardasha identify larger and smaller periods. Dates are calculated astronomical/astrological outputs; saying what a period means for someone's career requires a separate, cited and reviewed rule."],
       ["What a useful conclusion looks like", "A careful report explains the factors that support an interpretation, the factors that complicate it, the time window being discussed and the uncertainty. It should never promise a job, promotion, salary, business success or exact event date, and it should never choose a career for you."]
     ],
-    note: "This is a traditional Jyotish framework, not a scientifically validated way to predict employment outcomes. Personalized career interpretations remain unavailable until the relevant classical passages are documented and approved by a Jyotish reviewer."
+    note: "This is a traditional Jyotish framework, not a scientifically validated way to predict employment outcomes. This page quotes one book chapter, with its source. A Jyotish reviewer has not approved it yet, and nothing here is a personal prediction."
   },
   marriage: {
     title: "Understand the compatibility result",
@@ -146,7 +146,7 @@ export function ResultExplainer({ topic }: { topic: Topic }) {
         <h3 className="font-bold">{hi ? "ज़रूरी बात" : "Important context"}</h3>
         <p className="mt-2 text-sm leading-relaxed text-soft">{hi ? ({
           kundli: "यहाँ दिखाई गई स्थितियाँ चुनी गई गणना पद्धति के अनुसार हैं। पारंपरिक अर्थ अलग-अलग ज्योतिष परंपराओं में बदल सकते हैं और वैज्ञानिक रूप से सिद्ध भविष्यवाणियाँ नहीं हैं। स्रोत-आधारित व्याख्या में ग्रंथ और समीक्षा की स्थिति बताई जाएगी।",
-          career: "यह पराशरी ज्योतिष की पारंपरिक पद्धति है, रोजगार के परिणामों की वैज्ञानिक रूप से प्रमाणित भविष्यवाणी नहीं। व्यक्तिगत करियर व्याख्या तब तक उपलब्ध नहीं होगी जब तक संबंधित शास्त्रीय अंश दर्ज और ज्योतिष विशेषज्ञ द्वारा स्वीकृत न हों।",
+          career: "यह पराशरी ज्योतिष की पारंपरिक पद्धति है, रोजगार के परिणामों की वैज्ञानिक रूप से प्रमाणित भविष्यवाणी नहीं। यह पेज एक ग्रंथ का एक अध्याय, उसके स्रोत के साथ बताता है। किसी ज्योतिष विशेषज्ञ ने इसकी पुष्टि अभी नहीं की है, और यहाँ कोई निजी भविष्यवाणी नहीं है।",
           marriage: "यह पारंपरिक मिलान पद्धति है, वैज्ञानिक रूप से प्रमाणित रिश्ते की जाँच नहीं। इसे बातचीत में मदद के लिए उपयोग करें, किसी पर दबाव डालने, कलंक लगाने या किसी की ओर से निर्णय लेने के लिए नहीं।",
           panchang: "पंचांग के मान चुने गए स्थान और तारीख के लिए गणना किए जाते हैं। पारंपरिक व्याख्या सांस्कृतिक और धार्मिक मार्गदर्शन है; यह किसी काम की सफलता या असफलता का वैज्ञानिक दावा नहीं है।",
           muhurat: "मुहूर्त चयन दर्ज पारंपरिक नियमों पर आधारित है। यह किसी घटना के परिणाम की भविष्यवाणी या गारंटी नहीं देता। परिणाम में पद्धति, नियमों का संस्करण और सावधानियाँ स्पष्ट होनी चाहिए।"
