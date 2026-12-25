@@ -179,6 +179,9 @@ The commentary works through a birth on 15 February 1844. The tests repeat its e
 8. **Hour lord.** We follow the commentary: one hour for each 15 degrees between the Sun and the Lagna. Many Panchangs use equal hours from sunrise.
 9. **Year and month lords** follow the Graha Laghava count in the commentary. Surya Siddhanta 1.51 and 1.52 gives other lords for the same date.
 10. **War between planets** (verse 25) is not applied. The commentary defines it as the same degree, minute and second, which practically never happens; other books say within one degree.
+11. **Points for friends and enemies in the seven divisions.** This edition gives a great friend 20, a neutral 10, an enemy 4 and a great enemy 2. PyJHora uses 22.5, 7.5, 3.75 and 1.875.
+
+**Checked against another program.** On 25 December 2026 the parts were compared with PyJHora for 40 invented births, outside this repository. Exaltation, angles, Drekkana, odd and even, and thirds of the day are the same. Seven divisions match in 279 of 280 cases once its points are used (the other is on the edge of a Trimsamsa), and aspects in all 280 once its extra goes by degree and not by sign. Direction matches in all 280 after allowing for PyJHora not folding arcs above 180 degrees. Cheshta of the five planets is close, not equal. PyJHora counts day and night from the clock, doubles the Moon's fortnight strength, uses other year, month and hour lords, and goes back two days for the day lord of a birth before sunrise. This shows our arithmetic is sound; it does not settle the questions above.
 
 ## Marriage matching (Ashtakoota)
 
