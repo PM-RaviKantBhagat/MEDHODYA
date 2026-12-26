@@ -194,4 +194,4 @@ def test_the_limit_forgets_old_addresses(monkeypatch):
     limit = Limit(5)
     for host in "abc":
         limit(type("R", (), {"client": type("C", (), {"host": host})})())
-    assert list(limit._hits) == ["b", "c"]
+    assert list(limit._calls._used) == ["b", "c"]

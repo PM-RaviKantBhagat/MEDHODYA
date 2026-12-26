@@ -48,7 +48,14 @@ def test_a_test_site_needs_no_database_and_has_no_accounts(monkeypatch):
         with TestClient(create_app()) as client:
             assert client.get("/api/v1/health").json()["database"] == "not_used"
             assert client.get("/api/v1/me").status_code == 404
+            assert (
+                client.get("/api/v1/review/rules").status_code == 404
+            )  # it quotes rules nobody has approved
             assert client.post("/api/v1/places/search", json={"query": "Pune"}).json()[0]["name"] == "Pune"
+        monkeypatch.setenv("MEDHODYA_REVIEW_DESK", "true")
+        get_settings.cache_clear()
+        with TestClient(create_app()) as client:
+            assert client.get("/api/v1/review/rules").status_code == 200
     finally:
         monkeypatch.undo()
         get_settings.cache_clear()

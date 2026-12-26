@@ -48,4 +48,4 @@ Our logs never contain birth details, message text, tokens, ids or email address
 ## Known limits
 - A sign-in token stays valid for up to an hour after sign-out or account deletion. After deletion it reads nothing, because the account is gone.
 - The terms and privacy notice are drafts written by the developer. **Lawyer:** review before launch.
-- Rate limits cover every public endpoint, and count in the memory of each running copy of the API. Supabase limits sign-in attempts. Many people on one mobile network can share an address, so the limits are loose. Behind a host's proxy the API must be told which proxy to trust: see the deployment guide.
+- Limits cover every public endpoint: calls a minute and computing time an hour for each address, and computing time a minute and a day for everyone together. They count in the memory of each running copy of the API. A request over 64 kB is refused unread. Supabase limits sign-in attempts. Many people on one mobile network can share an address, so the limits are loose. Behind a host's proxy the API must be told which proxy to trust: see the deployment guide.

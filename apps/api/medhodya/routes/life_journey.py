@@ -75,7 +75,7 @@ def _timelines(dasha: Dasha, now: datetime) -> list[Timeline]:
     return [past, *(_timeline(dasha, years, now, now + years * YEAR) for years in (1, 5, 10))]
 
 
-@router.post("/life-journey", dependencies=[Depends(Limit(30))])
+@router.post("/life-journey", dependencies=[Depends(Limit(30, work=0.1))])
 def life_journey(birth: Birth) -> LifeJourneyReport:
     try:
         chart = Chart.model_validate(calculate(read(birth)))

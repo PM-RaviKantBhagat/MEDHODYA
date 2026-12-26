@@ -8,7 +8,7 @@ from medhodya.db import Connection, as_server, as_user
 from medhodya.errors import ApiError, ErrorCode
 
 # Change this whenever the terms or privacy notice changes meaning. Users are then asked again.
-NOTICE_VERSION = "2026-12-draft-3"
+NOTICE_VERSION = "2026-12-draft-4"
 REQUIRED_CONSENTS = ("terms", "adult_declaration")
 
 # Every table that can hold a user's own rows. A test fails if a new one is missing here.

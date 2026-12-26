@@ -67,7 +67,7 @@ class Panchang(BaseModel):
 
 
 # POST, so that where someone is never appears in a web address or a hosting company's request log.
-@router.post("/panchang", dependencies=[Depends(Limit(60))])
+@router.post("/panchang", dependencies=[Depends(Limit(60, work=0.2))])
 def calculate_panchang(day: Day) -> Panchang:
     try:
         return Panchang.model_validate(panchang(day.date, day.latitude, day.longitude, day.timezone))

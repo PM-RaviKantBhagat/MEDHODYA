@@ -3,7 +3,7 @@
     "title": "MEDHODYA: Vedic Jyotish in Hindi and English",
     "description": "A free Vedic Jyotish platform for India, being built in the open. No ads and no paid features."
   },
-  "testSite": "Private test version. Accounts are switched off. Birth details are processed on servers run by Vercel, our hosting company, and are not saved.",
+  "testSite": "Early version. Accounts are switched off. Birth details are processed on servers run by Vercel, our hosting company, and are not saved.",
   "brand": "MEDHODYA",
   "nav": {
     "skip": "Skip to content",
@@ -374,7 +374,7 @@
     "home": "Go to the home page"
   },
   "legal": {
-    "draft": "Draft, version {version}. A lawyer has not reviewed this text yet. It will be reviewed before public launch.",
+    "draft": "Draft, version {version}. A lawyer has not reviewed this text yet.",
     "privacyTitle": "Privacy notice",
     "termsTitle": "Terms of use",
     "privacy": {
@@ -431,6 +431,32 @@
       "end": {
         "title": "Leaving",
         "body": "You can delete your account at any time in Settings."
+      }
+    },
+    "noAccounts": {
+      "privacy": {
+        "hold": {
+          "title": "What we hold",
+          "body": "There are no accounts, so we do not hold your name, email address or a password. Birth details you enter go to our server, run by our hosting company Vercel. They are used once to calculate the answer, then dropped. We do not save them or send them to any other company."
+        },
+        "use": {
+          "title": "How we use it",
+          "body": "Only to show you the answer you asked for. We do not sell your data, show ads or track you across other sites."
+        },
+        "logs": {
+          "title": "Technical records",
+          "body": "Our server records which part of the service was called, when, and whether it worked. These records do not contain birth details or questions. To keep the site working for everyone, the server also counts requests from each network address in its memory, and does not write those counts down. Vercel handles every visit, and can keep its own technical records, which can include your network address."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "A contact address has not been added yet. It will appear here."
+        }
+      },
+      "terms": {
+        "conduct": {
+          "title": "Fair use",
+          "body": "Do not disrupt the service or send it automated requests. Enter another person's birth details only if they agree."
+        }
       }
     }
   },
@@ -1208,7 +1234,8 @@
     "email_address_invalid": "Check the email address.",
     "link_expired": "This link has expired or was already used. Ask for a new one.",
     "too_many_requests": "Too many tries. Wait a few minutes and try again.",
-    "consent_required": "Tick the first box to agree before connecting the chart."
+    "consent_required": "Tick the first box to agree before connecting the chart.",
+    "busy": "MEDHODYA is very busy right now. Try again later."
   },
   "reports": {
     "change": "Change the details",

@@ -84,7 +84,7 @@ def _work(found: Career | None) -> Work | None:
     return Work.model_validate(replace(found, sources=tuple(sources), many_ways=many_ways))
 
 
-@router.post("/career-analysis", dependencies=[Depends(Limit(30))])
+@router.post("/career-analysis", dependencies=[Depends(Limit(30, work=0.1))])
 def career_analysis(birth: Birth) -> CareerReport:
     try:
         calculated = calculate(read(birth))

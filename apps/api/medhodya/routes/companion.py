@@ -170,7 +170,7 @@ def _event(name: str, data: str) -> str:
 
 @router.post(
     "/chat",
-    dependencies=[Depends(Limit(60))],
+    dependencies=[Depends(Limit(60, work=0.5))],
     response_class=StreamingResponse,
     responses={
         200: {

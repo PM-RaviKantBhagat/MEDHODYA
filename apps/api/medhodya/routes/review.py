@@ -136,7 +136,7 @@ def pages_of(rule: str) -> Pages:
     )
 
 
-@router.post("/try", dependencies=[Depends(Limit(30))])
+@router.post("/try", dependencies=[Depends(Limit(30, work=0.1))])
 def rules_met(birth: Birth) -> list[str]:
     """The rules that one test birth meets, to check the calculation behind them. Nothing is kept."""
     try:

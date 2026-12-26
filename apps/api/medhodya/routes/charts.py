@@ -169,7 +169,7 @@ def explain(problem: InvalidBirth) -> ApiError:
 
 
 # Open to people without an account, as approved in the blueprint. Nothing about the birth is kept.
-@router.post("/charts/calculate", dependencies=[Depends(Limit(60))])
+@router.post("/charts/calculate", dependencies=[Depends(Limit(60, work=0.1))])
 def calculate_chart(birth: Birth) -> Chart:
     try:
         return Chart.model_validate(calculate(read(birth)))
