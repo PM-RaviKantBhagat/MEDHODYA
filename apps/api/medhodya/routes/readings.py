@@ -183,7 +183,7 @@ def _periods(dasha: Dasha, now: datetime) -> list[Period]:
     return within(dasha.periods, now - PAST, 1)
 
 
-@router.post("/readings", dependencies=[Depends(Limit(30))])
+@router.post("/readings", dependencies=[Depends(Limit(30, work=0.1))])
 def give_readings(asked: Asked) -> Report:
     try:
         chart = calculate(read(asked.birth))

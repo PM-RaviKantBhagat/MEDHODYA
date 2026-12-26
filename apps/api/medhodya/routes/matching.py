@@ -50,7 +50,7 @@ class Match(BaseModel):
     exceptions: list[str]
 
 
-@router.post("/matching", dependencies=[Depends(Limit(60))])
+@router.post("/matching", dependencies=[Depends(Limit(60, work=0.02))])
 def match_couple(couple: Couple) -> Match:
     bride, groom = read(couple.bride), read(couple.groom)
     try:

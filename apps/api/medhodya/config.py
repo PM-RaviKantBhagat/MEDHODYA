@@ -9,7 +9,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="MEDHODYA_", populate_by_name=True)
 
-    # A private test copy with no database and no accounts: only the endpoints that need neither are served.
+    # A copy with no database and no accounts: only the endpoints that need neither are served.
     test_site: bool = False
     database_url: str = ""
     # Where this process fetches the public signing keys.
@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     web_origins: str = ""
     # Shows readings that no Jyotishi has approved. For local work and the reviewer only, never for users.
     show_candidate_readings: bool = False
+    # The reviewer's desk quotes rules nobody has approved. Closed on a site without accounts, unless set.
+    review_desk: bool | None = None
 
     # Optional. Without a key the Companion answers from saved answers and the Library alone.
     gemini_api_key: SecretStr | None = Field(
@@ -37,6 +39,10 @@ class Settings(BaseSettings):
         if self.test_site and self.show_candidate_readings:
             raise ValueError("readings nobody has approved are never shown on a site that others can open")
         return self
+
+    @property
+    def desk_open(self) -> bool:
+        return not self.test_site if self.review_desk is None else self.review_desk
 
     @property
     def issuer(self) -> str:

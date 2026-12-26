@@ -26,6 +26,7 @@ class ErrorCode(StrEnum):
     polar_latitude = "polar_latitude"
     no_sunrise = "no_sunrise"
     too_many_requests = "too_many_requests"
+    busy = "busy"
     not_found = "not_found"
     method_not_allowed = "method_not_allowed"
     service_unavailable = "service_unavailable"

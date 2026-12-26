@@ -19,11 +19,15 @@ const csp = [
 ].join("; ");
 
 const testSite = process.env.NEXT_PUBLIC_TEST_SITE === "1";
+// The desk quotes rules nobody has approved, so visitors to an open site do not get it.
+const deskClosed = testSite && process.env.NEXT_PUBLIC_REVIEW_DESK !== "1";
 const accountPages = "sign-up|sign-in|forgot-password|reset-password|welcome|settings|account-deleted|auth/confirm";
 
 const config: NextConfig = {
   redirects: async () =>
-    testSite ? [{ source: `/:locale(hi|en)/:page(${accountPages})`, destination: "/:locale", permanent: false }] : [],
+    [testSite && accountPages, deskClosed && "review"]
+      .filter(Boolean)
+      .map((pages) => ({ source: `/:locale(hi|en)/:page(${pages})`, destination: "/:locale", permanent: false })),
   poweredByHeader: false,
   headers: async () => [
     {

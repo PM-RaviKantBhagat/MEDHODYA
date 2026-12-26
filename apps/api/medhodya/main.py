@@ -7,6 +7,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 
 from medhodya import db, errors, logs
 from medhodya.config import get_settings
+from medhodya.limits import BodyLimit
 from medhodya.routes import (
     career,
     charts,
@@ -65,8 +66,11 @@ def create_app() -> FastAPI:
     ):
         if router is me.router and get_settings().test_site:
             continue
+        if router is review.router and not get_settings().desk_open:
+            continue
         app.include_router(router, prefix="/api/v1")
     errors.install(app)
+    app.add_middleware(BodyLimit)
     logs.install(app)
     app.add_middleware(GZipMiddleware, minimum_size=2000)  # a chart holds hundreds of Dasha periods
     app.add_middleware(

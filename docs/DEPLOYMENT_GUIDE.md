@@ -45,22 +45,27 @@ Kept in each host's secret store. The browser receives only the Supabase URL and
 ## Before launch
 Restore a backup into a scratch project and time it. Set budget alerts. Write the incident contact list.
 
-## Private test link
+## The site without accounts
 
-A copy of the Kundli page for trying it on a phone. It has no accounts and no database, and is not the public launch.
+On 26 December 2026 the founder approved opening medhodya.vercel.app to everyone. It has no accounts and no database.
 
 - `vercel.json` puts the web app and the API container in one Vercel project, in Mumbai (`bom1`). `/api/` goes to the container. Vercel Services and containers are both in beta.
-- Vercel Authentication covers every deployment. People without a Vercel login get in with one shareable link, which can be revoked.
-- Only the branch `private-test-link` is built.
+- Only the branch `private-test-link` is built. Each push makes a preview, which only someone signed in to the Vercel account can open. After checks, build the same commit again as a production deployment, and the public address shows it. Do not promote the preview itself: it has the preview's settings, with the reviewer's desk open.
+- To close the site again, set Vercel Authentication back to all deployments.
 
 | Setting | Value | Why |
 |---|---|---|
-| `NEXT_PUBLIC_TEST_SITE` | `1` | Hides sign-up, sign-in and settings, and shows the test notice |
+| `NEXT_PUBLIC_TEST_SITE` | `1` | Hides sign-up, sign-in and settings, and shows the notice and terms for a site without accounts |
 | `MEDHODYA_TEST_SITE` | `true` | The API starts without a database and leaves out the account endpoints |
 | `PORT` | `8000` | The port the container listens on |
 | `FORWARDED_ALLOW_IPS` | `*` | The container can only be reached through Vercel, which overwrites `X-Forwarded-For` |
+| `MEDHODYA_REVIEW_DESK` and `NEXT_PUBLIC_REVIEW_DESK` | `true` and `1`, for Preview only | Opens the reviewer's desk. It quotes rules nobody has approved, so it stays closed on the public address |
 | `GEMINI_API_KEY` | Optional, Sensitive | Lets Gemini word general answers for people who allow it. Without it everything else works |
 
 Never set `MEDHODYA_SHOW_CANDIDATE_READINGS` there. The API refuses to start with both.
 
-Rate limits are counted in each container's memory, so they are looser when Vercel runs more than one.
+### Heavy use
+- The free Hobby plan includes [4 hours of computing a month](https://vercel.com/docs/plans/hobby), shared by every project in the account. Above that Vercel can [pause the whole account](https://vercel.com/docs/limits/fair-use-guidelines), not only this site.
+- `limits.py` gives one address 120 seconds of computing an hour, and all visitors together 40 seconds a minute and 20 minutes a day. After that the site says it is busy. These are estimates, counted in each container's memory. A restart sets them back to zero, and they are not a promise of staying inside the monthly allowance.
+- Not set yet: one Vercel Firewall rule, which counts over all containers. Rate limit, path starts with `/api/`, 300 requests in 60 seconds for each IP address, answer 429. [Hobby includes one such rule](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) and a million allowed requests.
+- Look at Usage in Vercel every week. If it nears the allowance, lower the day's share in `limits.py`.

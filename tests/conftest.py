@@ -46,6 +46,15 @@ def unreviewed(monkeypatch) -> None:
     monkeypatch.setattr(rules, "traditions", lambda: frozenset({"parashari"}))
 
 
+@pytest.fixture(autouse=True)
+def nobody_has_used_the_site() -> None:
+    """The time shared by all endpoints starts afresh for each test."""
+    from medhodya.limits import EVERYONE, ONE_ADDRESS
+
+    for meter in (ONE_ADDRESS, *EVERYONE):
+        meter.clear()
+
+
 @pytest.fixture(scope="session")
 def stack() -> dict[str, str]:
     cli = ROOT / "node_modules/.bin/supabase"

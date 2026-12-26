@@ -27,7 +27,7 @@ Base path `/api/v1`. JSON, UTF-8. [`openapi.json`](openapi.json) is generated fr
 | GET `/companion/questions`; POST `/companion/ask` | Public, limited | 9 | **Built, without AI.** A question in; a stored answer with its quotes, or the closest passages, out. Nothing is saved |
 | POST `/companion/chat`; GET `/companion/abilities`; POST `/companion/feedback` | Public, limited | 9 | **Built.** One turn of a conversation, as server-sent events: `stage`, `paragraph` (already checked), then `turn` with the whole answer. The page sends the last few questions, and the birth only if the person connected a chart. Feedback logs a kind and a choice |
 | POST `/reports` | Public, limited | 6 | **Built.** A birth, a subject and, for the years ahead, 1, 5 or 10 years in; positions, periods, transits, passages, approved statements for and against, and what is missing, out |
-| GET `/review/rules`, `/review/pages`; POST `/review/try` | Public, limited | 8 | **Built, read only.** Every rule with its state and history. The site has no link to it, and it holds nothing private: the same rules are in this public repository |
+| GET `/review/rules`, `/review/pages`; POST `/review/try` | Public, limited | 8 | **Built, read only.** Every rule with its state and history. The site has no link to it, and it is closed on a site without accounts unless `MEDHODYA_REVIEW_DESK` is set. It holds nothing private: the same rules are in this public repository |
 | GET `/knowledge/search`, `/knowledge/sources/{id}`, `/knowledge/passages/{id}` | Public, limited | 8 | Cleared and approved only |
 | POST `/admin/knowledge/ingestion`; POST `/admin/rules/{id}/review` | Staff role | 8 | Audited |
 | POST, GET `/assistant/conversations`; GET, PATCH, DELETE `/assistant/conversations/{id}` | User | 9 | PATCH switches mode or profile |
@@ -41,7 +41,7 @@ Base path `/api/v1`. JSON, UTF-8. [`openapi.json`](openapi.json) is generated fr
 - **Not in Phase 1:** cursors and repeat keys below arrive with the first endpoints that need them.
 - **Lists** use cursors: `?limit=&cursor=`.
 - **Repeats:** POST accepts `Idempotency-Key`. Recalculating identical input returns the existing chart run.
-- **Limits:** 429 with `Retry-After`. Per network address and minute: 60 charts, 600 place searches, counted in memory by each running copy of the API.
+- **Limits:** 429 with `Retry-After` when one network address asks too much (each endpoint has its number of calls a minute, and all share 120 seconds of computing an hour), 503 `busy` when all visitors together do, 413 for a request over 64 kB. Counted in memory by each running copy of the API.
 
 ## Example: calculate from a saved profile (later)
 ```json

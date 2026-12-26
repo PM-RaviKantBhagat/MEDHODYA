@@ -21,7 +21,7 @@ class ReportAsked(BaseModel):
     partner: Birth | None = None  # for marriage only: adds the Ashtakoota points
 
 
-@router.post("/reports", dependencies=[Depends(Limit(30))])
+@router.post("/reports", dependencies=[Depends(Limit(30, work=0.8))])
 def give_report(asked: ReportAsked) -> Report:
     birth = read(asked.birth)
     partner = read(asked.partner) if asked.partner and asked.topic == "marriage" else None
