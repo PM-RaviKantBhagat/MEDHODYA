@@ -41,7 +41,7 @@ Base path `/api/v1`. JSON, UTF-8. [`openapi.json`](openapi.json) is generated fr
 - **Not in Phase 1:** cursors and repeat keys below arrive with the first endpoints that need them.
 - **Lists** use cursors: `?limit=&cursor=`.
 - **Repeats:** POST accepts `Idempotency-Key`. Recalculating identical input returns the existing chart run.
-- **Limits:** 429 with `Retry-After` when one network address asks too much (each endpoint has its number of calls a minute, and all share 120 seconds of computing an hour), 503 `busy` when all visitors together do, 413 for a request over 64 kB. Counted in memory by each running copy of the API.
+- **Limits:** 429 with `Retry-After` when one network address asks too much (each endpoint has its number of calls a minute, and all share 60 seconds of computing an hour), 503 `busy` when all visitors together do, 413 for a request over 64 kB. Counted in memory by each running copy of the API.
 
 ## Example: calculate from a saved profile (later)
 ```json

@@ -124,4 +124,4 @@ def test_the_limit(client, monkeypatch, clock):
     now = next(clock)
     monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: now)
     body = {"birth": BIRTH, "topic": "dasha", "language": "en"}
-    assert [client.post(REPORTS, json=body).status_code for _ in range(31)][-1] == 429
+    assert [client.post(REPORTS, json=body).status_code for _ in range(11)][-1] == 429

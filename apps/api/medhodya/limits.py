@@ -5,7 +5,8 @@
 - All visitors together may use only so much in a minute and in a day. The free hosting plan allows 4 hours a
   month, and stops the site when they are used up, so being "busy" until later is the better failure.
 
-Counts live in memory and are never stored or logged. Each running copy of the API counts separately. A rule
+Counts live in memory and are never stored or logged. Each running copy of the API counts separately,
+and Vercel runs more copies when many requests arrive at once, so the shares here are small. A rule
 in front of the API can count over all copies: docs/DEPLOYMENT_GUIDE.md.
 """
 
@@ -51,8 +52,8 @@ class Meter:
 
 
 # Seconds of computing, as estimated by each endpoint. Many phones can share an address, so it is loose.
-ONE_ADDRESS = Meter(3600, 120)
-EVERYONE = (Meter(60, 40), Meter(86_400, 1200))
+ONE_ADDRESS = Meter(3600, 60)
+EVERYONE = (Meter(60, 20), Meter(86_400, 600))
 _lock = threading.Lock()
 
 

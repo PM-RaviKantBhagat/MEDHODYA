@@ -277,4 +277,4 @@ def test_the_limit(client, monkeypatch, clock):
     now = next(clock)
     monkeypatch.setattr("medhodya.limits.time.monotonic", lambda: now)
     body = {"question": "What is a Nakshatra?", "language": "en"}
-    assert [client.post(CHAT, json=body).status_code for _ in range(61)][-1] == 429
+    assert [client.post(CHAT, json=body).status_code for _ in range(31)][-1] == 429

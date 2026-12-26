@@ -18,8 +18,8 @@ def now(monkeypatch) -> list[float]:
 def app() -> FastAPI:
     app = FastAPI()
 
-    @app.get("/long", dependencies=[Depends(Limit(1000, work=30))])
-    @app.get("/other", dependencies=[Depends(Limit(1000, work=30))])
+    @app.get("/long", dependencies=[Depends(Limit(1000, work=15))])
+    @app.get("/other", dependencies=[Depends(Limit(1000, work=15))])
     def ok() -> None: ...
 
     @app.post("/size")
@@ -58,7 +58,7 @@ def test_all_visitors_together_have_a_limit(app, now):
     for n in range(60):
         now[0] += 60
         served += visitor(app, f"198.51.100.{n}").get("/long").status_code == 200
-    assert served == 1200 / 30
+    assert served == 600 / 15
     now[0] += 86_400
     assert visitor(app, "203.0.113.9").get("/long").status_code == 200
 

@@ -61,7 +61,7 @@ class Muhurat(BaseModel):
     closed: list[Closed]
 
 
-@router.post("/muhurat", dependencies=[Depends(Limit(20, work=0.8))])
+@router.post("/muhurat", dependencies=[Depends(Limit(10, work=0.8))])
 def find_muhurat(search: Search) -> Muhurat:
     try:
         found = muhurat(
