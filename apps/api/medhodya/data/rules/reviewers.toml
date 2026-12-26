@@ -5,8 +5,11 @@ traditions = ["parashari", "varahamihira", "muhurta", "siddhanta"]
 # People who may approve what MEDHODYA says of a chart. Only the founder adds a name here, in a change of its
 # own. An AI, a script and a shared account are not people.
 
+# `public = true` only when the person has agreed to be named on the site. Until then no page or report names
+# them, and the pages say "a Jyotishi".
+
 # Named by the founder on 26 December 2026. The approval in reviews.jsonl is the founder's report of it.
 [[reviewer]]
-id = "anand-shastri"
-name = "Dr. Anand Shastri"
+id = "reviewer-1"
+name = "A Jyotishi, name held by the founder"
 credentials = "Jyotishi, named by the founder. Training not given yet"

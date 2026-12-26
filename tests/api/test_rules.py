@@ -8,6 +8,7 @@ import pytest
 from medhodya import rules
 from medhodya.config import get_settings
 from medhodya.rules import BadReview, Event, Reviewer
+from test_charts import BIRTH
 
 ROOT = Path(__file__).parents[2]
 PEOPLE = {"test-person": Reviewer("test-person", "Test Person", "Only in this test")}
@@ -16,7 +17,8 @@ RULE = "brihat-jataka.moon.star.1"
 
 
 @pytest.fixture(autouse=True)
-def as_for_users(stack, unreviewed, monkeypatch):
+def as_for_users(stack, unreviewed, monkeypatch, clock):
+    monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
     monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
 
 
@@ -43,9 +45,24 @@ def test_no_rule_is_approved_without_a_registered_persons_decision(monkeypatch):
 
 
 def test_an_approval_the_founder_reported_says_so():
-    """Dr. Shastri did not use the desk. The record must not look as if he had."""
-    notes = {e.note for e in rules.events() if e.by == "anand-shastri" and e.action == "approve"}
+    """The Jyotishi did not use the desk. The record must not look as if he had."""
+    notes = {e.note for e in rules.events() if e.by == "reviewer-1" and e.action == "approve"}
     assert notes and all(note.startswith("Reported by the founder") for note in notes)
+
+
+def test_nobody_is_named_to_readers_without_their_agreement(client, monkeypatch):
+    monkeypatch.setattr(rules, "reviewers", REGISTERED)
+    monkeypatch.setattr(rules, "traditions", SCHOOLS)
+    recorded = rules.replay(rules.events(), REGISTERED())
+    monkeypatch.setattr(rules, "rules", lambda: recorded)
+    report = client.post("/api/v1/reports", json={"birth": BIRTH, "topic": "chart", "language": "en"})
+    assert report.status_code == 200, report.text
+    assert report.json()["review"]["approved"] > 0
+    texts = [(ROOT / f"apps/web/messages/{language}.json").read_text("utf-8") for language in ("en", "hi")]
+    for person in REGISTERED().values():
+        if not person.public:
+            said = " ".join([report.text, *texts])
+            assert person.name not in said and person.id not in said
 
 
 def test_the_whole_way_to_a_reader(monkeypatch):

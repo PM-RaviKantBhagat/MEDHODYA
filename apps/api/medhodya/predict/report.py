@@ -229,6 +229,7 @@ def _transits(chart: Chart, moments: Sequence[datetime]) -> tuple[Transit, ...]:
 
 def _applied(rule: Rule, planets: tuple[str, ...], certain: bool) -> Applied:
     source, condition = rule.passages[0], rule.condition
+    person = rules.reviewers().get(rule.reviewer or "")
     return Applied(
         id=rule.id,
         version=rule.version,
@@ -240,7 +241,7 @@ def _applied(rule: Rule, planets: tuple[str, ...], certain: bool) -> Applied:
         status=rule.status,
         approved=rules.shown(rule.id),
         certain=certain,
-        reviewer=rule.reviewer,
+        reviewer=rule.reviewer if person and person.public else None,
         exceptions=rule.exceptions,
         contradictions=rule.contradictions,
         source=str(rule.edition["title"]),
@@ -326,6 +327,7 @@ def _review(applied: Sequence[Applied]) -> Review:
         status = "none_approved"
     else:
         status = "partly_approved" if waiting else "approved"
+    # Only people who agreed to be named: see _applied.
     names = {rules.reviewers()[a.reviewer].name for a in approved if a.reviewer in rules.reviewers()}
     return Review(status, len(approved), waiting, tuple(sorted(names)))
 

@@ -3,7 +3,7 @@
 Where each table and rule in the engine comes from. The texts were read from scans turned into text by a computer, so a person must compare each passage with the page image. **No Jyotish reviewer has approved anything here yet**, and the site says so beside each result.
 
 ## How a rule gets approved
-On 26 December 2026 the founder reported that a Jyotishi, Dr. Anand Shastri, had read everything and approved all the rules. All 307 are recorded as active on that report. **What the record does not show:** which file or page he read, or that he signed it. He did not use the desk. So nothing here proves that he saw this exact wording, and 95 of the rules have no quote that a test could match to its page. He is asked to confirm the wording on a sheet of all the rules.
+On 26 December 2026 the founder reported that a Jyotishi had read everything and approved all the rules. All 307 are recorded as active on that report. **What the record does not show:** which file or page he read, or that he signed it. He did not use the desk. So nothing here proves that he saw this exact wording, and 95 of the rules have no quote that a test could match to its page. He is asked to confirm the wording on a sheet of all the rules.
 
 ```mermaid
 stateDiagram-v2

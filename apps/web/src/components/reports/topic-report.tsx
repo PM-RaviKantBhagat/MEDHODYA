@@ -64,7 +64,7 @@ export function TopicReportView({ report, full = false }: { report: TopicReport;
           </div>
         ) : null}
         <p className="note mt-3 max-w-[62ch]">{t(`review.${review.status}`, { approved: review.approved, waiting: review.waiting })}</p>
-        {review.reviewers.length > 0 && <p className="mt-2 text-sm">{t("reviewers", { names: review.reviewers.join(", ") })}</p>}
+        {review.approved > 0 && <p className="mt-2 text-sm">{t("reviewers")}</p>}
       </section>
 
       <div>

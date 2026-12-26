@@ -75,6 +75,7 @@ class Reviewer:
     id: str
     name: str
     credentials: str
+    public: bool = False  # whether this person agreed to be named on the site
 
 
 @dataclass(frozen=True, slots=True)

@@ -2,7 +2,7 @@
 
 25 December 2026, for the founder's master build prompt. It covers the branch `ai-engine`, which starts from `private-test-link`. The earlier [PREDICTION_ENGINE_AUDIT.md](PREDICTION_ENGINE_AUDIT.md) looked at the repository before most features existed; where the two differ, this page is current.
 
-**26 December 2026:** all 307 rules are active, on the founder's report that Dr. Anand Shastri approved them. [RULE_SOURCES.md](RULE_SOURCES.md) says what that record does and does not show. The tables below describe the day before.
+**26 December 2026:** all 307 rules are active, on the founder's report that a Jyotishi approved them. [RULE_SOURCES.md](RULE_SOURCES.md) says what that record does and does not show. The tables below describe the day before.
 
 ## Found before the work
 
@@ -62,8 +62,8 @@ No AI has been trained. The books are searched, and the rules were drafted from 
 - The Hindi has not been checked by an independent reader, nor the privacy text by a lawyer.
 
 ## Waiting for people
-1. Dr. Shastri: confirm the exact wording on the sheet of all rules.
-2. Dr. Shastri: the open questions for the reviewer in RULE_SOURCES.md.
+1. The Jyotishi: confirm the exact wording on the sheet of all rules.
+2. The Jyotishi: the open questions for the reviewer in RULE_SOURCES.md.
 3. A cleared edition of Brihat Parashara Hora Shastra, for Parashari rules on people's lives.
 4. Optional: `GEMINI_API_KEY`.
 5. Optional: a hosted database, for accounts, chats across devices and reviewer sign-in.
