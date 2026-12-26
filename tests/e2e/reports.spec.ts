@@ -53,7 +53,7 @@ for (const lang of ["hi", "en"] as const) {
     await expect(page.getByText(t.reports.career.note)).toBeVisible();
     const { book } = t.reports.career;
     expect(work.sources.map((x: { kind: string; planet: string }) => [x.kind, x.planet])).toEqual([["tenth", "mars"]]);
-    await expect(page.getByText(book.bookSays.replace("{says}", book.person.mars))).toBeVisible();
+    await expect(page.getByText(book.bookSays.replace("{says}", book.person.mars), { exact: true })).toBeVisible(); // the summary has it inside a longer paragraph
     await expect(page.getByText(book.review)).toBeVisible();
     await accessible(page);
     await page.getByRole("button", { name: t.reports.change }).click();
