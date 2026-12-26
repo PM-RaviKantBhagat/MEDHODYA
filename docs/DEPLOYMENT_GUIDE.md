@@ -50,7 +50,7 @@ Restore a backup into a scratch project and time it. Set budget alerts. Write th
 On 26 December 2026 the founder approved opening medhodya.vercel.app to everyone. It has no accounts and no database.
 
 - `vercel.json` puts the web app and the API container in one Vercel project, in Mumbai (`bom1`). `/api/` goes to the container. Vercel Services and containers are both in beta.
-- Only the branch `private-test-link` is built. Each push makes a preview, which only someone signed in to the Vercel account can open. After checks it is promoted, and the public address shows it.
+- Only the branch `private-test-link` is built. Each push makes a preview, which only someone signed in to the Vercel account can open. After checks, build the same commit again as a production deployment, and the public address shows it. Do not promote the preview itself: it has the preview's settings, with the reviewer's desk open.
 - To close the site again, set Vercel Authentication back to all deployments.
 
 | Setting | Value | Why |
