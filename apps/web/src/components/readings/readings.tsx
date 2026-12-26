@@ -10,13 +10,13 @@ import { api, AREAS, type Area, type Birth, type Planet, type ReadingPassage, ty
 import { useAction } from "@/lib/use-action";
 import { useLoaded } from "./use-loaded";
 
-type Said = ReadingPoint & { from: ReadingPassage };
+export type Said = ReadingPoint & { from: ReadingPassage };
 
 /** Only the periods that run now, or all of them. */
 export type Shown = "now" | "all" | "none";
 
 /** What the old books say of one chart. The API matches and words everything; this page only groups it. */
-export function Readings({ birth, title, intro, areas = AREAS, periods = "now", planets, trades = false, level = 2 }: {
+export function Readings({ birth, title, intro, areas = AREAS, periods = "now", planets, trades = false, level = 2, onReport }: {
   birth: Birth;
   title: string;
   intro: string;
@@ -27,11 +27,17 @@ export function Readings({ birth, title, intro, areas = AREAS, periods = "now", 
   /** Name the kinds of work chapter 10 gives to each period's planet. */
   trades?: boolean;
   level?: 2 | 3;
+  /** Hands the report to the page once it is here. */
+  onReport?: (report: ReadingReport) => void;
 }) {
   const t = useTranslations("readings");
   const locale = useLocale() as Locale;
   const action = useAction();
-  const [report, load] = useLoaded(() => api.readings(birth, locale), action);
+  const [report, load] = useLoaded(async () => {
+    const loaded = await api.readings(birth, locale);
+    onReport?.(loaded);
+    return loaded;
+  }, action);
   const started = useRef(false);
 
   useEffect(() => {
@@ -179,11 +185,17 @@ function useWhere() {
   };
 }
 
-function AreaRow({ area, points }: { area: Area; points: Said[] }) {
-  const t = useTranslations("readings");
+/** Which way the passages lean, by counting those whose effect comes. */
+export function weigh(points: ReadingPoint[]) {
   const count = (mark: ReadingPoint["mark"]) => points.filter((p) => p.mark === mark && p.comes).length;
   const [good, hard] = [count("good"), count("hard")];
   const lean = good + hard === 0 ? "none" : good >= 2 * hard ? "good" : hard >= 2 * good ? "hard" : "mixed";
+  return { good, hard, lean } as const;
+}
+
+function AreaRow({ area, points }: { area: Area; points: Said[] }) {
+  const t = useTranslations("readings");
+  const { good, hard, lean } = weigh(points);
   return (
     <div className="grid gap-x-8 gap-y-3 py-6 md:grid-cols-[13rem_1fr]" data-area={area}>
       <div>
@@ -313,6 +325,21 @@ function Periods({ report, areas, shown, trades, timezone, Head }: {
   );
 }
 
+/** What the book gives for a period of this planet, and what the planet's own places in the chart add to it. */
+export function periodPoints(lord: Planet, report: ReadingReport, areas: readonly Area[] = AREAS) {
+  const ruler = report.rulers[lord];
+  const lords = lord === "rahu" || lord === "ketu" ? (ruler?.companions ?? []) : [lord];
+  const wanted = (p: ReadingPassage) => p.points.filter((x) => areas.includes(x.area)).map((x): Said => ({ ...x, from: p }));
+  return {
+    lords,
+    // 8.20: what a planet gives by house, sign and company comes in its own period.
+    own: report.passages.filter((p) => p.kind !== "star" && p.planets.some((name) => lords.includes(name))).flatMap(wanted),
+    brings: ruler?.dasha
+      ? wanted(ruler.dasha).filter((x) => x.mark === "plain" || (ruler.kind !== "good" && ruler.kind !== "hard") || x.mark === ruler.kind)
+      : [],
+  };
+}
+
 function PeriodSays({ period, report, areas, trades }: { period: ReadingPeriod; report: ReadingReport; areas: readonly Area[]; trades: boolean }) {
   const t = useTranslations("readings");
   const tKundli = useTranslations("kundli");
@@ -324,11 +351,7 @@ function PeriodSays({ period, report, areas, trades }: { period: ReadingPeriod; 
   const planet = tKundli(`planets.${lord}`);
   const and = new Intl.ListFormat(locale, { type: "conjunction" });
   const houses = t.raw("houses") as string[];
-  const lords = lord === "rahu" || lord === "ketu" ? ruler.companions : [lord];
-  const wanted = (p: ReadingPassage) => p.points.filter((x) => areas.includes(x.area)).map((x): Said => ({ ...x, from: p }));
-  // 8.20: what a planet gives by house, sign and company comes in its own period.
-  const own = report.passages.filter((p) => p.kind !== "star" && p.planets.some((name) => lords.includes(name))).flatMap(wanted);
-  const brings = ruler.dasha ? wanted(ruler.dasha).filter((x) => x.mark === "plain" || (ruler.kind !== "good" && ruler.kind !== "hard") || x.mark === ruler.kind) : [];
+  const { lords, own, brings } = periodPoints(lord, report, areas);
 
   return (
     <div className="flex flex-col gap-4">

@@ -277,6 +277,35 @@
       "Revati"
     ]
   },
+  "kundliSummary": {
+    "title": "Your whole Kundli in one long summary",
+    "intro": "This puts the results above together, to read from start to end: your Lagna and Moon, each planet, each house, the parts of your life, your Yogas and the period you are in now.",
+    "lagnaMoon": "Your Lagna and Moon",
+    "moon": "Your Moon sign is {sign}.",
+    "moonOpen": "The birth time you gave does not settle the sign or the Nakshatra of your Moon, so they are left out here.",
+    "planets": "The planets, one by one",
+    "sign": "It is in {sign}.",
+    "signHouse": "It is in {sign}, in house {house}.",
+    "signOpen": "The birth time you gave does not settle its sign.",
+    "nakshatra": "Its Nakshatra is {star}.",
+    "retrograde": "It is retrograde.",
+    "rules": "It rules {count, plural, one {house {houses}} other {houses {houses}}}.",
+    "places": "Its place in your chart brings these words from the book.",
+    "houses": "The twelve houses",
+    "house": "It falls in {sign}, and the books link it with {about}.",
+    "number": "House {house}",
+    "lord": "Its lord is {planet}, which stands in house {house}.",
+    "inside": "{count, plural, one {The planet here is {planets}} other {The planets here are {planets}}}.",
+    "empty": "No planet is here.",
+    "areas": "The parts of your life",
+    "tally": "{good, plural, one {# statement} other {# statements}} in favour and {hard} against, all told above.",
+    "yogas": "Your Yogas",
+    "yogaNone": "None of the Yogas we look for is in this chart.",
+    "more": "For all your periods, past and coming, see Life Journey.",
+    "end": "These statements come from old books, each from one place in the chart, and some pull in different directions. The books do not say how to weigh them all together, so this summary gives no verdict on your life.",
+    "noHouses": "Without a settled birth time the houses are not known, so the Lagna, the houses and the Yogas are left out.",
+    "from": "What is said of it comes from {places}."
+  },
   "form": {
     "email": "Email",
     "password": "Password",
@@ -1248,7 +1277,14 @@
       "past": "The past {years} years",
       "future": "{years, plural, one {The next year} other {The next # years}}",
       "note": "These are calculated Vimshottari Mahadasha periods from MEDHODYA's own engine. They do not show that an event happened or will happen.",
-      "privacy": "Your birth details are used once for this calculation. They are not saved or sent to another service."
+      "privacy": "Your birth details are used once for this calculation. They are not saved or sent to another service.",
+      "summary": {
+        "title": "Your life in one long summary",
+        "intro": "This puts the results above together, to read from start to end: who you are in the books, the parts of your life, and your periods from the past to the next ten years.",
+        "you": "You in the old books",
+        "parts": "The parts of your life",
+        "end": "The books speak of what each period is linked with. They do not say what happened to you or what will happen."
+      }
     },
     "career": {
       "intro": "See what an old book says about your chart and work, with its source.",
@@ -1303,6 +1339,16 @@
         "review": "MEDHODYA's founder reports that a Jyotishi approved these rules (26 December 2026). The exact wording has not been confirmed yet. Planet strength is not weighed.",
         "unsettled": "This rule needs a birth time, so nothing is shown.",
         "withheld": "This chapter speaks of your chart. We do not show what it says yet, because no Jyotishi has approved our reading of it."
+      },
+      "summary": {
+        "title": "Your work and career in one long summary",
+        "intro": "This puts the results above together, to read from start to end: what the book says of your work, the houses of work and money, your strengths, and your periods up to ten years ahead.",
+        "work": "Where your work and money come from",
+        "tenth": "{planet} stands in the 10th from {from}.",
+        "navamsa": "{planet} rules the Navamsa where the lord of the 10th from {from} stands.",
+        "houses": "The houses of work and money",
+        "areas": "Your strengths, and what speaks against",
+        "end": "The book is about 1,500 years old and names the work of its time. It gives leanings, not a verdict, so do not choose or leave a job because of this summary."
       }
     }
   },
@@ -1483,6 +1529,44 @@
       "title": "What the books say, waiting for review",
       "why": "Old books speak of these places in your chart. We do not show what they say yet, because no Jyotishi has approved our reading of them. You can open the pages yourself.",
       "places": "See the {count, plural, one {# place} other {# places}} in your chart, with pages"
+    }
+  },
+  "summary": {
+    "jump": "Go to the long summary",
+    "shares": "An amount in brackets is how much of it the book says will come.",
+    "certain": "Statements that hold for only part of the time range you gave are left out.",
+    "good": "In favour, the book names: {list}.",
+    "hard": "Against, it names: {list}.",
+    "plain": "It also names: {list}.",
+    "rising": "Your Lagna is {sign}.",
+    "star": "At your birth the Moon was in the Nakshatra {star}.",
+    "past": "The years behind you",
+    "now": "The period you are in now",
+    "coming": "The years ahead",
+    "whole": "The next ten years together",
+    "was": "From {start} to {end} you were in the {planet} Mahadasha.",
+    "runs": "You are in the {planet} Mahadasha. It began on {start} and runs until {end}.",
+    "comes": "From {start} to {end} comes the {planet} Mahadasha.",
+    "subNow": "Within it, the {planet} Antardasha is running until {end}.",
+    "sub": "From {start} to {end} comes the {planet} Antardasha.",
+    "again": "What the books give for {planet} is told above.",
+    "places": "The places of {planet} in your chart add more.",
+    "favourable": "Among the Antardashas still to come, the book calls these favourable: {planets}.",
+    "demanding": "Among the Antardashas still to come, the book calls these demanding: {planets}.",
+    "mixed": "Among the Antardashas still to come, the book calls these mixed: {planets}.",
+    "open": "Its verses do not name a kind for these: {planets}. Both sides are given for them above.",
+    "nodes": "Rahu and Ketu act through the house they stand in, so they have no such name.",
+    "noPeriods": "The periods are left out, because the birth time does not settle their dates.",
+    "kind": {
+      "good": "The book calls this a favourable period, because {planet} is in its exaltation sign.",
+      "hard": "The book calls this a demanding period, because {planet} is weakly placed by sign and Navamsa.",
+      "mixed": "The book calls this a mixed period, because the sign of {planet}, its Navamsa and its distance from exaltation do not all point the same way."
+    },
+    "rules": {
+      "good": "{planet} rules {count, plural, one {house {houses}} other {houses {houses}}}, and the books say that such a lord does good.",
+      "hard": "{planet} rules {count, plural, one {house {houses}} other {houses {houses}}}, and the books say that such a lord brings difficulty.",
+      "mixed": "{planet} rules {count, plural, one {house {houses}} other {houses {houses}}}. By the books, that brings both good and difficulty.",
+      "open": "{planet} rules {count, plural, one {house {houses}} other {houses {houses}}}, which does not decide the result by itself."
     }
   },
   "report": {

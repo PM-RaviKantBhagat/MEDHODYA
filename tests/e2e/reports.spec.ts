@@ -28,7 +28,7 @@ for (const lang of ["hi", "en"] as const) {
     });
     await enter(page, "life-journey", t.reports.lifeJourney.submit);
     await expect(page.getByRole("heading", { level: 1, name: t.features["life-journey"].name })).toBeFocused();
-    await expect(page.locator("h2:visible")).toHaveCount(5);
+    await expect(page.locator("h2:visible")).toHaveCount(6);
     await expect(page.getByText(t.reports.lifeJourney.note)).toBeVisible();
     await accessible(page);
     expect(outside).toEqual([]);

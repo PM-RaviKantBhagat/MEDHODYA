@@ -14,7 +14,7 @@
 | Companion | One question at a time, no conversation, no chart in the answer | Rebuilt as a conversation. The written answers and the Library search are kept |
 | Readings and rules | Hidden or shown together, by one switch | Each rule now has its own state, and is shown only when approved |
 | Career and Yogas | Career's book chapter and the notes on Yogas were shown to users as "not reviewed" | Withheld until approved, as the founder decided |
-| Reports | Career and Life Journey, positions and periods only | Reports on eight subjects added. The two old pages stay |
+| Reports | Career and Life Journey, positions and periods only | Reports on eight subjects added. The two old pages stay. Life Journey, Kundli and Career end with one long summary of the results above it: calculated facts and approved statements only, worded on the page from `apps/web/src/components/readings/summary.tsx`, no AI |
 | Review of rules | Described in documents, nothing built | Reviewer's desk, record of decisions, script to apply them |
 | Database tables for knowledge, rules and chats | In the migrations, used by no code | Left alone. There is no hosted MEDHODYA database |
 | Career rule | In the engine twice: `career.py` and `readings.py` | Both kept. They read the same chapter for two pages |

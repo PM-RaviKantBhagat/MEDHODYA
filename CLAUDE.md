@@ -45,6 +45,7 @@ Phase 1 (foundation) is built. The engine calculates positions, Lagna, houses, N
 - Library book: `scripts/library_books.toml`, then `python -I scripts/build_library.py FOLDER` (see `docs/KNOWLEDGE_ARCHITECTURE.md`).
 - Reading of a chart: the rule in `packages/engine/medhodya_engine/readings.py` (new rules version), its words in `apps/api/medhodya/data/readings.toml` in both languages, with scan and verse. It stays a candidate, hidden from users, until approved. Nothing on death, illness, children or caste.
 - Rule approval: only `scripts/apply_review.py` adds to `data/rules/reviews.jsonl`, from a file a registered person made, or `scripts/approval_file.py` when the founder reports an approval; the note must then say so. Never write or invent a decision, and never add a name to `reviewers.toml` without the founder.
+- Long summary at the end of a result page: build it from the parts in `apps/web/src/components/readings/summary.tsx`. It repeats approved statements and calculated facts, and adds none.
 - Report: `apps/api/medhodya/predict/`. Every statement about a person goes through `rules.shown()`.
 - Anything sent to an AI service: through `ai/guard.py`. Never birth details, chart facts of a person or a personal question.
 - Companion answer: `apps/api/medhodya/data/answers.toml`, with quotes checked against the page image, and questions in `tests/api/companion_questions.py`. A spelling: `data/glossary.txt` beside it.

@@ -6,7 +6,7 @@ import { Problem } from "@/components/form";
 import { degrees, Reading } from "@/components/sky/reading";
 import { Scene } from "@/components/sky/scene";
 import { Wheel, type Picked } from "@/components/sky/wheel";
-import { PLANETS, type Chart, type Division, type Position } from "@/lib/api";
+import { PLANETS, type Chart, type Birth, type Division, type Position, type ReadingReport } from "@/lib/api";
 import { phaseAt } from "@/lib/sky";
 import type { useAction } from "@/lib/use-action";
 import { AshtakavargaTable } from "./ashtakavarga";
@@ -17,6 +17,8 @@ import type { Entered } from "./kundli";
 import { usePlaceName } from "./place-field";
 import { ShadbalaTable } from "./shadbala";
 import { Readings } from "@/components/readings/readings";
+import { SummaryLink } from "@/components/readings/summary";
+import { KundliSummary } from "./kundli-summary";
 import { YogaList } from "./yogas";
 
 const DIVISIONS = ["sign", "d9", "d10"] as const;
@@ -70,6 +72,9 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
   const [division, setDivision] = useState<Division>("sign");
   const [chosenStyle, setStyle] = useState<Style>("north");
   const [picked, setPicked] = useState<Picked>("sun");
+  // Kept with its birth, so that a summary never outlives the chart it belongs to.
+  const [read, setRead] = useState<{ birth: Birth; report: ReadingReport } | null>(null);
+  const report = read?.birth === birth && !read.report.withheld ? read.report : null;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
 
@@ -266,7 +271,16 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
           </div>
         </section>
 
-        <Readings birth={birth} title={tReadings("kundli.title")} intro={tReadings("kundli.intro")} />
+        {report && <SummaryLink />}
+
+        {/* The second of two equal clock times is another birth, so it is read again. */}
+        <Readings
+          key={birth.fold}
+          birth={birth}
+          title={tReadings("kundli.title")}
+          intro={tReadings("kundli.intro")}
+          onReport={(report) => setRead({ birth, report })}
+        />
 
         <DashaPeriods chart={chart} timezone={birth.timezone} />
 
@@ -276,8 +290,9 @@ export function Result({ birth, place, chart, action, onChange, onSecondTime }: 
 
         <ShadbalaTable chart={chart} />
 
-        <ResultExplainer topic="kundli" />
+        {report && <KundliSummary chart={chart} report={report} timezone={birth.timezone} />}
 
+        <ResultExplainer topic="kundli" />
 
         <section>
           <h2>{t("settingsTitle")}</h2>

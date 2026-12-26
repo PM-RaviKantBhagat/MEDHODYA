@@ -7,7 +7,7 @@ import type { Chart, Yoga } from "@/lib/api";
 // The scan is unclear where the book gives their meaning (docs/RULE_SOURCES.md).
 const UNREAD = ["veshi", "voshi", "ubhayachari"] as const;
 type Unread = (typeof UNREAD)[number];
-const isRead = (name: Yoga["name"]): name is Exclude<Yoga["name"], Unread> => !(UNREAD as readonly string[]).includes(name);
+export const isRead = (name: Yoga["name"]): name is Exclude<Yoga["name"], Unread> => !(UNREAD as readonly string[]).includes(name);
 
 /** Yogas as the engine found them. Nothing is worked out here. Mangal Dosha is answered either way. */
 export function YogaList({ chart }: { chart: Chart }) {
