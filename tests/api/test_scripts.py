@@ -22,11 +22,12 @@ def script(name: str):
 
 
 @pytest.fixture
-def review(monkeypatch, tmp_path):
+def review(unreviewed, monkeypatch, tmp_path):
     module = script("apply_review")
     log = tmp_path / "reviews.jsonl"
     log.write_text("")
     monkeypatch.setattr(module, "LOG", log)
+    monkeypatch.setattr(rules, "events", tuple)
     monkeypatch.setattr(
         rules,
         "reviewers",
@@ -91,3 +92,19 @@ def test_case_records_give_totals_only_and_keep_the_holdout_apart(client, tmp_pa
     assert f"{len(kept)} of 20 (holdout)" in held and f"{20 - len(kept)} of 20" in rest
     assert "Rule application, birth time exact" in rest and "Reviewer agreement" in rest
     assert "1990" not in held + rest and "case-" not in held + rest
+
+
+def test_a_bulk_approval_needs_a_registered_person_and_what_they_read(unreviewed, monkeypatch):
+    make = script("approval_file").decisions
+    at = "2026-12-25T10:00:00+05:30"
+    with pytest.raises(rules.BadReview, match="reviewers.toml"):
+        make([RULE], "test-person", at, "the sheet")
+    people = {"test-person": Reviewer("test-person", "Test Person", "Only in this test")}
+    monkeypatch.setattr(rules, "reviewers", lambda: people)
+    for names, when, read in (([RULE], at, " "), ([RULE], "2026-12-25T10:00:00", "x"), (["none"], at, "x")):
+        with pytest.raises(rules.BadReview):
+            make(names, "test-person", when, read)
+    made = make([RULE, RULE], "test-person", at, "the sheet")
+    done = rules.replay([rules.read_event(d) for d in made], people)
+    assert [name for name, r in done.items() if r.status == "active"] == [RULE]
+    assert done[RULE].history[1].note == "the sheet"

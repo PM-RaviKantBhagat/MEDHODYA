@@ -1,11 +1,12 @@
-# Schools whose approved rules may be shown. The founder asked for Parashari rules first. Brihat Jataka is
-# Varahamihira's, so its rules stay hidden, even when approved, until "varahamihira" is added here.
-traditions = ["parashari"]
+# Schools whose approved rules may be shown. The founder asked for Parashari rules first. On 26 December 2026,
+# asked whether Varahamihira's Brihat Jataka may be used as well, the founder answered "all".
+traditions = ["parashari", "varahamihira", "muhurta", "siddhanta"]
 
 # People who may approve what MEDHODYA says of a chart. Only the founder adds a name here, in a change of its
 # own. An AI, a script and a shared account are not people.
-#
-# [[reviewer]]
-# id = "short-name"
-# name = "Full name"
-# credentials = "Training or lineage, in one line"
+
+# Named by the founder on 26 December 2026. The approval in reviews.jsonl is the founder's report of it.
+[[reviewer]]
+id = "anand-shastri"
+name = "Dr. Anand Shastri"
+credentials = "Jyotishi, named by the founder. Training not given yet"

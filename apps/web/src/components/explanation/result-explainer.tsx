@@ -29,7 +29,7 @@ const copy: Record<Topic, { title: string; intro: string; sections: [string, str
       ["Vimshottari Dasha: timing periods", "Dasha is a traditional planetary-period system calculated from the Moon's Nakshatra. Mahadasha and Antardasha identify larger and smaller periods. Dates are calculated astronomical/astrological outputs; saying what a period means for someone's career requires a separate, cited and reviewed rule."],
       ["What a useful conclusion looks like", "A careful report explains the factors that support an interpretation, the factors that complicate it, the time window being discussed and the uncertainty. It should never promise a job, promotion, salary, business success or exact event date, and it should never choose a career for you."]
     ],
-    note: "This is a traditional Jyotish framework, not a scientifically validated way to predict employment outcomes. This page quotes one book chapter, with its source. A Jyotish reviewer has not approved it yet, and nothing here is a personal prediction."
+    note: "This is a traditional Jyotish framework, not a scientifically validated way to predict employment outcomes. This page quotes one book chapter, with its source. It is a traditional statement that fits the chart by calculation, not a promise about your work."
   },
   marriage: {
     title: "Understand the compatibility result",

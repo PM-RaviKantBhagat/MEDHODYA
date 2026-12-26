@@ -16,7 +16,7 @@ GENERAL = "What does Saturn in the tenth house mean?"
 
 
 @pytest.fixture(autouse=True)
-def clean(stack, monkeypatch, clock):
+def clean(unreviewed, stack, monkeypatch, clock):
     monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
     monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
     monkeypatch.setattr(get_settings(), "gemini_api_key", None)

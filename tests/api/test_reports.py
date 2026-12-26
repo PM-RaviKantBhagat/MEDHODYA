@@ -15,7 +15,7 @@ REPORTS = "/api/v1/reports"
 
 
 @pytest.fixture(autouse=True)
-def as_for_users(stack, monkeypatch, clock):
+def as_for_users(stack, unreviewed, monkeypatch, clock):
     monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
     monkeypatch.setattr("medhodya.limits.time.monotonic", clock.__next__)
 
@@ -103,6 +103,14 @@ def test_an_approved_rule_speaks_with_its_source_and_both_sides(client, monkeypa
         ] == "partly_approved"
         assert {s["text"] for s in r["interpretation"]} <= {p[language] for p in active.interpretation}
         assert r["supporting"] and "some_rules_waiting" in r["limits"]
+
+
+def test_a_career_rule_speaks_only_of_the_planet_found(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "show_candidate_readings", True)
+    for language, line in (("en", "Mars: wealth comes from an enemy."), ("hi", None)):
+        said = get(client, "career", language=language)["interpretation"]
+        work = [s for s in said if s["rule"] == "brihat-jataka.work.tenth"]
+        assert len(work) == 1 and work[0]["planets"] == ["mars"] and line in (work[0]["text"], None)
 
 
 def test_bad_details_are_refused_without_repeating_them(client):

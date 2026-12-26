@@ -84,10 +84,6 @@ def life_journey(birth: Birth) -> LifeJourneyReport:
     now = datetime.now(UTC)
     limitations = [
         "These are calculated planetary periods. They do not show that an event happened or will happen.",
-        (
-            "Personal, family and career readings are withheld until "
-            "each rule has a checked source and a reviewer."
-        ),
         "Astrological predictions are traditional interpretations and are not scientifically established.",
     ]
     if birth.accuracy == "approximate" and chart.dasha is not None:

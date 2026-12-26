@@ -13,6 +13,7 @@ import httpx
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
+from medhodya import rules
 from psycopg.rows import dict_row
 
 ROOT = Path(__file__).parent.parent
@@ -35,6 +36,14 @@ class Account:
 def clock() -> Iterator[int]:
     """Each look is a minute later than the last, across all files, so that no test meets another's limit."""
     return itertools.count(0, 61)
+
+
+@pytest.fixture
+def unreviewed(monkeypatch) -> None:
+    """The rules as they were before any review, whatever the record in the repository says today."""
+    monkeypatch.setattr(rules, "rules", lambda: dict(rules.candidates()))
+    monkeypatch.setattr(rules, "reviewers", dict)
+    monkeypatch.setattr(rules, "traditions", lambda: frozenset({"parashari"}))
 
 
 @pytest.fixture(scope="session")

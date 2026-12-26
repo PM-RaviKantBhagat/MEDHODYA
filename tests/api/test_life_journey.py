@@ -40,7 +40,7 @@ def test_career_without_a_birth_time_has_no_dates(client):
     assert report.json()["work"] is None
 
 
-def test_career_gives_the_book_rule_once_it_may_be_shown(client, monkeypatch):
+def test_career_gives_the_book_rule_once_it_may_be_shown(client, unreviewed, monkeypatch):
     monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
     hidden = client.post("/api/v1/career-analysis", json=BIRTH).json()
     assert hidden["work"] is None and hidden["work_withheld"]

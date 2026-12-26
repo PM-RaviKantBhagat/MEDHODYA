@@ -658,7 +658,7 @@
     "mangalNone": "Mars is not in house 1, 4, 7, 8 or 12 from the Lagna, so by this book there is no Mangal Dosha.",
     "mangalCare": "Books differ on this rule and its exceptions. Please do not refuse a marriage because of it alone.",
     "missing": "Kaal Sarp Dosha and Sade Sati are not shown. We found no passage on either in the old books we have.",
-    "review": "A Jyotish reviewer has not confirmed these rules yet. The strength of the planets is not weighed, and strong or weak planets change the result in most books.",
+    "review": "MEDHODYA's founder reports that Dr. Anand Shastri approved these rules (26 December 2026). He has not yet confirmed this exact wording. The strength of the planets is not weighed, and strong or weak planets change the result in most books.",
     "list": {
       "ruchaka": {
         "name": "Ruchaka",
@@ -1220,7 +1220,7 @@
       "submit": "Show my Life Journey",
       "past": "The past {years} years",
       "future": "{years, plural, one {The next year} other {The next # years}}",
-      "note": "These are calculated Vimshottari Mahadasha periods from MEDHODYA's own engine. They do not show that an event happened or will happen. A reading for personal life, family and career will be added only after its rules have a checked source and a reviewer.",
+      "note": "These are calculated Vimshottari Mahadasha periods from MEDHODYA's own engine. They do not show that an event happened or will happen.",
       "privacy": "Your birth details are used once for this calculation. They are not saved or sent to another service."
     },
     "career": {
@@ -1273,7 +1273,7 @@
         "manyWays": "Mercury, Jupiter and Venus are all in the 11th, the Lagna or the 2nd: if they are strong, the book says wealth comes in many ways.",
         "source": "Brihat Jataka 10.1 to 10.4, translated by N. Chidambaram Iyer, pp. 110 to 112",
         "care": "The book is about 1,500 years old and speaks of the work of its time. Do not choose or leave a job because of this page.",
-        "review": "A Jyotish reviewer has not confirmed these rules yet. Planet strength is not weighed.",
+        "review": "MEDHODYA's founder reports that Dr. Anand Shastri approved these rules (26 December 2026). He has not yet confirmed this exact wording. Planet strength is not weighed.",
         "unsettled": "This rule needs a birth time, so nothing is shown.",
         "withheld": "This chapter speaks of your chart. We do not show what it says yet, because no Jyotishi has approved our reading of it."
       }
@@ -1312,7 +1312,7 @@
     "unsettled": "Shadbala needs a birth time, and a place where the Sun rises and sets that day, so nothing is shown."
   },
   "readings": {
-    "care": "These are old, traditional statements that fit your chart by calculation. They are not proven facts about you, and no Jyotishi has reviewed them. Do not base a decision about health, money, work or marriage on them.",
+    "care": "These are old, traditional statements that fit your chart by calculation. They are not proven facts about you. Do not base a decision about health, money, work or marriage on them.",
     "loading": "Looking up your chart in the books…",
     "again": "Try again",
     "noTime": "Without a birth time the houses, the Lagna and the Dasha are not known, so only passages about planets in signs are used.",
@@ -1375,7 +1375,7 @@
       "under_quarter": "less than a quarter",
       "none": "not at all"
     },
-    "review": "Sources: Brihat Jataka of Varahamihira, translated by N. Chidambaram Iyer (1885), chapters 8, 14, 16, 17, 18, 20 and 23. The book says effects come fully only when the planet, its sign and the lord of that sign are strong. That is not weighed here, except for houses. No Jyotishi has confirmed our choice of verses, or the wording.",
+    "review": "Sources: Brihat Jataka of Varahamihira, translated by N. Chidambaram Iyer (1885), chapters 8, 14, 16, 17, 18, 20 and 23. The book says effects come fully only when the planet, its sign and the lord of that sign are strong. That is not weighed here, except for houses. MEDHODYA's founder reports that Dr. Anand Shastri approved these rules (26 December 2026). He has not yet confirmed this exact wording.",
     "periodNow": "The period running now",
     "periods": "Your periods, one by one",
     "periodsIntro": "Dates come from our own Vimshottari calculation. What each period is said to bring comes from the books.",
@@ -1491,10 +1491,10 @@
     "review": {
       "none_approved": "{waiting, plural, one {One old rule speaks} other {# old rules speak}} of this chart, but no Jyotishi has approved our reading of them yet. So no interpretation is given. You can open the pages below.",
       "partly_approved": "From {approved} approved rules. {waiting} more wait for a Jyotishi and are left out.",
-      "approved": "From {approved} rules that a Jyotishi has approved.",
+      "approved": "From {approved} rules.",
       "no_rules": "We have no sourced rule on this for your chart, so no interpretation is given."
     },
-    "reviewers": "Reviewed by {names}.",
+    "reviewers": "MEDHODYA's founder reports that {names} approved these rules. The exact wording has not been confirmed yet.",
     "periods": "Dasha periods",
     "periodsNote": "These are calculated dates. They do not say what happened or will happen.",
     "transits": "Planets in the sky",

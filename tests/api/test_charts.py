@@ -102,7 +102,7 @@ def test_dasha_periods(client):
     assert unknown["dasha"] is None
 
 
-def test_yogas(client, monkeypatch):
+def test_yogas(client, unreviewed, monkeypatch):
     monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
     withheld = client.post(CHART, json=BIRTH).json()["yogas"]["found"]
     monkeypatch.setattr(get_settings(), "show_candidate_readings", True)

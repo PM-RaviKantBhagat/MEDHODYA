@@ -277,6 +277,13 @@ def _meets(
     return found
 
 
+def _own_lines(rule: Rule, planets: tuple[str, ...]) -> list[dict[str, str]]:
+    """The two career rules have a line for each planet ("Mars: ..."). Only those of the chart's own apply."""
+    if rule.category != "career" or len(rule.interpretation) == 1:
+        return list(rule.interpretation)
+    return [line for line in rule.interpretation if line["en"].partition(":")[0].lower() in planets]
+
+
 def _statements(
     found: list[tuple[Rule, tuple[str, ...], bool, dict[str, str]]], look: Look, language: Language
 ) -> tuple[Statement, ...]:
@@ -285,7 +292,7 @@ def _statements(
     for rule, planets, certain, shares in found:
         if not rules.shown(rule.id):
             continue
-        for line in rule.interpretation:
+        for line in _own_lines(rule, planets):
             about = not look.areas or line["area"] in look.areas or rule.category != "nature"
             if about and shares.get(line["mark"]) != "none":
                 said.append(Statement(rule.id, line["mark"], line[language], planets, certain))

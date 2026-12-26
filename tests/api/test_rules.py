@@ -11,11 +11,12 @@ from medhodya.rules import BadReview, Event, Reviewer
 
 ROOT = Path(__file__).parents[2]
 PEOPLE = {"test-person": Reviewer("test-person", "Test Person", "Only in this test")}
+REGISTERED, SCHOOLS = rules.reviewers, rules.traditions  # the real ones, before `unreviewed`
 RULE = "brihat-jataka.moon.star.1"
 
 
 @pytest.fixture(autouse=True)
-def as_for_users(stack, monkeypatch):
+def as_for_users(stack, unreviewed, monkeypatch):
     monkeypatch.setattr(get_settings(), "show_candidate_readings", False)
 
 
@@ -30,13 +31,21 @@ def after(*actions: rules.Action, rule: str = RULE) -> rules.Rule:
     return now
 
 
-def test_no_rule_is_approved_without_a_registered_persons_decision():
-    recorded = rules.replay(rules.events(), rules.reviewers())  # raises on a decision by anyone else
+def test_no_rule_is_approved_without_a_registered_persons_decision(monkeypatch):
+    recorded = rules.replay(rules.events(), REGISTERED())  # raises on a decision by anyone else
+    monkeypatch.setattr(rules, "rules", lambda: recorded)
+    monkeypatch.setattr(rules, "traditions", SCHOOLS)
     decided = {e.rule for e in rules.events()}
     for name, rule in recorded.items():
         assert name in decided or rule.status in ("candidate", "evidence_verified")
-        assert rule.status not in ("approved", "active") or rule.reviewer in rules.reviewers()
+        assert rule.status not in ("approved", "active") or rule.reviewer in REGISTERED()
         assert not rules.shown(name) or rule.status == "active"
+
+
+def test_an_approval_the_founder_reported_says_so():
+    """Dr. Shastri did not use the desk. The record must not look as if he had."""
+    notes = {e.note for e in rules.events() if e.by == "anand-shastri" and e.action == "approve"}
+    assert notes and all(note.startswith("Reported by the founder") for note in notes)
 
 
 def test_the_whole_way_to_a_reader(monkeypatch):

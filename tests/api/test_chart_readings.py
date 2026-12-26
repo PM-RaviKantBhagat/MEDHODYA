@@ -77,7 +77,7 @@ def test_wording():
         assert not never.search(entry.quote or ""), (rule, entry.quote)
 
 
-def test_users_get_no_words_before_approval(client, monkeypatch):
+def test_users_get_no_words_before_approval(client, unreviewed, monkeypatch):
     assert type(get_settings()).model_fields["show_candidate_readings"].default is False
     full = get(client)
     monkeypatch.setattr(get_settings(), "show_candidate_readings", False)

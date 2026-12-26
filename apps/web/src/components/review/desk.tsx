@@ -16,6 +16,9 @@ type Desk = Awaited<ReturnType<typeof api.reviewDesk>>;
 
 const STATUSES: RuleStatus[] = ["candidate", "evidence_verified", "expert_review", "approved", "active", "rejected", "revoked"];
 const ACTIONS: RuleAction[] = ["start_review", "approve", "activate", "reject", "revoke", "edit", "add_exception", "flag_conflict", "note"];
+/** An approved rule can only be withdrawn or noted: new words need a new approval. Others may take several steps in one file. */
+const possible = (status: RuleStatus): RuleAction[] =>
+  status === "active" ? ["revoke", "note"] : status === "approved" ? ["activate", "revoke", "note"] : ACTIONS;
 const NEEDS_NOTE: RuleAction[] = ["reject", "revoke", "note"];
 const PAGE = 25;
 
@@ -278,7 +281,7 @@ function Texts({ texts, none }: { texts: PageText[]; none: string }) {
 
 function Decide({ rule, onDecide }: { rule: RuleRecord; onDecide: (decision: Decision) => void }) {
   const t = useTranslations("review");
-  const [action, setAction] = useState<RuleAction>("start_review");
+  const [action, setAction] = useState<RuleAction>(possible(rule.status)[0]!);
   const [note, setNote] = useState("");
   const [extra, setExtra] = useState("");
   const [points, setPoints] = useState(rule.interpretation);
@@ -303,7 +306,7 @@ function Decide({ rule, onDecide }: { rule: RuleRecord; onDecide: (decision: Dec
     >
       <h3 className="text-xl font-bold">{t("decide")}</h3>
       <Select label={t("action")} value={action} onChange={(e) => setAction(e.target.value as RuleAction)}>
-        {ACTIONS.map((a) => (
+        {possible(rule.status).map((a) => (
           <option key={a} value={a}>
             {t(`actions.${a}`)}
           </option>

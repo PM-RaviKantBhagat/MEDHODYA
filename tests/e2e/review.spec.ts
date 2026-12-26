@@ -42,17 +42,17 @@ for (const lang of ["hi", "en"] as const) {
     await page.locator("main ul button").first().click();
     const sheet = page.locator("[data-rule='brihat-jataka.moon.star.1']");
     await expect(sheet.getByText(/will be popular, skilled in work and/)).toBeVisible();
-    await expect(sheet.getByText(v.noHistory)).toBeVisible();
+    await expect(sheet.getByText(/Reported by the founder/)).toBeVisible();
     await accessible(page);
-    await sheet.getByRole("button", { name: v.add }).click();
-    await sheet.getByLabel(v.action).selectOption("reject");
+    await expect(sheet.getByLabel(v.action).locator("option")).toHaveCount(2);
+    await sheet.getByLabel(v.action).selectOption("revoke");
     await sheet.getByLabel(v.note).fill("A test only");
     await sheet.getByRole("button", { name: v.add }).click();
     await page.getByLabel(v.by).fill("test-person");
     const download = page.waitForEvent("download");
     await page.getByRole("button", { name: v.download }).click();
     const decisions = JSON.parse(readFileSync(await (await download).path(), "utf8"));
-    expect(decisions.map((d: { action: string; by: string }) => [d.action, d.by])).toEqual([["start_review", "test-person"], ["reject", "test-person"]]);
+    expect(decisions.map((d: { action: string; by: string }) => [d.action, d.by])).toEqual([["revoke", "test-person"]]);
     expect(decisions[0].digest).toMatch(/^[0-9a-f]{64}$/);
 
     await page.getByText(v.try, { exact: true }).click();

@@ -3,7 +3,7 @@
 Where each table and rule in the engine comes from. The texts were read from scans turned into text by a computer, so a person must compare each passage with the page image. **No Jyotish reviewer has approved anything here yet**, and the site says so beside each result.
 
 ## How a rule gets approved
-No rule is approved yet.
+On 26 December 2026 the founder reported that a Jyotishi, Dr. Anand Shastri, had read everything and approved all the rules. All 307 are recorded as active on that report. **What the record does not show:** which file or page he read, or that he signed it. He did not use the desk. So nothing here proves that he saw this exact wording, and 95 of the rules have no quote that a test could match to its page. He is asked to confirm the wording on a sheet of all the rules.
 
 ```mermaid
 stateDiagram-v2
@@ -19,9 +19,10 @@ stateDiagram-v2
 - **Where rules are:** [`rules.toml`](../apps/api/medhodya/data/rules/rules.toml) and the readings' own files. [`rules/`](../apps/api/medhodya/rules/__init__.py) puts them in one list.
 - **Who may decide:** only people the founder names in [`reviewers.toml`](../apps/api/medhodya/data/rules/reviewers.toml). An AI is never one.
 - **The desk:** `/review` shows each rule beside its page, its words in both languages, open questions and history, and which rules a birth meets. The reviewer's decisions are downloaded as a file. Nothing on the desk changes the site.
+- **Approved on paper:** `scripts/approval_file.py` writes the decisions of a named reviewer who read the rules elsewhere, with what they read and when.
 - **Applying them:** `uv run python scripts/apply_review.py FILE` checks the file; `--write` adds it to `reviews.jsonl` and takes it out again if the rule tests fail. The change then goes through a pull request, under a person's name. The script checks that a named person is given. It cannot prove who made the file, so whoever merges it confirms that with the reviewer.
 - **What an approval covers:** exactly the words, condition and passages at that moment. If any of them changes, the approval ends by itself.
-- **What users see:** a rule speaks only when it is active, the rules it depends on are active, and its school is switched on in `reviewers.toml`. Only `parashari` is on. Almost all rules on people's lives are Varahamihira's, so approving them is not enough to show them.
+- **What users see:** a rule speaks only when it is active, the rules it depends on are active, and its school is switched on in `reviewers.toml`. All four schools here are on since 26 December 2026. Asked whether Brihat Jataka, which is Varahamihira's, may be used, the founder answered "all". Each rule still names its own book.
 
 ## Vimshottari Dasha
 
@@ -157,9 +158,9 @@ Built in [`career.py`](../packages/engine/medhodya_engine/career.py) as `career-
 
 ## Readings: what the books say of one chart
 
-Rules are in [`readings.py`](../packages/engine/medhodya_engine/readings.py) as `readings-2026.1`. The words are in [`readings.toml`](../apps/api/medhodya/data/readings.toml): 195 entries in Hindi and English, each with scan, verse and usually a short quote. Built for Kundli, Career, Life Journey, Marriage matching and the Companion. No AI runs in the app for this. The wording was drafted with Claude from the pages and is **not reviewed**.
+Rules are in [`readings.py`](../packages/engine/medhodya_engine/readings.py) as `readings-2026.1`. The words are in [`readings.toml`](../apps/api/medhodya/data/readings.toml): 195 entries in Hindi and English, each with scan, verse and usually a short quote. Built for Kundli, Career, Life Journey, Marriage matching and the Companion. No AI runs in the app for this. The wording was drafted with Claude from the pages. Its approval is the one reported above.
 
-**Every rule is a candidate, so users do not see any reading yet.** They see which places in their chart the book speaks of, and the pages. The API leaves the words out unless `MEDHODYA_SHOW_CANDIDATE_READINGS=true`, which is for local work only; the test site refuses to start with it. `candidates()` in [`knowledge/readings.py`](../apps/api/medhodya/knowledge/readings.py) gives each rule as a record for the review: id, tradition, condition, what it needs, interpretation in both languages, passages, edition, textual support, contradictions, status and reviewer fields.
+Readings are shown because their rules are active: see above. Without an approval, users see only which places in their chart the book speaks of, and the pages. The API then leaves the words out unless `MEDHODYA_SHOW_CANDIDATE_READINGS=true`, which is for local work only; the test site refuses to start with it. `candidates()` in [`knowledge/readings.py`](../apps/api/medhodya/knowledge/readings.py) gives each rule as a record for the review: id, tradition, condition, what it needs, interpretation in both languages, passages, edition, textual support, contradictions, status and reviewer fields.
 
 The rules for the kind of Dasha, the shares of verse 20.11, house lords, Rahu and Ketu, and planets lost in the Sun's light are code in the engine. Their records are in `rules.toml`, and they need approval like the rest.
 
